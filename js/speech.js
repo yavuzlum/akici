@@ -35,7 +35,10 @@ function voice() {
 export function speak(text, { slow = false } = {}) {
   return new Promise((resolve) => {
     if (!("speechSynthesis" in window)) return resolve();
+    // iOS: voice objects can go stale and the engine can stay paused after the app was in the background
+    loadVoices();
     speechSynthesis.cancel();
+    if (speechSynthesis.paused) speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(text);
     const v = voice();
     if (v) u.voice = v;
@@ -55,13 +58,37 @@ export function stopSpeaking() {
 // ---------- speech recognition ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canRecognize = !!SR;
+let activeRec = null;
+
+// iOS: leaving the app (home screen, lock) can leave speech and the mic stuck.
+// Stop both when hidden; when back, reset the engine and re-open audio on the next tap.
+document.addEventListener("visibilitychange", () => {
+  if (!("speechSynthesis" in window)) return;
+  if (document.hidden) {
+    speechSynthesis.cancel();
+    try { activeRec?.abort(); } catch {}
+    return;
+  }
+  speechSynthesis.cancel();
+  if (speechSynthesis.paused) speechSynthesis.resume();
+  loadVoices();
+  const unlock = () => {
+    const u = new SpeechSynthesisUtterance(" ");
+    u.volume = 0;
+    speechSynthesis.speak(u);
+    Object.values(sfx).forEach((a) => a.load());
+  };
+  document.addEventListener("touchend", unlock, { once: true, capture: true });
+});
 
 // Listen once. onPartial(text) gets live text. Resolves with array of alternatives.
 export function listen({ onPartial, maxMs = 8000, lang = "en-US" } = {}) {
   return new Promise((resolve, reject) => {
     if (!SR) return reject(new Error("unsupported"));
     stopSpeaking();
+    try { activeRec?.abort(); } catch {}
     const r = new SR();
+    activeRec = r;
     r.lang = lang;
     r.interimResults = true;
     r.maxAlternatives = 3;

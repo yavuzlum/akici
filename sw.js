@@ -1,6 +1,6 @@
 // Akıcı service worker: offline cache + update flow.
 // Bump VERSION on every release so phones pick up the new files.
-const VERSION = "akici-v1.3.0";
+const VERSION = "akici-v1.3.1";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/app.js", "js/store.js", "js/srs.js", "js/speech.js", "js/lesson.js", "js/ui.js", "js/ai.js",

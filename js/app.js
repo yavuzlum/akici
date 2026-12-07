@@ -7,7 +7,7 @@ import * as L from "./lesson.js";
 import * as AI from "./ai.js";
 import corpus from "./data/corpus.js";
 
-const APP_VERSION = "1.3.0";
+const APP_VERSION = "1.3.1";
 let units = [];
 let tab = "today";
 
@@ -88,7 +88,8 @@ function weekDots() {
   }).join("");
 }
 function phraseOfDay() {
-  const all = units.flatMap((u) => u.phrases);
+  // only units the learner can already open, so the phrase is never above their level
+  const all = units.filter((u) => store.unitUnlocked(units, u.n)).flatMap((u) => u.phrases);
   const n = Math.floor(Date.now() / 86400000);
   return all[n % all.length];
 }
