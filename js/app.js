@@ -7,7 +7,7 @@ import * as L from "./lesson.js";
 import * as AI from "./ai.js";
 import corpus from "./data/corpus.js";
 
-const APP_VERSION = "1.3.1";
+const APP_VERSION = "1.3.2";
 let units = [];
 let tab = "today";
 
@@ -33,7 +33,7 @@ async function boot() {
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.applyTheme(store.state().settings.theme));
   registerSW();
   if (!store.state().profile.onboarded) onboarding();
-  else show("today");
+  else { show("today"); reopenLesson(); }
 }
 
 // ---------- navigation ----------
@@ -103,9 +103,32 @@ function resumePct(r) {
   return Math.round((r.idx / r.total) * 100);
 }
 
+// iOS home-screen apps can lose speech and the mic after a trip to the home screen, and only a
+// fresh start brings them back. During a lesson we reload on return and reopen the lesson at its
+// saved step (the step is saved before every render).
+let lessonOpen = null;
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (navigator.standalone && lessonOpen && hiddenAt && Date.now() - hiddenAt > 1500 && store.state().resume) {
+    sessionStorage.setItem("akiciReopen", JSON.stringify(lessonOpen));
+    store.save();
+    location.reload();
+  }
+});
+function reopenLesson() {
+  const raw = sessionStorage.getItem("akiciReopen");
+  sessionStorage.removeItem("akiciReopen");
+  if (!raw) return;
+  const { n, i } = JSON.parse(raw);
+  const u = units[n - 1];
+  if (u && resumeOf(u, i)) startLesson(u, i);
+}
+
 function startLesson(u, i) {
   const resume = resumeOf(u, i);
   const st = store.state();
+  lessonOpen = { n: u.n, i };
   L.runSession({
     steps: resume ? null : L.buildLesson(u, i),
     resume,
@@ -114,8 +137,9 @@ function startLesson(u, i) {
       store.save();
     },
     label: `${u.n}.${i + 1}`,
-    onExit: refresh,
+    onExit: () => { lessonOpen = null; refresh(); },
     onFinish(res) {
+      lessonOpen = null;
       const added = L.completeLesson(u, i, res);
       return {
         title: i === 3 ? `${u.title} bitti` : "Ders tamam",
