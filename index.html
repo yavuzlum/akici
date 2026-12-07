@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Akıcı</title>
+<meta name="description" content="Sıfırdan İngilizce konuşma">
+<meta name="theme-color" content="#0F1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Akıcı">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+<script>
+// Theme before first paint: settings.theme = "dark" (default) | "light" | "auto"
+window.applyTheme = function (t) {
+  var dark = t === "auto" ? matchMedia("(prefers-color-scheme: dark)").matches : t !== "light";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0F1020" : "#F5F6FA";
+};
+try { window.applyTheme((JSON.parse(localStorage.getItem("akici")) || {}).settings.theme || "dark"); } catch (e) { window.applyTheme("dark"); }
+</script>
+</head>
+<body>
+<div id="sprite"></div>
+<main id="app"></main>
+<nav class="tabs hidden" id="tabs"></nav>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

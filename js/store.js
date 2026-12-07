@@ -1,0 +1,200 @@
+// All learner data lives only on this device (localStorage).
+// Shape changes go through migrate() so updates never lose progress.
+import { today } from "./ui.js";
+import { newCard, isDue, isNew, recall } from "./srs.js";
+
+const KEY = "akici";
+const SCHEMA = 1;
+
+const fresh = () => ({
+  schema: SCHEMA,
+  created: new Date().toISOString(),
+  profile: { name: "", goal: 30, onboarded: false, placedUnit: 1 },
+  settings: { sfx: true, rate: 1, voice: "", trMode: "auto", retention: 0.9, theme: "dark" },
+  resume: null,     // unfinished lesson: { uid, i, queue, idx, total, graded, firstTry, wrongKeys, t }
+  lessons: {},      // "u1": [true, false, false, false]
+  cards: {},        // id -> { ...fsrsCard, en, tr, unit, kind }
+  days: {},         // "2026-12-07" -> { sec, lessons, reviews, correct, total }
+  speak: [],        // last 200: { t, en, score }
+  listen: [],       // last 200: 1 / 0 (listening exercise results)
+  mistakes: {},     // en -> count
+});
+
+let S = load();
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? migrate(JSON.parse(raw)) : fresh();
+  } catch {
+    return fresh();
+  }
+}
+
+function migrate(d) {
+  const base = fresh();
+  // keep unknown future fields, fill missing ones
+  const out = { ...base, ...d, profile: { ...base.profile, ...d.profile }, settings: { ...base.settings, ...d.settings } };
+  out.schema = SCHEMA;
+  return out;
+}
+
+export const state = () => S;
+export function save() {
+  localStorage.setItem(KEY, JSON.stringify(S));
+}
+export function reset() {
+  S = fresh();
+  save();
+}
+
+// ---------- day log & time ----------
+export function day(k = today()) {
+  return (S.days[k] ||= { sec: 0, lessons: 0, reviews: 0, correct: 0, total: 0 });
+}
+
+let lastTick = 0;
+// Call on every interaction while studying; counts time but ignores idle gaps > 90 s.
+export function tick() {
+  const now = Date.now();
+  if (lastTick && now - lastTick < 90000) day().sec += (now - lastTick) / 1000;
+  lastTick = now;
+}
+export function endTick() {
+  tick();
+  lastTick = 0;
+  save();
+}
+
+export function answer(ok, { en, listening } = {}) {
+  const d = day();
+  d.total++;
+  if (ok) d.correct++;
+  if (listening) push(S.listen, ok ? 1 : 0);
+  if (!ok && en) S.mistakes[en] = (S.mistakes[en] || 0) + 1;
+}
+
+export function logSpeak(en, score) {
+  push(S.speak, { t: Date.now(), en, score });
+}
+
+function push(arr, v) {
+  arr.push(v);
+  if (arr.length > 200) arr.splice(0, arr.length - 200);
+}
+
+export function activeDay(k) {
+  const d = S.days[k];
+  return !!d && (d.lessons > 0 || d.reviews > 0 || d.sec >= 120);
+}
+
+export function streak() {
+  let n = 0;
+  const d = new Date();
+  if (!activeDay(today(d))) d.setDate(d.getDate() - 1);
+  while (activeDay(today(d))) {
+    n++;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+export const minutesToday = () => Math.round(day().sec / 60);
+
+export function lastDays(n) {
+  const out = [];
+  const d = new Date();
+  d.setDate(d.getDate() - (n - 1));
+  for (let i = 0; i < n; i++) {
+    const k = today(d);
+    out.push({ k, d: new Date(d), ...(S.days[k] || { sec: 0, lessons: 0, reviews: 0, correct: 0, total: 0 }) });
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+
+// ---------- lessons ----------
+export function lessonDone(uid, i) {
+  return !!S.lessons[uid]?.[i];
+}
+export function setLessonDone(uid, i) {
+  (S.lessons[uid] ||= [false, false, false, false])[i] = true;
+  day().lessons++;
+  save();
+}
+export function unitProgress(uid) {
+  return (S.lessons[uid] || []).filter(Boolean).length;
+}
+export function unitUnlocked(units, n) {
+  if (n <= S.profile.placedUnit) return true;
+  const prev = units[n - 2];
+  return prev && unitProgress(prev.id) === 4;
+}
+
+// ---------- cards ----------
+export function addCard(id, data) {
+  if (!S.cards[id]) S.cards[id] = { ...newCard(), ...data };
+}
+export function setCard(id, card) {
+  S.cards[id] = { ...S.cards[id], ...card };
+}
+export function dueCards(now = new Date()) {
+  return Object.entries(S.cards).filter(([, c]) => !isNew(c) && isDue(c, now));
+}
+export function newCards() {
+  return Object.entries(S.cards).filter(([, c]) => isNew(c));
+}
+export function hardSentences() {
+  return Object.entries(S.cards).filter(([, c]) => c.kind === "sentence");
+}
+export function learnedCount() {
+  return Object.values(S.cards).filter((c) => !isNew(c)).length;
+}
+
+// ---------- skills ----------
+export function skills() {
+  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+  const listen = Math.round(avg(S.listen.slice(-100)) * 100);
+  const speak = Math.round(avg(S.speak.slice(-50).map((s) => s.score)));
+  const learned = Object.values(S.cards).filter((c) => !isNew(c));
+  const vocab = Math.round(avg(learned.map((c) => recall(c))) * 100);
+  return { listen, speak, vocab };
+}
+
+// ---------- report & backup ----------
+export function report(units) {
+  const sk = skills();
+  const days = lastDays(14);
+  const totalMin = Math.round(days.reduce((a, d) => a + d.sec, 0) / 60);
+  const unitLines = units.map((u) => `${u.n}. ${u.title}: ${unitProgress(u.id)}/4`).join(", ");
+  const weak = Object.entries(S.cards)
+    .filter(([, c]) => c.lapses > 0)
+    .sort((a, b) => b[1].lapses - a[1].lapses)
+    .slice(0, 12)
+    .map(([, c]) => `${c.en} (${c.lapses})`);
+  const mist = Object.entries(S.mistakes).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => `${k} (${v})`);
+  const lowSpeak = S.speak.filter((s) => s.score < 70).slice(-10).map((s) => `${s.en} → %${s.score}`);
+  return [
+    `AKICI RAPORU · ${today()}`,
+    `Seri: ${streak()} gün · Son 14 gün: ${totalMin} dk · Günlük hedef: ${S.profile.goal} dk`,
+    `Günlük dakikalar (14 gün): ${days.map((d) => Math.round(d.sec / 60)).join(" ")}`,
+    `Öğrenilen kart: ${learnedCount()} · Bekleyen tekrar: ${dueCards().length}`,
+    `Beceriler: dinleme %${sk.listen} · konuşma %${sk.speak} · kelime hatırlama %${sk.vocab}`,
+    `Üniteler: ${unitLines}`,
+    `Zor kelimeler (unutma sayısı): ${weak.join(", ") || "-"}`,
+    `Sık hatalar: ${mist.join(", ") || "-"}`,
+    `Düşük telaffuz: ${lowSpeak.join(" | ") || "-"}`,
+    `Zor cümleler destesi: ${hardSentences().length} · Hatırlama hedefi: %${Math.round(S.settings.retention * 100)}`,
+  ].join("\n");
+}
+
+export function backupBlob() {
+  return new Blob([JSON.stringify({ app: "akici", exported: new Date().toISOString(), data: S }, null, 1)], { type: "application/json" });
+}
+
+export function restore(text) {
+  const j = JSON.parse(text);
+  if (j.app !== "akici" || !j.data) throw new Error("bad file");
+  S = migrate(j.data);
+  save();
+}

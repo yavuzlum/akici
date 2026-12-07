@@ -1,0 +1,6033 @@
+[
+ {
+  "id": "u1",
+  "n": 1,
+  "title": "Merhaba",
+  "en": "Hello",
+  "icon": "hand-stop",
+  "hue": "sky",
+  "goal": "Selamlaşır, kendini tanıtırsın.",
+  "words": [
+   {
+    "en": "hello",
+    "tr": "merhaba",
+    "ex": {
+     "en": "Hello, I'm Tom.",
+     "tr": "Merhaba, ben Tom."
+    }
+   },
+   {
+    "en": "hi",
+    "tr": "selam"
+   },
+   {
+    "en": "name",
+    "tr": "isim"
+   },
+   {
+    "en": "nice",
+    "tr": "güzel, hoş"
+   },
+   {
+    "en": "meet",
+    "tr": "tanışmak"
+   },
+   {
+    "en": "good",
+    "tr": "iyi",
+    "ex": {
+     "en": "This is a good book.",
+     "tr": "Bu iyi bir kitap."
+    }
+   },
+   {
+    "en": "morning",
+    "tr": "sabah"
+   },
+   {
+    "en": "night",
+    "tr": "gece"
+   },
+   {
+    "en": "thanks",
+    "tr": "teşekkürler"
+   },
+   {
+    "en": "fine",
+    "tr": "iyi (durum)"
+   },
+   {
+    "en": "bye",
+    "tr": "hoşça kal"
+   },
+   {
+    "en": "friend",
+    "tr": "arkadaş"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Hi, I'm Can.",
+    "tr": "Selam, ben Can."
+   },
+   {
+    "en": "What's your name?",
+    "tr": "Adın ne?"
+   },
+   {
+    "en": "My name is Ayşe.",
+    "tr": "Benim adım Ayşe."
+   },
+   {
+    "en": "Nice to meet you.",
+    "tr": "Tanıştığımıza memnun oldum."
+   },
+   {
+    "en": "How are you?",
+    "tr": "Nasılsın?"
+   },
+   {
+    "en": "I'm fine, thanks. And you?",
+    "tr": "İyiyim, teşekkürler. Ya sen?"
+   },
+   {
+    "en": "See you later.",
+    "tr": "Sonra görüşürüz."
+   }
+  ],
+  "grammar": {
+   "title": "to be: am / is / are",
+   "points": [
+    "Türkçede \"-im, -sin, -dir\" ekleri İngilizcede ayrı bir kelimedir: am, is, are.",
+    "I → am · you / we / they → are · he / she / it → is",
+    "Konuşmada kısaltılır: I am → I'm, you are → you're, he is → he's."
+   ],
+   "examples": [
+    {
+     "en": "I am a teacher.",
+     "tr": "Ben öğretmenim."
+    },
+    {
+     "en": "You are my friend.",
+     "tr": "Sen benim arkadaşımsın."
+    },
+    {
+     "en": "She is happy.",
+     "tr": "O mutlu."
+    },
+    {
+     "en": "We're from Turkey.",
+     "tr": "Biz Türkiyeliyiz."
+    }
+   ],
+   "tip": "\"I happy\" yanlış, \"I'm happy\" doğru. Türkçede fiil yok gibi görünür ama İngilizcede \"be\" hiç atlanmaz.",
+   "drills": [
+    {
+     "q": "I ___ Mehmet.",
+     "a": "am",
+     "opts": [
+      "am",
+      "is",
+      "are"
+     ]
+    },
+    {
+     "q": "She ___ my friend.",
+     "a": "is",
+     "opts": [
+      "am",
+      "is",
+      "are"
+     ]
+    },
+    {
+     "q": "They ___ at home.",
+     "a": "are",
+     "opts": [
+      "am",
+      "is",
+      "are"
+     ]
+    },
+    {
+     "q": "You ___ nice.",
+     "a": "are",
+     "opts": [
+      "am",
+      "is",
+      "are"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Yeni komşu",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hi! I'm Emma.",
+     "tr": "Selam! Ben Emma."
+    },
+    {
+     "s": "B",
+     "en": "Hello, Emma. My name is Can.",
+     "tr": "Merhaba Emma. Benim adım Can."
+    },
+    {
+     "s": "A",
+     "en": "Nice to meet you, Can.",
+     "tr": "Tanıştığımıza memnun oldum, Can."
+    },
+    {
+     "s": "B",
+     "en": "Nice to meet you too.",
+     "tr": "Ben de memnun oldum."
+    },
+    {
+     "s": "A",
+     "en": "How are you today?",
+     "tr": "Bugün nasılsın?"
+    },
+    {
+     "s": "B",
+     "en": "I'm fine, thanks. And you?",
+     "tr": "İyiyim, teşekkürler. Ya sen?"
+    },
+    {
+     "s": "A",
+     "en": "I'm good. See you later!",
+     "tr": "İyiyim. Sonra görüşürüz!"
+    },
+    {
+     "s": "B",
+     "en": "Bye!",
+     "tr": "Hoşça kal!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u2",
+  "n": 2,
+  "title": "Ben kimim",
+  "en": "About me",
+  "icon": "id-badge-2",
+  "hue": "violet",
+  "goal": "Nereli olduğunu, işini ve yaşını söylersin.",
+  "words": [
+   {
+    "en": "from",
+    "tr": "-den, -dan"
+   },
+   {
+    "en": "live",
+    "tr": "yaşamak, oturmak"
+   },
+   {
+    "en": "work",
+    "tr": "çalışmak, iş"
+   },
+   {
+    "en": "job",
+    "tr": "meslek",
+    "ex": {
+     "en": "I like my job.",
+     "tr": "İşimi seviyorum."
+    }
+   },
+   {
+    "en": "city",
+    "tr": "şehir"
+   },
+   {
+    "en": "country",
+    "tr": "ülke",
+    "ex": {
+     "en": "Turkey is a big country.",
+     "tr": "Türkiye büyük bir ülke."
+    }
+   },
+   {
+    "en": "old",
+    "tr": "yaşında, yaşlı"
+   },
+   {
+    "en": "married",
+    "tr": "evli"
+   },
+   {
+    "en": "student",
+    "tr": "öğrenci"
+   },
+   {
+    "en": "teacher",
+    "tr": "öğretmen"
+   },
+   {
+    "en": "doctor",
+    "tr": "doktor"
+   },
+   {
+    "en": "engineer",
+    "tr": "mühendis",
+    "ex": {
+     "en": "My brother is an engineer.",
+     "tr": "Erkek kardeşim mühendis."
+    }
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Where are you from?",
+    "tr": "Nerelisin?"
+   },
+   {
+    "en": "I'm from Turkey.",
+    "tr": "Türkiye'denim."
+   },
+   {
+    "en": "I live in Istanbul.",
+    "tr": "İstanbul'da yaşıyorum."
+   },
+   {
+    "en": "What do you do?",
+    "tr": "Ne iş yapıyorsun?"
+   },
+   {
+    "en": "I'm a teacher.",
+    "tr": "Öğretmenim."
+   },
+   {
+    "en": "How old are you?",
+    "tr": "Kaç yaşındasın?"
+   },
+   {
+    "en": "I'm thirty-five.",
+    "tr": "Otuz beş yaşındayım."
+   }
+  ],
+  "grammar": {
+   "title": "Soru ve olumsuz: Are you...? / I'm not",
+   "points": [
+    "Soru sormak için \"be\" başa gelir: You are → Are you...?",
+    "Olumsuz için \"not\" eklenir: I'm not, he isn't, they aren't.",
+    "Meslekten önce \"a / an\" gelir: I'm a doctor, she's an engineer. Türkçede bu yok, unutma."
+   ],
+   "examples": [
+    {
+     "en": "Are you a student?",
+     "tr": "Öğrenci misin?"
+    },
+    {
+     "en": "No, I'm not. I'm a doctor.",
+     "tr": "Hayır, değilim. Doktorum."
+    },
+    {
+     "en": "Is he married?",
+     "tr": "O evli mi?"
+    },
+    {
+     "en": "They aren't from London.",
+     "tr": "Onlar Londralı değil."
+    }
+   ],
+   "tip": "\"I am doctor\" değil, \"I'm a doctor\". Sesli harfle başlayan kelimede \"an\": an engineer.",
+   "drills": [
+    {
+     "q": "___ you a teacher?",
+     "a": "Are",
+     "opts": [
+      "Are",
+      "Is",
+      "Am"
+     ]
+    },
+    {
+     "q": "He ___ married.",
+     "a": "isn't",
+     "opts": [
+      "isn't",
+      "aren't",
+      "am not"
+     ]
+    },
+    {
+     "q": "I'm ___ engineer.",
+     "a": "an",
+     "opts": [
+      "a",
+      "an",
+      "the"
+     ]
+    },
+    {
+     "q": "Where ___ she from?",
+     "a": "is",
+     "opts": [
+      "are",
+      "is",
+      "am"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Bir partide",
+   "lines": [
+    {
+     "s": "A",
+     "en": "So, where are you from?",
+     "tr": "Eee, nerelisin?"
+    },
+    {
+     "s": "B",
+     "en": "I'm from Turkey. I live in Ankara.",
+     "tr": "Türkiye'denim. Ankara'da yaşıyorum."
+    },
+    {
+     "s": "A",
+     "en": "Oh, nice! What do you do?",
+     "tr": "Ah, güzel! Ne iş yapıyorsun?"
+    },
+    {
+     "s": "B",
+     "en": "I'm an engineer. And you?",
+     "tr": "Mühendisim. Ya sen?"
+    },
+    {
+     "s": "A",
+     "en": "I'm a teacher. Are you married?",
+     "tr": "Öğretmenim. Evli misin?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, I am. I have two kids.",
+     "tr": "Evet. İki çocuğum var."
+    },
+    {
+     "s": "A",
+     "en": "That's lovely.",
+     "tr": "Ne güzel."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u3",
+  "n": 3,
+  "title": "Sayılar ve zaman",
+  "en": "Numbers and time",
+  "icon": "clock",
+  "hue": "teal",
+  "goal": "Saati sorar, gün ve sayıları söylersin.",
+  "words": [
+   {
+    "en": "one",
+    "tr": "bir"
+   },
+   {
+    "en": "two",
+    "tr": "iki",
+    "ex": {
+     "en": "I have two brothers.",
+     "tr": "İki erkek kardeşim var."
+    }
+   },
+   {
+    "en": "three",
+    "tr": "üç"
+   },
+   {
+    "en": "ten",
+    "tr": "on"
+   },
+   {
+    "en": "twenty",
+    "tr": "yirmi"
+   },
+   {
+    "en": "hundred",
+    "tr": "yüz"
+   },
+   {
+    "en": "time",
+    "tr": "zaman, saat"
+   },
+   {
+    "en": "today",
+    "tr": "bugün"
+   },
+   {
+    "en": "tomorrow",
+    "tr": "yarın"
+   },
+   {
+    "en": "Monday",
+    "tr": "pazartesi"
+   },
+   {
+    "en": "week",
+    "tr": "hafta"
+   },
+   {
+    "en": "half",
+    "tr": "yarım, buçuk"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What time is it?",
+    "tr": "Saat kaç?"
+   },
+   {
+    "en": "It's three o'clock.",
+    "tr": "Saat üç."
+   },
+   {
+    "en": "It's half past five.",
+    "tr": "Saat beş buçuk."
+   },
+   {
+    "en": "What day is it today?",
+    "tr": "Bugün günlerden ne?"
+   },
+   {
+    "en": "See you on Monday.",
+    "tr": "Pazartesi görüşürüz."
+   },
+   {
+    "en": "What's your phone number?",
+    "tr": "Telefon numaran ne?"
+   },
+   {
+    "en": "Just a minute.",
+    "tr": "Bir dakika."
+   }
+  ],
+  "grammar": {
+   "title": "at / on / in ile zaman",
+   "points": [
+    "Saat için at: at 7, at noon.",
+    "Gün için on: on Monday, on Friday.",
+    "Ay, yıl ve gün bölümü için in: in May, in 2026, in the morning."
+   ],
+   "examples": [
+    {
+     "en": "The meeting is at ten.",
+     "tr": "Toplantı saat onda."
+    },
+    {
+     "en": "I work on Saturday.",
+     "tr": "Cumartesi çalışırım."
+    },
+    {
+     "en": "My birthday is in June.",
+     "tr": "Doğum günüm haziranda."
+    },
+    {
+     "en": "I run in the morning.",
+     "tr": "Sabahları koşarım."
+    }
+   ],
+   "tip": "Türkçedeki \"-de\" eki üç farklı kelimeye karşılık gelir. Kısa kural: saat at, gün on, daha uzun süre in.",
+   "drills": [
+    {
+     "q": "See you ___ Friday.",
+     "a": "on",
+     "opts": [
+      "at",
+      "on",
+      "in"
+     ]
+    },
+    {
+     "q": "The bus is ___ 8:30.",
+     "a": "at",
+     "opts": [
+      "at",
+      "on",
+      "in"
+     ]
+    },
+    {
+     "q": "I was born ___ 1990.",
+     "a": "in",
+     "opts": [
+      "at",
+      "on",
+      "in"
+     ]
+    },
+    {
+     "q": "I read ___ the evening.",
+     "a": "in",
+     "opts": [
+      "at",
+      "on",
+      "in"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Buluşma ayarlamak",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Excuse me, what time is it?",
+     "tr": "Afedersiniz, saat kaç?"
+    },
+    {
+     "s": "B",
+     "en": "It's half past four.",
+     "tr": "Dört buçuk."
+    },
+    {
+     "s": "A",
+     "en": "Thanks. Are you free tomorrow?",
+     "tr": "Teşekkürler. Yarın boş musun?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, after six.",
+     "tr": "Evet, altıdan sonra."
+    },
+    {
+     "s": "A",
+     "en": "Great. Let's meet at seven.",
+     "tr": "Harika. Saat yedide buluşalım."
+    },
+    {
+     "s": "B",
+     "en": "OK. See you tomorrow at seven.",
+     "tr": "Tamam. Yarın yedide görüşürüz."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u4",
+  "n": 4,
+  "title": "Ailem",
+  "en": "My family",
+  "icon": "users",
+  "hue": "pink",
+  "goal": "Aileni ve sahip olduklarını anlatırsın.",
+  "words": [
+   {
+    "en": "family",
+    "tr": "aile"
+   },
+   {
+    "en": "mother",
+    "tr": "anne",
+    "ex": {
+     "en": "My mother is a teacher.",
+     "tr": "Annem öğretmen."
+    }
+   },
+   {
+    "en": "father",
+    "tr": "baba"
+   },
+   {
+    "en": "brother",
+    "tr": "erkek kardeş"
+   },
+   {
+    "en": "sister",
+    "tr": "kız kardeş"
+   },
+   {
+    "en": "wife",
+    "tr": "eş (kadın)",
+    "ex": {
+     "en": "My wife is at home.",
+     "tr": "Eşim evde."
+    }
+   },
+   {
+    "en": "husband",
+    "tr": "eş (erkek)"
+   },
+   {
+    "en": "son",
+    "tr": "oğul"
+   },
+   {
+    "en": "daughter",
+    "tr": "kız evlat"
+   },
+   {
+    "en": "children",
+    "tr": "çocuklar"
+   },
+   {
+    "en": "parents",
+    "tr": "anne baba"
+   },
+   {
+    "en": "baby",
+    "tr": "bebek"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Do you have any brothers or sisters?",
+    "tr": "Kardeşin var mı?"
+   },
+   {
+    "en": "I have one sister.",
+    "tr": "Bir kız kardeşim var."
+   },
+   {
+    "en": "This is my wife.",
+    "tr": "Bu benim eşim."
+   },
+   {
+    "en": "Her name is Zeynep.",
+    "tr": "Onun adı Zeynep."
+   },
+   {
+    "en": "We have two daughters.",
+    "tr": "İki kızımız var."
+   },
+   {
+    "en": "They're five and eight.",
+    "tr": "Beş ve sekiz yaşındalar."
+   }
+  ],
+  "grammar": {
+   "title": "have / has ve my, your, his, her",
+   "points": [
+    "\"Var\" demek için have kullanılır: I have a car = Arabam var.",
+    "He, she, it ile has olur: She has a dog.",
+    "Sahiplik: my (benim), your (senin), his (onun, erkek), her (onun, kadın), our (bizim), their (onların)."
+   ],
+   "examples": [
+    {
+     "en": "I have two children.",
+     "tr": "İki çocuğum var."
+    },
+    {
+     "en": "He has a big family.",
+     "tr": "Onun kalabalık bir ailesi var."
+    },
+    {
+     "en": "His wife is a doctor.",
+     "tr": "Onun eşi doktor."
+    },
+    {
+     "en": "Their house is small.",
+     "tr": "Onların evi küçük."
+    }
+   ],
+   "tip": "Türkçede \"o\" erkek ve kadın için aynıdır, İngilizcede değil: his brother (onun, erkek) / her brother (onun, kadın).",
+   "drills": [
+    {
+     "q": "She ___ a son.",
+     "a": "has",
+     "opts": [
+      "have",
+      "has",
+      "is"
+     ]
+    },
+    {
+     "q": "I ___ two sisters.",
+     "a": "have",
+     "opts": [
+      "have",
+      "has",
+      "am"
+     ]
+    },
+    {
+     "q": "Ali loves ___ mother.",
+     "a": "his",
+     "opts": [
+      "his",
+      "her",
+      "their"
+     ]
+    },
+    {
+     "q": "Elif and ___ husband live here.",
+     "a": "her",
+     "opts": [
+      "his",
+      "her",
+      "my"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Fotoğraf albümü",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Is this your family?",
+     "tr": "Bu senin ailen mi?"
+    },
+    {
+     "s": "B",
+     "en": "Yes. This is my wife, Zeynep.",
+     "tr": "Evet. Bu eşim Zeynep."
+    },
+    {
+     "s": "A",
+     "en": "And who are they?",
+     "tr": "Ya onlar kim?"
+    },
+    {
+     "s": "B",
+     "en": "They're my daughters, Lily and Mia.",
+     "tr": "Onlar kızlarım, Lily ve Mia."
+    },
+    {
+     "s": "A",
+     "en": "They're so cute! How old are they?",
+     "tr": "Çok tatlılar! Kaç yaşındalar?"
+    },
+    {
+     "s": "B",
+     "en": "Lily is eight and Mia is five.",
+     "tr": "Lily sekiz, Mia beş yaşında."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u5",
+  "n": 5,
+  "title": "Kafede",
+  "en": "At the café",
+  "icon": "coffee",
+  "hue": "orange",
+  "goal": "Kafede ve restoranda sipariş verirsin.",
+  "words": [
+   {
+    "en": "coffee",
+    "tr": "kahve"
+   },
+   {
+    "en": "tea",
+    "tr": "çay"
+   },
+   {
+    "en": "water",
+    "tr": "su"
+   },
+   {
+    "en": "milk",
+    "tr": "süt"
+   },
+   {
+    "en": "sugar",
+    "tr": "şeker"
+   },
+   {
+    "en": "cake",
+    "tr": "pasta, kek"
+   },
+   {
+    "en": "menu",
+    "tr": "menü"
+   },
+   {
+    "en": "bill",
+    "tr": "hesap"
+   },
+   {
+    "en": "glass",
+    "tr": "bardak",
+    "ex": {
+     "en": "A glass of milk, please.",
+     "tr": "Bir bardak süt, lütfen."
+    }
+   },
+   {
+    "en": "cup",
+    "tr": "fincan"
+   },
+   {
+    "en": "hungry",
+    "tr": "aç"
+   },
+   {
+    "en": "thirsty",
+    "tr": "susamış"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I'd like a coffee, please.",
+    "tr": "Bir kahve istiyorum, lütfen."
+   },
+   {
+    "en": "Can I have a glass of water?",
+    "tr": "Bir bardak su alabilir miyim?"
+   },
+   {
+    "en": "With milk, no sugar.",
+    "tr": "Sütlü, şekersiz."
+   },
+   {
+    "en": "For here or to go?",
+    "tr": "Burada mı, götürmek için mi?"
+   },
+   {
+    "en": "Can I have the bill, please?",
+    "tr": "Hesabı alabilir miyim, lütfen?"
+   },
+   {
+    "en": "How much is it?",
+    "tr": "Ne kadar?"
+   },
+   {
+    "en": "Keep the change.",
+    "tr": "Üstü kalsın."
+   }
+  ],
+  "grammar": {
+   "title": "Kibar istek: I'd like / Can I have",
+   "points": [
+    "\"I want\" kaba duyulabilir. Sipariş verirken \"I'd like\" (= I would like) kullan.",
+    "Kısa ve kibar istek: Can I have...? / Could I have...?",
+    "Sayılabilen tek şey için a / an: a coffee. Sayılamayan için some: some water, some milk."
+   ],
+   "examples": [
+    {
+     "en": "I'd like a tea, please.",
+     "tr": "Bir çay rica ediyorum."
+    },
+    {
+     "en": "Could I have some milk?",
+     "tr": "Biraz süt alabilir miyim?"
+    },
+    {
+     "en": "Can I have the menu?",
+     "tr": "Menüyü alabilir miyim?"
+    },
+    {
+     "en": "I'd like some cake.",
+     "tr": "Biraz pasta istiyorum."
+    }
+   ],
+   "tip": "Cümle sonuna \"please\" eklemek İngilizcede çok önemlidir. Türkçedeki \"rica etsem\" kadar doğaldır.",
+   "drills": [
+    {
+     "q": "I'd ___ a coffee, please.",
+     "a": "like",
+     "opts": [
+      "like",
+      "want",
+      "have"
+     ]
+    },
+    {
+     "q": "Can I ___ the bill?",
+     "a": "have",
+     "opts": [
+      "have",
+      "like",
+      "want"
+     ]
+    },
+    {
+     "q": "Could I have ___ water?",
+     "a": "some",
+     "opts": [
+      "a",
+      "an",
+      "some"
+     ]
+    },
+    {
+     "q": "Can I have ___ egg?",
+     "a": "an",
+     "opts": [
+      "a",
+      "an",
+      "some"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Sipariş",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hi! What can I get you?",
+     "tr": "Merhaba! Ne alırsınız?"
+    },
+    {
+     "s": "B",
+     "en": "I'd like a coffee, please.",
+     "tr": "Bir kahve rica ediyorum."
+    },
+    {
+     "s": "A",
+     "en": "With milk?",
+     "tr": "Sütlü mü?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, with milk, no sugar.",
+     "tr": "Evet, sütlü, şekersiz."
+    },
+    {
+     "s": "A",
+     "en": "Anything else?",
+     "tr": "Başka bir şey?"
+    },
+    {
+     "s": "B",
+     "en": "Can I have a glass of water too?",
+     "tr": "Bir bardak su da alabilir miyim?"
+    },
+    {
+     "s": "A",
+     "en": "Sure. For here or to go?",
+     "tr": "Tabii. Burada mı, götürmek için mi?"
+    },
+    {
+     "s": "B",
+     "en": "For here, thanks.",
+     "tr": "Burada, teşekkürler."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u6",
+  "n": 6,
+  "title": "Günlük rutin",
+  "en": "Daily routine",
+  "icon": "sun",
+  "hue": "amber",
+  "goal": "Gününü ve alışkanlıklarını anlatırsın.",
+  "words": [
+   {
+    "en": "get up",
+    "tr": "kalkmak"
+   },
+   {
+    "en": "breakfast",
+    "tr": "kahvaltı"
+   },
+   {
+    "en": "go",
+    "tr": "gitmek"
+   },
+   {
+    "en": "home",
+    "tr": "ev"
+   },
+   {
+    "en": "usually",
+    "tr": "genellikle"
+   },
+   {
+    "en": "always",
+    "tr": "her zaman"
+   },
+   {
+    "en": "never",
+    "tr": "asla"
+   },
+   {
+    "en": "sometimes",
+    "tr": "bazen"
+   },
+   {
+    "en": "early",
+    "tr": "erken"
+   },
+   {
+    "en": "late",
+    "tr": "geç"
+   },
+   {
+    "en": "cook",
+    "tr": "yemek pişirmek"
+   },
+   {
+    "en": "sleep",
+    "tr": "uyumak"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I get up at seven.",
+    "tr": "Yedide kalkarım."
+   },
+   {
+    "en": "I usually have breakfast at home.",
+    "tr": "Genellikle evde kahvaltı yaparım."
+   },
+   {
+    "en": "I go to work by bus.",
+    "tr": "İşe otobüsle giderim."
+   },
+   {
+    "en": "What do you do on weekends?",
+    "tr": "Hafta sonları ne yaparsın?"
+   },
+   {
+    "en": "I never work on Sundays.",
+    "tr": "Pazar günleri asla çalışmam."
+   },
+   {
+    "en": "I go to bed late.",
+    "tr": "Geç yatarım."
+   }
+  ],
+  "grammar": {
+   "title": "Geniş zaman (present simple)",
+   "points": [
+    "Alışkanlıklar için fiilin yalın hâli: I work, you work, they work.",
+    "He, she, it ile fiile -s eklenir: she works, he goes, it has.",
+    "Soru ve olumsuzda do / does: Do you work? She doesn't work.",
+    "Sıklık kelimeleri fiilden önce gelir: I always get up early."
+   ],
+   "examples": [
+    {
+     "en": "She works in a bank.",
+     "tr": "O bir bankada çalışır."
+    },
+    {
+     "en": "Do you cook every day?",
+     "tr": "Her gün yemek yapar mısın?"
+    },
+    {
+     "en": "He doesn't drink coffee.",
+     "tr": "O kahve içmez."
+    },
+    {
+     "en": "I sometimes watch TV.",
+     "tr": "Bazen televizyon izlerim."
+    }
+   ],
+   "tip": "Türk öğrencilerin en sık hatası: \"She work\". He, she ve it ile -s ekini unutma.",
+   "drills": [
+    {
+     "q": "She ___ to work by car.",
+     "a": "goes",
+     "opts": [
+      "go",
+      "goes",
+      "going"
+     ]
+    },
+    {
+     "q": "___ you get up early?",
+     "a": "Do",
+     "opts": [
+      "Do",
+      "Does",
+      "Are"
+     ]
+    },
+    {
+     "q": "He ___ eat meat.",
+     "a": "doesn't",
+     "opts": [
+      "don't",
+      "doesn't",
+      "isn't"
+     ]
+    },
+    {
+     "q": "I ___ late on Fridays.",
+     "a": "sleep",
+     "opts": [
+      "sleep",
+      "sleeps",
+      "sleeping"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "İş arkadaşıyla sohbet",
+   "lines": [
+    {
+     "s": "A",
+     "en": "You're always so early! When do you get up?",
+     "tr": "Hep çok erkencisin! Kaçta kalkıyorsun?"
+    },
+    {
+     "s": "B",
+     "en": "I get up at six thirty.",
+     "tr": "Altı buçukta kalkarım."
+    },
+    {
+     "s": "A",
+     "en": "Wow. Do you have breakfast at home?",
+     "tr": "Vay. Evde kahvaltı yapıyor musun?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, I usually have tea and eggs.",
+     "tr": "Evet, genellikle çay ve yumurta."
+    },
+    {
+     "s": "A",
+     "en": "And what do you do in the evening?",
+     "tr": "Ya akşamları ne yaparsın?"
+    },
+    {
+     "s": "B",
+     "en": "I cook and play with my kids.",
+     "tr": "Yemek yaparım ve çocuklarımla oynarım."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u7",
+  "n": 7,
+  "title": "Yol tarifi",
+  "en": "Directions",
+  "icon": "map-pin",
+  "hue": "green",
+  "goal": "Yer sorar, yol tarifini anlarsın.",
+  "words": [
+   {
+    "en": "street",
+    "tr": "sokak, cadde"
+   },
+   {
+    "en": "left",
+    "tr": "sol",
+    "ex": {
+     "en": "The bank is on the left.",
+     "tr": "Banka solda."
+    }
+   },
+   {
+    "en": "right",
+    "tr": "sağ",
+    "ex": {
+     "en": "Turn right here.",
+     "tr": "Burada sağa dönün."
+    }
+   },
+   {
+    "en": "straight",
+    "tr": "düz",
+    "ex": {
+     "en": "Go straight.",
+     "tr": "Düz gidin."
+    }
+   },
+   {
+    "en": "near",
+    "tr": "yakın"
+   },
+   {
+    "en": "far",
+    "tr": "uzak"
+   },
+   {
+    "en": "next to",
+    "tr": "yanında"
+   },
+   {
+    "en": "station",
+    "tr": "istasyon"
+   },
+   {
+    "en": "bank",
+    "tr": "banka"
+   },
+   {
+    "en": "hospital",
+    "tr": "hastane"
+   },
+   {
+    "en": "pharmacy",
+    "tr": "eczane"
+   },
+   {
+    "en": "corner",
+    "tr": "köşe"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Excuse me, where is the station?",
+    "tr": "Afedersiniz, istasyon nerede?"
+   },
+   {
+    "en": "Is there a pharmacy near here?",
+    "tr": "Buralarda eczane var mı?"
+   },
+   {
+    "en": "Go straight on.",
+    "tr": "Dümdüz gidin."
+   },
+   {
+    "en": "Turn left at the corner.",
+    "tr": "Köşeden sola dönün."
+   },
+   {
+    "en": "It's next to the bank.",
+    "tr": "Bankanın yanında."
+   },
+   {
+    "en": "Is it far?",
+    "tr": "Uzak mı?"
+   },
+   {
+    "en": "It's a five-minute walk.",
+    "tr": "Yürüyerek beş dakika."
+   }
+  ],
+  "grammar": {
+   "title": "there is / there are ve emir cümlesi",
+   "points": [
+    "\"Var\" (bir yerde) demek için: there is (tekil), there are (çoğul).",
+    "Soru: Is there a bank? / Are there any shops?",
+    "Yol tarifinde fiilin yalın hâli kullanılır: Turn left. Go straight. Take the bus."
+   ],
+   "examples": [
+    {
+     "en": "There is a café on the corner.",
+     "tr": "Köşede bir kafe var."
+    },
+    {
+     "en": "There are two banks here.",
+     "tr": "Burada iki banka var."
+    },
+    {
+     "en": "Is there a hospital near here?",
+     "tr": "Yakında hastane var mı?"
+    },
+    {
+     "en": "Take the second street on the right.",
+     "tr": "Sağdaki ikinci sokağa girin."
+    }
+   ],
+   "tip": "\"Have\" sahip olmak içindir. Bir yerde bir şey var demek için \"there is\" kullanılır: \"Here has a bank\" yanlış.",
+   "drills": [
+    {
+     "q": "There ___ a pharmacy here.",
+     "a": "is",
+     "opts": [
+      "is",
+      "are",
+      "has"
+     ]
+    },
+    {
+     "q": "There ___ three hotels.",
+     "a": "are",
+     "opts": [
+      "is",
+      "are",
+      "have"
+     ]
+    },
+    {
+     "q": "___ there a bank near here?",
+     "a": "Is",
+     "opts": [
+      "Is",
+      "Are",
+      "Has"
+     ]
+    },
+    {
+     "q": "___ left at the station.",
+     "a": "Turn",
+     "opts": [
+      "Turn",
+      "Turns",
+      "Turning"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Kaybolunca",
+   "lines": [
+    {
+     "s": "B",
+     "en": "Excuse me, is there a pharmacy near here?",
+     "tr": "Afedersiniz, yakında eczane var mı?"
+    },
+    {
+     "s": "A",
+     "en": "Yes, there is. Go straight on.",
+     "tr": "Evet, var. Dümdüz gidin."
+    },
+    {
+     "s": "B",
+     "en": "OK, straight on.",
+     "tr": "Tamam, düz."
+    },
+    {
+     "s": "A",
+     "en": "Then turn left at the bank. It's next to a café.",
+     "tr": "Sonra bankadan sola dönün. Bir kafenin yanında."
+    },
+    {
+     "s": "B",
+     "en": "Is it far?",
+     "tr": "Uzak mı?"
+    },
+    {
+     "s": "A",
+     "en": "No, it's a five-minute walk.",
+     "tr": "Hayır, yürüyerek beş dakika."
+    },
+    {
+     "s": "B",
+     "en": "Thank you very much!",
+     "tr": "Çok teşekkür ederim!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8",
+  "n": 8,
+  "title": "Alışveriş",
+  "en": "Shopping",
+  "icon": "shopping-bag",
+  "hue": "rose",
+  "goal": "Fiyat sorar, beden ve renk seçersin.",
+  "words": [
+   {
+    "en": "buy",
+    "tr": "satın almak",
+    "ex": {
+     "en": "I want to buy a car.",
+     "tr": "Bir araba satın almak istiyorum."
+    }
+   },
+   {
+    "en": "price",
+    "tr": "fiyat",
+    "ex": {
+     "en": "What is the price?",
+     "tr": "Fiyatı ne?"
+    }
+   },
+   {
+    "en": "cheap",
+    "tr": "ucuz"
+   },
+   {
+    "en": "expensive",
+    "tr": "pahalı"
+   },
+   {
+    "en": "size",
+    "tr": "beden",
+    "ex": {
+     "en": "What size is this shirt?",
+     "tr": "Bu gömlek kaç beden?"
+    }
+   },
+   {
+    "en": "small",
+    "tr": "küçük"
+   },
+   {
+    "en": "large",
+    "tr": "büyük"
+   },
+   {
+    "en": "black",
+    "tr": "siyah",
+    "ex": {
+     "en": "I have a black car.",
+     "tr": "Siyah bir arabam var."
+    }
+   },
+   {
+    "en": "white",
+    "tr": "beyaz"
+   },
+   {
+    "en": "blue",
+    "tr": "mavi",
+    "ex": {
+     "en": "The sky is blue.",
+     "tr": "Gökyüzü mavi."
+    }
+   },
+   {
+    "en": "shoes",
+    "tr": "ayakkabı",
+    "ex": {
+     "en": "These shoes are new.",
+     "tr": "Bu ayakkabılar yeni."
+    }
+   },
+   {
+    "en": "card",
+    "tr": "kart"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "How much is this?",
+    "tr": "Bu ne kadar?"
+   },
+   {
+    "en": "How much are these shoes?",
+    "tr": "Bu ayakkabılar ne kadar?"
+   },
+   {
+    "en": "Do you have this in blue?",
+    "tr": "Bunun mavisi var mı?"
+   },
+   {
+    "en": "Can I try it on?",
+    "tr": "Deneyebilir miyim?"
+   },
+   {
+    "en": "It's too small.",
+    "tr": "Çok küçük."
+   },
+   {
+    "en": "I'll take it.",
+    "tr": "Bunu alıyorum."
+   },
+   {
+    "en": "Can I pay by card?",
+    "tr": "Kartla ödeyebilir miyim?"
+   }
+  ],
+  "grammar": {
+   "title": "this / that / these / those ve çoğul",
+   "points": [
+    "Yakındaki tek şey this, uzaktaki tek şey that.",
+    "Yakındaki birden çok şey these, uzaktakiler those.",
+    "Çoğul için genelde -s: shirt → shirts. Bazıları düzensiz: child → children, man → men."
+   ],
+   "examples": [
+    {
+     "en": "This shirt is cheap.",
+     "tr": "Bu gömlek ucuz."
+    },
+    {
+     "en": "That bag is expensive.",
+     "tr": "Şu çanta pahalı."
+    },
+    {
+     "en": "These shoes are too big.",
+     "tr": "Bu ayakkabılar çok büyük."
+    },
+    {
+     "en": "How much are those?",
+     "tr": "Şunlar ne kadar?"
+    }
+   ],
+   "tip": "Türkçede \"iki elma\" deriz, İngilizcede sayıdan sonra çoğul gerekir: two apples. \"Two apple\" yanlış.",
+   "drills": [
+    {
+     "q": "How much are ___ shoes?",
+     "a": "these",
+     "opts": [
+      "this",
+      "these",
+      "that"
+     ]
+    },
+    {
+     "q": "___ jacket over there is nice.",
+     "a": "That",
+     "opts": [
+      "That",
+      "Those",
+      "These"
+     ]
+    },
+    {
+     "q": "I have three ___.",
+     "a": "children",
+     "opts": [
+      "child",
+      "childs",
+      "children"
+     ]
+    },
+    {
+     "q": "Two ___, please.",
+     "a": "coffees",
+     "opts": [
+      "coffee",
+      "coffees",
+      "a coffee"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Mağazada",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hi, can I help you?",
+     "tr": "Merhaba, yardımcı olabilir miyim?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, how much is this jacket?",
+     "tr": "Evet, bu ceket ne kadar?"
+    },
+    {
+     "s": "A",
+     "en": "It's sixty dollars.",
+     "tr": "Altmış dolar."
+    },
+    {
+     "s": "B",
+     "en": "Do you have it in black?",
+     "tr": "Siyahı var mı?"
+    },
+    {
+     "s": "A",
+     "en": "Yes. What size are you?",
+     "tr": "Evet. Bedeniniz ne?"
+    },
+    {
+     "s": "B",
+     "en": "Large, please. Can I try it on?",
+     "tr": "Büyük beden, lütfen. Deneyebilir miyim?"
+    },
+    {
+     "s": "A",
+     "en": "Of course. The changing room is there.",
+     "tr": "Tabii. Kabin şurada."
+    },
+    {
+     "s": "B",
+     "en": "Thanks. I'll take it. Can I pay by card?",
+     "tr": "Teşekkürler. Alıyorum. Kartla ödeyebilir miyim?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u9",
+  "n": 9,
+  "title": "Hafta sonun nasıldı",
+  "en": "Last weekend",
+  "icon": "calendar-event",
+  "hue": "indigo",
+  "goal": "Geçmişte yaptıklarını anlatırsın.",
+  "words": [
+   {
+    "en": "yesterday",
+    "tr": "dün"
+   },
+   {
+    "en": "last",
+    "tr": "geçen",
+    "ex": {
+     "en": "I saw him last week.",
+     "tr": "Onu geçen hafta gördüm."
+    }
+   },
+   {
+    "en": "ago",
+    "tr": "önce"
+   },
+   {
+    "en": "was",
+    "tr": "idi (I, he, she, it)"
+   },
+   {
+    "en": "were",
+    "tr": "idi (you, we, they)"
+   },
+   {
+    "en": "went",
+    "tr": "gitti"
+   },
+   {
+    "en": "saw",
+    "tr": "gördü"
+   },
+   {
+    "en": "ate",
+    "tr": "yedi"
+   },
+   {
+    "en": "had",
+    "tr": "vardı, yaptı",
+    "ex": {
+     "en": "I had a cat.",
+     "tr": "Bir kedim vardı."
+    }
+   },
+   {
+    "en": "visited",
+    "tr": "ziyaret etti"
+   },
+   {
+    "en": "watched",
+    "tr": "izledi"
+   },
+   {
+    "en": "weekend",
+    "tr": "hafta sonu"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "How was your weekend?",
+    "tr": "Hafta sonun nasıldı?"
+   },
+   {
+    "en": "It was great, thanks.",
+    "tr": "Harikaydı, teşekkürler."
+   },
+   {
+    "en": "What did you do?",
+    "tr": "Ne yaptın?"
+   },
+   {
+    "en": "I visited my parents.",
+    "tr": "Ailemi ziyaret ettim."
+   },
+   {
+    "en": "We went to the beach.",
+    "tr": "Sahile gittik."
+   },
+   {
+    "en": "I didn't do much.",
+    "tr": "Pek bir şey yapmadım."
+   }
+  ],
+  "grammar": {
+   "title": "Geçmiş zaman (past simple)",
+   "points": [
+    "be → was (I, he, she, it) / were (you, we, they).",
+    "Düzenli fiillere -ed eklenir: watch → watched, visit → visited.",
+    "Sık kullanılan düzensiz fiiller: go → went, have → had, see → saw, eat → ate.",
+    "Soru ve olumsuzda did + yalın fiil: Did you go? I didn't go."
+   ],
+   "examples": [
+    {
+     "en": "I was tired yesterday.",
+     "tr": "Dün yorgundum."
+    },
+    {
+     "en": "We watched a film.",
+     "tr": "Bir film izledik."
+    },
+    {
+     "en": "Did you see Murat?",
+     "tr": "Murat'ı gördün mü?"
+    },
+    {
+     "en": "She didn't go to work.",
+     "tr": "O işe gitmedi."
+    }
+   ],
+   "tip": "\"Did\" geldiyse fiil yalın kalır: \"Did you went?\" yanlış, \"Did you go?\" doğru.",
+   "drills": [
+    {
+     "q": "Yesterday I ___ to the park.",
+     "a": "went",
+     "opts": [
+      "go",
+      "went",
+      "goed"
+     ]
+    },
+    {
+     "q": "___ you have a good weekend?",
+     "a": "Did",
+     "opts": [
+      "Did",
+      "Were",
+      "Do"
+     ]
+    },
+    {
+     "q": "They ___ at home last night.",
+     "a": "were",
+     "opts": [
+      "was",
+      "were",
+      "are"
+     ]
+    },
+    {
+     "q": "I didn't ___ TV.",
+     "a": "watch",
+     "opts": [
+      "watch",
+      "watched",
+      "watching"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Pazartesi sabahı",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Morning! How was your weekend?",
+     "tr": "Günaydın! Hafta sonun nasıldı?"
+    },
+    {
+     "s": "B",
+     "en": "It was great, thanks.",
+     "tr": "Harikaydı, teşekkürler."
+    },
+    {
+     "s": "A",
+     "en": "What did you do?",
+     "tr": "Ne yaptın?"
+    },
+    {
+     "s": "B",
+     "en": "We went to the beach on Saturday.",
+     "tr": "Cumartesi sahile gittik."
+    },
+    {
+     "s": "A",
+     "en": "Nice! And on Sunday?",
+     "tr": "Güzel! Ya pazar?"
+    },
+    {
+     "s": "B",
+     "en": "I visited my parents. We had lunch together.",
+     "tr": "Ailemi ziyaret ettim. Birlikte öğle yemeği yedik."
+    },
+    {
+     "s": "A",
+     "en": "Sounds lovely.",
+     "tr": "Kulağa çok güzel geliyor."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u10",
+  "n": 10,
+  "title": "Planlar",
+  "en": "Plans",
+  "icon": "rocket",
+  "hue": "cyan",
+  "goal": "Plan yapar, davet eder ve davete cevap verirsin.",
+  "words": [
+   {
+    "en": "plan",
+    "tr": "plan"
+   },
+   {
+    "en": "next",
+    "tr": "gelecek, sonraki"
+   },
+   {
+    "en": "tonight",
+    "tr": "bu akşam"
+   },
+   {
+    "en": "going to",
+    "tr": "-ecek (planlı)"
+   },
+   {
+    "en": "will",
+    "tr": "-ecek"
+   },
+   {
+    "en": "want",
+    "tr": "istemek",
+    "ex": {
+     "en": "I want some water.",
+     "tr": "Biraz su istiyorum."
+    }
+   },
+   {
+    "en": "free",
+    "tr": "boş, serbest",
+    "ex": {
+     "en": "Are you free tonight?",
+     "tr": "Bu akşam boş musun?"
+    }
+   },
+   {
+    "en": "busy",
+    "tr": "meşgul"
+   },
+   {
+    "en": "maybe",
+    "tr": "belki"
+   },
+   {
+    "en": "sure",
+    "tr": "tabii"
+   },
+   {
+    "en": "holiday",
+    "tr": "tatil"
+   },
+   {
+    "en": "dinner",
+    "tr": "akşam yemeği"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What are you doing tonight?",
+    "tr": "Bu akşam ne yapıyorsun?"
+   },
+   {
+    "en": "Do you want to get dinner?",
+    "tr": "Akşam yemeği yemek ister misin?"
+   },
+   {
+    "en": "Sure, I'd love to.",
+    "tr": "Tabii, çok isterim."
+   },
+   {
+    "en": "Sorry, I'm busy.",
+    "tr": "Kusura bakma, meşgulüm."
+   },
+   {
+    "en": "Maybe next week?",
+    "tr": "Belki gelecek hafta?"
+   },
+   {
+    "en": "I'm going to visit London.",
+    "tr": "Londra'yı ziyaret edeceğim."
+   },
+   {
+    "en": "I'll call you later.",
+    "tr": "Seni sonra ararım."
+   }
+  ],
+  "grammar": {
+   "title": "going to ve will",
+   "points": [
+    "Önceden karar verilmiş planlar için am/is/are + going to + fiil: I'm going to travel.",
+    "Konuşma anında verilen kararlar ve sözler için will: I'll help you.",
+    "Davet için: Do you want to...? / Would you like to...?"
+   ],
+   "examples": [
+    {
+     "en": "We're going to buy a car.",
+     "tr": "Bir araba alacağız."
+    },
+    {
+     "en": "Are you going to come?",
+     "tr": "Gelecek misin?"
+    },
+    {
+     "en": "I'll have the soup.",
+     "tr": "Ben çorba alayım."
+    },
+    {
+     "en": "Would you like to join us?",
+     "tr": "Bize katılmak ister misin?"
+    }
+   ],
+   "tip": "Telefon çalınca \"I'll get it!\" (Ben bakarım!) denir. Anlık karar her zaman will ile kurulur.",
+   "drills": [
+    {
+     "q": "I'm ___ to visit my aunt.",
+     "a": "going",
+     "opts": [
+      "going",
+      "will",
+      "go"
+     ]
+    },
+    {
+     "q": "The phone! I ___ answer it.",
+     "a": "'ll",
+     "opts": [
+      "'ll",
+      "'m going",
+      "am"
+     ]
+    },
+    {
+     "q": "Do you want ___ come?",
+     "a": "to",
+     "opts": [
+      "to",
+      "for",
+      "-"
+     ]
+    },
+    {
+     "q": "___ you like some tea?",
+     "a": "Would",
+     "opts": [
+      "Would",
+      "Will",
+      "Do"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Davet",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hey, what are you doing on Friday?",
+     "tr": "Selam, cuma ne yapıyorsun?"
+    },
+    {
+     "s": "B",
+     "en": "Nothing. Why?",
+     "tr": "Hiçbir şey. Neden?"
+    },
+    {
+     "s": "A",
+     "en": "Do you want to get dinner?",
+     "tr": "Akşam yemeği yemek ister misin?"
+    },
+    {
+     "s": "B",
+     "en": "Sure, I'd love to. Where?",
+     "tr": "Tabii, çok isterim. Nerede?"
+    },
+    {
+     "s": "A",
+     "en": "There's a new Italian place near the station.",
+     "tr": "İstasyonun yakınında yeni bir İtalyan restoranı var."
+    },
+    {
+     "s": "B",
+     "en": "Great. I'll book a table.",
+     "tr": "Harika. Ben masa ayırtırım."
+    },
+    {
+     "s": "A",
+     "en": "Perfect. See you on Friday!",
+     "tr": "Mükemmel. Cuma görüşürüz!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u11",
+  "n": 11,
+  "title": "Evim",
+  "en": "My home",
+  "icon": "home",
+  "hue": "sky",
+  "goal": "Evini, odalarını ve eşyaların yerini anlatırsın.",
+  "words": [
+   {
+    "en": "house",
+    "tr": "ev (bina)"
+   },
+   {
+    "en": "flat",
+    "tr": "daire",
+    "ex": {
+     "en": "I live in a small flat.",
+     "tr": "Küçük bir dairede oturuyorum."
+    }
+   },
+   {
+    "en": "room",
+    "tr": "oda"
+   },
+   {
+    "en": "kitchen",
+    "tr": "mutfak"
+   },
+   {
+    "en": "bathroom",
+    "tr": "banyo"
+   },
+   {
+    "en": "bedroom",
+    "tr": "yatak odası"
+   },
+   {
+    "en": "living room",
+    "tr": "oturma odası"
+   },
+   {
+    "en": "table",
+    "tr": "masa",
+    "ex": {
+     "en": "The keys are on the table.",
+     "tr": "Anahtarlar masanın üstünde."
+    }
+   },
+   {
+    "en": "chair",
+    "tr": "sandalye"
+   },
+   {
+    "en": "bed",
+    "tr": "yatak"
+   },
+   {
+    "en": "window",
+    "tr": "pencere"
+   },
+   {
+    "en": "door",
+    "tr": "kapı"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I live in a flat.",
+    "tr": "Bir dairede oturuyorum."
+   },
+   {
+    "en": "It has two bedrooms.",
+    "tr": "İki yatak odası var."
+   },
+   {
+    "en": "The kitchen is small but nice.",
+    "tr": "Mutfak küçük ama güzel."
+   },
+   {
+    "en": "Where are my keys?",
+    "tr": "Anahtarlarım nerede?"
+   },
+   {
+    "en": "They're on the table.",
+    "tr": "Masanın üstündeler."
+   },
+   {
+    "en": "Come in, please.",
+    "tr": "Buyurun, içeri gelin."
+   },
+   {
+    "en": "Make yourself at home.",
+    "tr": "Kendi evin gibi rahat ol."
+   }
+  ],
+  "grammar": {
+   "title": "Yer edatları: in / on / under / between",
+   "points": [
+    "in = içinde: in the box, in the kitchen.",
+    "on = üstünde: on the table, on the wall.",
+    "under = altında, behind = arkasında, between = arasında."
+   ],
+   "examples": [
+    {
+     "en": "The cat is under the bed.",
+     "tr": "Kedi yatağın altında."
+    },
+    {
+     "en": "My phone is in my bag.",
+     "tr": "Telefonum çantamda."
+    },
+    {
+     "en": "The picture is on the wall.",
+     "tr": "Resim duvarda."
+    },
+    {
+     "en": "The car is behind the house.",
+     "tr": "Araba evin arkasında."
+    }
+   ],
+   "tip": "Türkçede tek ek (-de) var, İngilizcede yere göre kelime değişir: masada = on the table, odada = in the room.",
+   "drills": [
+    {
+     "q": "The keys are ___ the table. (üstünde)",
+     "a": "on",
+     "opts": [
+      "on",
+      "in",
+      "under"
+     ]
+    },
+    {
+     "q": "The milk is ___ the fridge. (içinde)",
+     "a": "in",
+     "opts": [
+      "in",
+      "on",
+      "behind"
+     ]
+    },
+    {
+     "q": "The dog is ___ the bed. (altında)",
+     "a": "under",
+     "opts": [
+      "under",
+      "on",
+      "in"
+     ]
+    },
+    {
+     "q": "The bank is ___ the café and the hotel. (arasında)",
+     "a": "between",
+     "opts": [
+      "between",
+      "behind",
+      "under"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Yeni ev",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Your new flat is lovely!",
+     "tr": "Yeni dairen çok güzel!"
+    },
+    {
+     "s": "B",
+     "en": "Thanks! Come in, please.",
+     "tr": "Teşekkürler! Buyur, içeri gel."
+    },
+    {
+     "s": "A",
+     "en": "How many bedrooms does it have?",
+     "tr": "Kaç yatak odası var?"
+    },
+    {
+     "s": "B",
+     "en": "It has two bedrooms and a big living room.",
+     "tr": "İki yatak odası ve büyük bir oturma odası var."
+    },
+    {
+     "s": "A",
+     "en": "And where is the kitchen?",
+     "tr": "Peki mutfak nerede?"
+    },
+    {
+     "s": "B",
+     "en": "It's next to the living room.",
+     "tr": "Oturma odasının yanında."
+    },
+    {
+     "s": "A",
+     "en": "I love the big windows.",
+     "tr": "Büyük pencerelere bayıldım."
+    },
+    {
+     "s": "B",
+     "en": "Me too. Make yourself at home!",
+     "tr": "Ben de. Kendi evin gibi rahat ol!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u12",
+  "n": 12,
+  "title": "Şu an",
+  "en": "Right now",
+  "icon": "activity",
+  "hue": "violet",
+  "goal": "Şu anda ne yaptığını sorar ve anlatırsın.",
+  "words": [
+   {
+    "en": "now",
+    "tr": "şimdi"
+   },
+   {
+    "en": "right now",
+    "tr": "tam şu an"
+   },
+   {
+    "en": "read",
+    "tr": "okumak"
+   },
+   {
+    "en": "write",
+    "tr": "yazmak"
+   },
+   {
+    "en": "listen",
+    "tr": "dinlemek"
+   },
+   {
+    "en": "watch",
+    "tr": "izlemek"
+   },
+   {
+    "en": "wait",
+    "tr": "beklemek"
+   },
+   {
+    "en": "drive",
+    "tr": "araba kullanmak"
+   },
+   {
+    "en": "study",
+    "tr": "ders çalışmak"
+   },
+   {
+    "en": "talk",
+    "tr": "konuşmak, sohbet etmek"
+   },
+   {
+    "en": "rain",
+    "tr": "yağmur, yağmak"
+   },
+   {
+    "en": "wear",
+    "tr": "giymek"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What are you doing?",
+    "tr": "Ne yapıyorsun?"
+   },
+   {
+    "en": "I'm cooking dinner.",
+    "tr": "Akşam yemeği pişiriyorum."
+   },
+   {
+    "en": "I'm waiting for the bus.",
+    "tr": "Otobüs bekliyorum."
+   },
+   {
+    "en": "She's talking on the phone.",
+    "tr": "Telefonla konuşuyor."
+   },
+   {
+    "en": "It's raining outside.",
+    "tr": "Dışarıda yağmur yağıyor."
+   },
+   {
+    "en": "I can't talk right now.",
+    "tr": "Şu an konuşamam."
+   },
+   {
+    "en": "Call me back later.",
+    "tr": "Beni sonra geri ara."
+   }
+  ],
+  "grammar": {
+   "title": "Şimdiki zaman (present continuous)",
+   "points": [
+    "Şu anda olan şey için am / is / are + fiil-ing: I'm reading.",
+    "Olumsuz: I'm not working. Soru: Are you working?",
+    "Geniş zamanla farkı: I work every day (her gün) / I'm working now (şu an)."
+   ],
+   "examples": [
+    {
+     "en": "I'm reading a book.",
+     "tr": "Kitap okuyorum."
+    },
+    {
+     "en": "They're watching TV.",
+     "tr": "Televizyon izliyorlar."
+    },
+    {
+     "en": "Is he driving?",
+     "tr": "O araba mı kullanıyor?"
+    },
+    {
+     "en": "We aren't studying now.",
+     "tr": "Şu an ders çalışmıyoruz."
+    }
+   ],
+   "tip": "-ing tek başına yetmez: \"I reading\" yanlış, \"I'm reading\" doğru. Türkçedeki \"-yor\" ekinin karşılığı am/is/are ile -ing birlikte.",
+   "drills": [
+    {
+     "q": "She ___ watching TV now.",
+     "a": "is",
+     "opts": [
+      "am",
+      "is",
+      "are"
+     ]
+    },
+    {
+     "q": "I'm ___ for my friend.",
+     "a": "waiting",
+     "opts": [
+      "waiting",
+      "wait",
+      "waits"
+     ]
+    },
+    {
+     "q": "___ you listening?",
+     "a": "Are",
+     "opts": [
+      "Are",
+      "Do",
+      "Is"
+     ]
+    },
+    {
+     "q": "They ___ working today. (çalışmıyorlar)",
+     "a": "aren't",
+     "opts": [
+      "aren't",
+      "isn't",
+      "don't"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Yağmurlu akşam",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hi! What are you doing?",
+     "tr": "Selam! Ne yapıyorsun?"
+    },
+    {
+     "s": "B",
+     "en": "I'm cooking dinner. And you?",
+     "tr": "Akşam yemeği pişiriyorum. Ya sen?"
+    },
+    {
+     "s": "A",
+     "en": "I'm waiting for the bus. It's raining!",
+     "tr": "Otobüs bekliyorum. Yağmur yağıyor!"
+    },
+    {
+     "s": "B",
+     "en": "Oh no! Do you have an umbrella?",
+     "tr": "Eyvah! Şemsiyen var mı?"
+    },
+    {
+     "s": "A",
+     "en": "No, I don't. I'm getting wet.",
+     "tr": "Hayır, yok. Islanıyorum."
+    },
+    {
+     "s": "B",
+     "en": "Come here after work. Dinner is ready at seven.",
+     "tr": "İşten sonra buraya gel. Yemek yedide hazır."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u13",
+  "n": 13,
+  "title": "Market",
+  "en": "At the market",
+  "icon": "shopping-cart",
+  "hue": "green",
+  "goal": "Market alışverişi yapar, miktar sorarsın.",
+  "words": [
+   {
+    "en": "bread",
+    "tr": "ekmek"
+   },
+   {
+    "en": "egg",
+    "tr": "yumurta"
+   },
+   {
+    "en": "cheese",
+    "tr": "peynir"
+   },
+   {
+    "en": "fruit",
+    "tr": "meyve"
+   },
+   {
+    "en": "vegetable",
+    "tr": "sebze"
+   },
+   {
+    "en": "apple",
+    "tr": "elma"
+   },
+   {
+    "en": "rice",
+    "tr": "pirinç"
+   },
+   {
+    "en": "meat",
+    "tr": "et"
+   },
+   {
+    "en": "chicken",
+    "tr": "tavuk"
+   },
+   {
+    "en": "bag",
+    "tr": "poşet, çanta"
+   },
+   {
+    "en": "kilo",
+    "tr": "kilo"
+   },
+   {
+    "en": "bottle",
+    "tr": "şişe"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I need some bread.",
+    "tr": "Biraz ekmeğe ihtiyacım var."
+   },
+   {
+    "en": "Do we have any eggs?",
+    "tr": "Evde yumurta var mı?"
+   },
+   {
+    "en": "How much is a kilo of apples?",
+    "tr": "Elmanın kilosu ne kadar?"
+   },
+   {
+    "en": "Two bottles of water, please.",
+    "tr": "İki şişe su, lütfen."
+   },
+   {
+    "en": "Do you need a bag?",
+    "tr": "Poşet ister misiniz?"
+   },
+   {
+    "en": "That's all, thanks.",
+    "tr": "Hepsi bu, teşekkürler."
+   }
+  ],
+  "grammar": {
+   "title": "some / any ve how much / how many",
+   "points": [
+    "Olumlu cümlede some: I have some apples.",
+    "Soru ve olumsuzda any: Do you have any milk? I don't have any eggs.",
+    "Sayılabilen için how many (How many eggs?), sayılamayan için how much (How much milk?)."
+   ],
+   "examples": [
+    {
+     "en": "We need some rice.",
+     "tr": "Biraz pirince ihtiyacımız var."
+    },
+    {
+     "en": "There isn't any cheese.",
+     "tr": "Hiç peynir yok."
+    },
+    {
+     "en": "How many apples do you want?",
+     "tr": "Kaç elma istiyorsun?"
+    },
+    {
+     "en": "How much water do you drink?",
+     "tr": "Ne kadar su içiyorsun?"
+    }
+   ],
+   "tip": "Su, süt, ekmek ve pirinç sayılamaz: \"two breads\" değil, \"some bread\" ya da \"two loaves of bread\" denir.",
+   "drills": [
+    {
+     "q": "I don't have ___ money.",
+     "a": "any",
+     "opts": [
+      "some",
+      "any",
+      "a"
+     ]
+    },
+    {
+     "q": "How ___ eggs do we need?",
+     "a": "many",
+     "opts": [
+      "much",
+      "many",
+      "any"
+     ]
+    },
+    {
+     "q": "How ___ milk is there?",
+     "a": "much",
+     "opts": [
+      "much",
+      "many",
+      "a"
+     ]
+    },
+    {
+     "q": "We need ___ bread. (biraz)",
+     "a": "some",
+     "opts": [
+      "some",
+      "any",
+      "many"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Pazarda",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Good morning! Can I help you?",
+     "tr": "Günaydın! Yardımcı olabilir miyim?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, how much is a kilo of tomatoes?",
+     "tr": "Evet, domatesin kilosu ne kadar?"
+    },
+    {
+     "s": "A",
+     "en": "Forty lira.",
+     "tr": "Kırk lira."
+    },
+    {
+     "s": "B",
+     "en": "Two kilos, please. Do you have any eggs?",
+     "tr": "İki kilo, lütfen. Yumurtanız var mı?"
+    },
+    {
+     "s": "A",
+     "en": "Yes. How many do you want?",
+     "tr": "Evet. Kaç tane istersiniz?"
+    },
+    {
+     "s": "B",
+     "en": "Ten, please. That's all, thanks.",
+     "tr": "On tane, lütfen. Hepsi bu, teşekkürler."
+    },
+    {
+     "s": "A",
+     "en": "Do you need a bag?",
+     "tr": "Poşet ister misiniz?"
+    },
+    {
+     "s": "B",
+     "en": "No, I have one.",
+     "tr": "Hayır, bende var."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u14",
+  "n": 14,
+  "title": "Hava durumu",
+  "en": "The weather",
+  "icon": "cloud",
+  "hue": "cyan",
+  "goal": "Havayı anlatır, şeyleri karşılaştırırsın.",
+  "words": [
+   {
+    "en": "weather",
+    "tr": "hava (durumu)"
+   },
+   {
+    "en": "sun",
+    "tr": "güneş"
+   },
+   {
+    "en": "hot",
+    "tr": "sıcak",
+    "ex": {
+     "en": "It's very hot today.",
+     "tr": "Bugün hava çok sıcak."
+    }
+   },
+   {
+    "en": "cold",
+    "tr": "soğuk"
+   },
+   {
+    "en": "warm",
+    "tr": "ılık"
+   },
+   {
+    "en": "snow",
+    "tr": "kar"
+   },
+   {
+    "en": "wind",
+    "tr": "rüzgâr"
+   },
+   {
+    "en": "summer",
+    "tr": "yaz"
+   },
+   {
+    "en": "winter",
+    "tr": "kış"
+   },
+   {
+    "en": "spring",
+    "tr": "ilkbahar"
+   },
+   {
+    "en": "autumn",
+    "tr": "sonbahar"
+   },
+   {
+    "en": "better",
+    "tr": "daha iyi"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What's the weather like?",
+    "tr": "Hava nasıl?"
+   },
+   {
+    "en": "It's sunny today.",
+    "tr": "Bugün hava güneşli."
+   },
+   {
+    "en": "It's very cold outside.",
+    "tr": "Dışarısı çok soğuk."
+   },
+   {
+    "en": "It's going to rain tomorrow.",
+    "tr": "Yarın yağmur yağacak."
+   },
+   {
+    "en": "I love summer.",
+    "tr": "Yazı çok severim."
+   },
+   {
+    "en": "Today is warmer than yesterday.",
+    "tr": "Bugün dünden daha ılık."
+   }
+  ],
+  "grammar": {
+   "title": "Karşılaştırma: -er / more ... than",
+   "points": [
+    "Kısa sıfatlara -er: cold → colder, warm → warmer.",
+    "Uzun sıfatlarda more: expensive → more expensive.",
+    "Düzensiz: good → better, bad → worse. \"-den\" karşılığı than: Ankara is colder than Izmir."
+   ],
+   "examples": [
+    {
+     "en": "Winter is colder than autumn.",
+     "tr": "Kış sonbahardan daha soğuk."
+    },
+    {
+     "en": "Today is hotter than yesterday.",
+     "tr": "Bugün dünden daha sıcak."
+    },
+    {
+     "en": "This phone is more expensive.",
+     "tr": "Bu telefon daha pahalı."
+    },
+    {
+     "en": "The weather is better now.",
+     "tr": "Hava şimdi daha iyi."
+    }
+   ],
+   "tip": "\"more colder\" yanlış: ya -er ya more, ikisi birden olmaz. Türkçedeki \"daha\" ya -er ya da more olur.",
+   "drills": [
+    {
+     "q": "Istanbul is ___ than Antalya. (daha soğuk)",
+     "a": "colder",
+     "opts": [
+      "colder",
+      "more cold",
+      "coldest"
+     ]
+    },
+    {
+     "q": "This hotel is ___ expensive. (daha)",
+     "a": "more",
+     "opts": [
+      "more",
+      "most",
+      "than"
+     ]
+    },
+    {
+     "q": "Today is ___ than yesterday. (daha iyi)",
+     "a": "better",
+     "opts": [
+      "better",
+      "gooder",
+      "more good"
+     ]
+    },
+    {
+     "q": "My car is older ___ yours.",
+     "a": "than",
+     "opts": [
+      "than",
+      "that",
+      "then"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Telefonda hava sohbeti",
+   "lines": [
+    {
+     "s": "A",
+     "en": "What's the weather like in Antalya?",
+     "tr": "Antalya'da hava nasıl?"
+    },
+    {
+     "s": "B",
+     "en": "It's sunny and warm.",
+     "tr": "Güneşli ve ılık."
+    },
+    {
+     "s": "A",
+     "en": "Lucky you! It's snowing here.",
+     "tr": "Şanslısın! Burada kar yağıyor."
+    },
+    {
+     "s": "B",
+     "en": "Really? Is it very cold?",
+     "tr": "Gerçekten mi? Çok mu soğuk?"
+    },
+    {
+     "s": "A",
+     "en": "Yes, it's colder than last week.",
+     "tr": "Evet, geçen haftadan daha soğuk."
+    },
+    {
+     "s": "B",
+     "en": "Come here! The weather is better.",
+     "tr": "Buraya gel! Hava daha iyi."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u15",
+  "n": 15,
+  "title": "Doktorda",
+  "en": "At the doctor",
+  "icon": "stethoscope",
+  "hue": "rose",
+  "goal": "Rahatsızlığını anlatır, tavsiye alır ve verirsin.",
+  "words": [
+   {
+    "en": "sick",
+    "tr": "hasta"
+   },
+   {
+    "en": "headache",
+    "tr": "baş ağrısı"
+   },
+   {
+    "en": "fever",
+    "tr": "ateş"
+   },
+   {
+    "en": "cough",
+    "tr": "öksürük"
+   },
+   {
+    "en": "pain",
+    "tr": "ağrı"
+   },
+   {
+    "en": "hurt",
+    "tr": "acımak, ağrımak"
+   },
+   {
+    "en": "medicine",
+    "tr": "ilaç"
+   },
+   {
+    "en": "tired",
+    "tr": "yorgun"
+   },
+   {
+    "en": "rest",
+    "tr": "dinlenmek"
+   },
+   {
+    "en": "appointment",
+    "tr": "randevu"
+   },
+   {
+    "en": "throat",
+    "tr": "boğaz"
+   },
+   {
+    "en": "stomach",
+    "tr": "mide"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I don't feel well.",
+    "tr": "Kendimi iyi hissetmiyorum."
+   },
+   {
+    "en": "I have a headache.",
+    "tr": "Başım ağrıyor."
+   },
+   {
+    "en": "My throat hurts.",
+    "tr": "Boğazım ağrıyor."
+   },
+   {
+    "en": "I'd like to make an appointment.",
+    "tr": "Randevu almak istiyorum."
+   },
+   {
+    "en": "You should rest.",
+    "tr": "Dinlenmelisin."
+   },
+   {
+    "en": "Take this medicine twice a day.",
+    "tr": "Bu ilacı günde iki kez al."
+   },
+   {
+    "en": "I hope you feel better soon.",
+    "tr": "Umarım yakında iyileşirsin."
+   }
+  ],
+  "grammar": {
+   "title": "Tavsiye: should / shouldn't",
+   "points": [
+    "Tavsiye için should + yalın fiil: You should rest.",
+    "Olumsuz: shouldn't (should not): You shouldn't work today.",
+    "Soru: Should I take this medicine?"
+   ],
+   "examples": [
+    {
+     "en": "You should drink more water.",
+     "tr": "Daha çok su içmelisin."
+    },
+    {
+     "en": "He shouldn't eat so much sugar.",
+     "tr": "O kadar çok şeker yememeli."
+    },
+    {
+     "en": "Should I call a doctor?",
+     "tr": "Doktor çağırmalı mıyım?"
+    },
+    {
+     "en": "You should go to bed early.",
+     "tr": "Erken yatmalısın."
+    }
+   ],
+   "tip": "should'dan sonra \"to\" gelmez: \"You should to rest\" yanlış, \"You should rest\" doğru.",
+   "drills": [
+    {
+     "q": "You ___ see a doctor. (görmelisin)",
+     "a": "should",
+     "opts": [
+      "should",
+      "shouldn't",
+      "should to"
+     ]
+    },
+    {
+     "q": "You ___ smoke. (içmemelisin)",
+     "a": "shouldn't",
+     "opts": [
+      "shouldn't",
+      "should",
+      "don't should"
+     ]
+    },
+    {
+     "q": "She should ___ some medicine.",
+     "a": "take",
+     "opts": [
+      "take",
+      "to take",
+      "takes"
+     ]
+    },
+    {
+     "q": "___ I stay at home? (kalmalı mıyım)",
+     "a": "Should",
+     "opts": [
+      "Should",
+      "Do",
+      "Am"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Muayene",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hello. What's the problem?",
+     "tr": "Merhaba. Sorun nedir?"
+    },
+    {
+     "s": "B",
+     "en": "I don't feel well. I have a headache and a fever.",
+     "tr": "Kendimi iyi hissetmiyorum. Başım ağrıyor ve ateşim var."
+    },
+    {
+     "s": "A",
+     "en": "Does your throat hurt?",
+     "tr": "Boğazınız ağrıyor mu?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, a little. And I'm very tired.",
+     "tr": "Evet, biraz. Ve çok yorgunum."
+    },
+    {
+     "s": "A",
+     "en": "You have the flu. You should rest for three days.",
+     "tr": "Grip olmuşsunuz. Üç gün dinlenmelisiniz."
+    },
+    {
+     "s": "B",
+     "en": "Should I take any medicine?",
+     "tr": "İlaç almalı mıyım?"
+    },
+    {
+     "s": "A",
+     "en": "Yes, take this twice a day.",
+     "tr": "Evet, bunu günde iki kez alın."
+    },
+    {
+     "s": "B",
+     "en": "Thank you, doctor.",
+     "tr": "Teşekkür ederim, doktor."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u16",
+  "n": 16,
+  "title": "İşte",
+  "en": "At work",
+  "icon": "briefcase",
+  "hue": "indigo",
+  "goal": "İşte yapabildiklerini anlatır, kibarca rica edersin.",
+  "words": [
+   {
+    "en": "office",
+    "tr": "ofis"
+   },
+   {
+    "en": "meeting",
+    "tr": "toplantı",
+    "ex": {
+     "en": "The meeting is at ten.",
+     "tr": "Toplantı saat onda."
+    }
+   },
+   {
+    "en": "email",
+    "tr": "e-posta"
+   },
+   {
+    "en": "computer",
+    "tr": "bilgisayar"
+   },
+   {
+    "en": "boss",
+    "tr": "patron, yönetici"
+   },
+   {
+    "en": "colleague",
+    "tr": "iş arkadaşı"
+   },
+   {
+    "en": "send",
+    "tr": "göndermek"
+   },
+   {
+    "en": "help",
+    "tr": "yardım etmek"
+   },
+   {
+    "en": "finish",
+    "tr": "bitirmek"
+   },
+   {
+    "en": "can",
+    "tr": "-ebilmek"
+   },
+   {
+    "en": "report",
+    "tr": "rapor"
+   },
+   {
+    "en": "project",
+    "tr": "proje"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Can you help me with this?",
+    "tr": "Bu konuda bana yardım edebilir misin?"
+   },
+   {
+    "en": "Could you send me the report?",
+    "tr": "Raporu bana gönderebilir misin?"
+   },
+   {
+    "en": "I can't open this file.",
+    "tr": "Bu dosyayı açamıyorum."
+   },
+   {
+    "en": "The meeting starts at ten.",
+    "tr": "Toplantı onda başlıyor."
+   },
+   {
+    "en": "Sorry, I'm late.",
+    "tr": "Özür dilerim, geciktim."
+   },
+   {
+    "en": "Let's talk after lunch.",
+    "tr": "Öğle yemeğinden sonra konuşalım."
+   }
+  ],
+  "grammar": {
+   "title": "can / can't ve kibar rica: Could you...?",
+   "points": [
+    "Yetenek için can + yalın fiil: I can speak English. Olumsuz: can't.",
+    "Soru: Can you drive?",
+    "Rica için Can you...? ya da daha kibar Could you...?"
+   ],
+   "examples": [
+    {
+     "en": "I can use this program.",
+     "tr": "Bu programı kullanabilirim."
+    },
+    {
+     "en": "She can't come to the meeting.",
+     "tr": "Toplantıya gelemez."
+    },
+    {
+     "en": "Can you speak French?",
+     "tr": "Fransızca konuşabilir misin?"
+    },
+    {
+     "en": "Could you open the window, please?",
+     "tr": "Pencereyi açabilir misiniz, lütfen?"
+    }
+   ],
+   "tip": "can'den sonra fiil yalın kalır: \"She cans\" ya da \"can to go\" yanlış, \"She can go\" doğru.",
+   "drills": [
+    {
+     "q": "I ___ swim. (yüzemem)",
+     "a": "can't",
+     "opts": [
+      "can't",
+      "don't can",
+      "not can"
+     ]
+    },
+    {
+     "q": "___ you help me, please? (kibar)",
+     "a": "Could",
+     "opts": [
+      "Could",
+      "Do",
+      "Are"
+     ]
+    },
+    {
+     "q": "He can ___ three languages.",
+     "a": "speak",
+     "opts": [
+      "speak",
+      "speaks",
+      "to speak"
+     ]
+    },
+    {
+     "q": "She can ___ the report today.",
+     "a": "finish",
+     "opts": [
+      "finish",
+      "finishes",
+      "finishing"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Ofiste",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Good morning! Can you help me with this?",
+     "tr": "Günaydın! Bu konuda bana yardım edebilir misin?"
+    },
+    {
+     "s": "B",
+     "en": "Sure. What's the problem?",
+     "tr": "Tabii. Sorun ne?"
+    },
+    {
+     "s": "A",
+     "en": "I can't open this file.",
+     "tr": "Bu dosyayı açamıyorum."
+    },
+    {
+     "s": "B",
+     "en": "Let me see. Oh, you need a new program.",
+     "tr": "Bir bakayım. Ah, yeni bir programa ihtiyacın var."
+    },
+    {
+     "s": "A",
+     "en": "Could you send it to me?",
+     "tr": "Bana gönderebilir misin?"
+    },
+    {
+     "s": "B",
+     "en": "Of course. I'll email it now.",
+     "tr": "Tabii ki. Şimdi e-postayla gönderiyorum."
+    },
+    {
+     "s": "A",
+     "en": "Thanks! See you at the meeting.",
+     "tr": "Sağ ol! Toplantıda görüşürüz."
+    },
+    {
+     "s": "B",
+     "en": "See you!",
+     "tr": "Görüşürüz!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u17",
+  "n": 17,
+  "title": "Telefonda",
+  "en": "On the phone",
+  "icon": "phone",
+  "hue": "teal",
+  "goal": "Telefonda konuşur, mesaj bırakır, anlamadığında tekrar istersin.",
+  "words": [
+   {
+    "en": "phone",
+    "tr": "telefon"
+   },
+   {
+    "en": "call",
+    "tr": "aramak"
+   },
+   {
+    "en": "message",
+    "tr": "mesaj"
+   },
+   {
+    "en": "answer",
+    "tr": "cevap vermek"
+   },
+   {
+    "en": "number",
+    "tr": "numara"
+   },
+   {
+    "en": "again",
+    "tr": "tekrar"
+   },
+   {
+    "en": "speak",
+    "tr": "konuşmak"
+   },
+   {
+    "en": "slowly",
+    "tr": "yavaşça"
+   },
+   {
+    "en": "repeat",
+    "tr": "tekrarlamak"
+   },
+   {
+    "en": "understand",
+    "tr": "anlamak"
+   },
+   {
+    "en": "later",
+    "tr": "sonra"
+   },
+   {
+    "en": "leave",
+    "tr": "bırakmak, ayrılmak"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Hello, this is Can.",
+    "tr": "Alo, ben Can."
+   },
+   {
+    "en": "Can I speak to Ayşe, please?",
+    "tr": "Ayşe ile konuşabilir miyim, lütfen?"
+   },
+   {
+    "en": "Sorry, she's not here.",
+    "tr": "Üzgünüm, burada değil."
+   },
+   {
+    "en": "Can I leave a message?",
+    "tr": "Mesaj bırakabilir miyim?"
+   },
+   {
+    "en": "Could you speak more slowly?",
+    "tr": "Daha yavaş konuşabilir misiniz?"
+   },
+   {
+    "en": "Sorry, I don't understand.",
+    "tr": "Pardon, anlamıyorum."
+   },
+   {
+    "en": "Can you repeat that, please?",
+    "tr": "Tekrar eder misiniz, lütfen?"
+   }
+  ],
+  "grammar": {
+   "title": "Nesne zamirleri: me, him, her, us, them",
+   "points": [
+    "Fiilden sonra I yerine me, he yerine him, she yerine her gelir.",
+    "we → us, they → them, it → it, you → you.",
+    "Örnek: Call me. I love them. Can you help us?"
+   ],
+   "examples": [
+    {
+     "en": "Please call me later.",
+     "tr": "Lütfen beni sonra ara."
+    },
+    {
+     "en": "I know him.",
+     "tr": "Onu tanıyorum."
+    },
+    {
+     "en": "Can you help us?",
+     "tr": "Bize yardım edebilir misin?"
+    },
+    {
+     "en": "I see them every day.",
+     "tr": "Onları her gün görüyorum."
+    }
+   ],
+   "tip": "\"Call I\" yanlış, \"Call me\" doğru. Türkçede ben / beni / bana diye ek değişir, İngilizcede kelimenin kendisi değişir.",
+   "drills": [
+    {
+     "q": "Can you call ___? (beni)",
+     "a": "me",
+     "opts": [
+      "me",
+      "I",
+      "my"
+     ]
+    },
+    {
+     "q": "I don't know ___. (onu, kadın)",
+     "a": "her",
+     "opts": [
+      "her",
+      "she",
+      "his"
+     ]
+    },
+    {
+     "q": "Tell ___ the news. (onlara)",
+     "a": "them",
+     "opts": [
+      "them",
+      "they",
+      "their"
+     ]
+    },
+    {
+     "q": "He visits ___ every week. (bizi)",
+     "a": "us",
+     "opts": [
+      "us",
+      "we",
+      "our"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Mesaj bırakmak",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hello?",
+     "tr": "Alo?"
+    },
+    {
+     "s": "B",
+     "en": "Hello, this is Can. Can I speak to Ayşe, please?",
+     "tr": "Alo, ben Can. Ayşe ile konuşabilir miyim, lütfen?"
+    },
+    {
+     "s": "A",
+     "en": "Sorry, she's not here right now.",
+     "tr": "Üzgünüm, şu an burada değil."
+    },
+    {
+     "s": "B",
+     "en": "Can I leave a message?",
+     "tr": "Mesaj bırakabilir miyim?"
+    },
+    {
+     "s": "A",
+     "en": "Sure.",
+     "tr": "Tabii."
+    },
+    {
+     "s": "B",
+     "en": "Please ask her to call me back.",
+     "tr": "Lütfen ona beni geri aramasını söyleyin."
+    },
+    {
+     "s": "A",
+     "en": "OK. What's your number?",
+     "tr": "Tamam. Numaranız ne?"
+    },
+    {
+     "s": "B",
+     "en": "It's five five five, two three four, one two.",
+     "tr": "Beş beş beş, iki üç dört, bir iki."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u18",
+  "n": 18,
+  "title": "Havalimanında",
+  "en": "At the airport",
+  "icon": "plane",
+  "hue": "orange",
+  "goal": "Havalimanında ve yolculukta gereken konuşmaları yaparsın.",
+  "words": [
+   {
+    "en": "airport",
+    "tr": "havalimanı"
+   },
+   {
+    "en": "flight",
+    "tr": "uçuş"
+   },
+   {
+    "en": "ticket",
+    "tr": "bilet"
+   },
+   {
+    "en": "passport",
+    "tr": "pasaport"
+   },
+   {
+    "en": "gate",
+    "tr": "kapı (uçuş)",
+    "ex": {
+     "en": "Our flight leaves from gate five.",
+     "tr": "Uçuşumuz beş numaralı kapıdan kalkıyor."
+    }
+   },
+   {
+    "en": "luggage",
+    "tr": "bagaj",
+    "ex": {
+     "en": "Where can I get my luggage?",
+     "tr": "Bagajımı nereden alabilirim?"
+    }
+   },
+   {
+    "en": "seat",
+    "tr": "koltuk"
+   },
+   {
+    "en": "arrive",
+    "tr": "varmak"
+   },
+   {
+    "en": "delay",
+    "tr": "rötar, gecikme"
+   },
+   {
+    "en": "check in",
+    "tr": "check-in yapmak"
+   },
+   {
+    "en": "trip",
+    "tr": "yolculuk, gezi"
+   },
+   {
+    "en": "boarding pass",
+    "tr": "biniş kartı"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Where do I check in?",
+    "tr": "Check-in'i nerede yapıyorum?"
+   },
+   {
+    "en": "Here's my passport.",
+    "tr": "Buyurun, pasaportum."
+   },
+   {
+    "en": "Can I have a window seat?",
+    "tr": "Cam kenarı koltuk alabilir miyim?"
+   },
+   {
+    "en": "Is the flight on time?",
+    "tr": "Uçuş zamanında mı?"
+   },
+   {
+    "en": "My flight is delayed.",
+    "tr": "Uçuşum rötarlı."
+   },
+   {
+    "en": "Which gate is it?",
+    "tr": "Hangi kapı?"
+   },
+   {
+    "en": "Have a nice trip!",
+    "tr": "İyi yolculuklar!"
+   }
+  ],
+  "grammar": {
+   "title": "Zorunluluk: have to / don't have to",
+   "points": [
+    "Zorunda olmak: have to + fiil: I have to show my passport.",
+    "He, she, it ile has to: She has to leave at six.",
+    "Gerek yok: don't have to: You don't have to print the ticket."
+   ],
+   "examples": [
+    {
+     "en": "We have to be at the airport at seven.",
+     "tr": "Saat yedide havalimanında olmamız gerekiyor."
+    },
+    {
+     "en": "She has to change planes in Istanbul.",
+     "tr": "İstanbul'da uçak değiştirmesi gerekiyor."
+    },
+    {
+     "en": "You don't have to pay for this bag.",
+     "tr": "Bu çanta için ödeme yapmak zorunda değilsin."
+    },
+    {
+     "en": "Do I have to take off my shoes?",
+     "tr": "Ayakkabılarımı çıkarmam gerekiyor mu?"
+    }
+   ],
+   "tip": "don't have to \"yasak\" demek değildir, \"gerek yok\" demektir. Yasak için can't kullanılır: You can't smoke here.",
+   "drills": [
+    {
+     "q": "I ___ to work on Saturday. (zorundayım)",
+     "a": "have",
+     "opts": [
+      "have",
+      "has",
+      "must"
+     ]
+    },
+    {
+     "q": "He ___ to get up early.",
+     "a": "has",
+     "opts": [
+      "has",
+      "have",
+      "is"
+     ]
+    },
+    {
+     "q": "You ___ have to pay. It's free.",
+     "a": "don't",
+     "opts": [
+      "don't",
+      "doesn't",
+      "not"
+     ]
+    },
+    {
+     "q": "Do we ___ to wait?",
+     "a": "have",
+     "opts": [
+      "have",
+      "has",
+      "must"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Check-in",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Good morning. Your passport, please.",
+     "tr": "Günaydın. Pasaportunuz, lütfen."
+    },
+    {
+     "s": "B",
+     "en": "Here you are.",
+     "tr": "Buyurun."
+    },
+    {
+     "s": "A",
+     "en": "Thank you. Do you have any luggage?",
+     "tr": "Teşekkürler. Bagajınız var mı?"
+    },
+    {
+     "s": "B",
+     "en": "Just one bag. Can I have a window seat?",
+     "tr": "Sadece bir çanta. Cam kenarı koltuk alabilir miyim?"
+    },
+    {
+     "s": "A",
+     "en": "Sure. Here's your boarding pass. Gate twelve.",
+     "tr": "Tabii. İşte biniş kartınız. On iki numaralı kapı."
+    },
+    {
+     "s": "B",
+     "en": "Is the flight on time?",
+     "tr": "Uçuş zamanında mı?"
+    },
+    {
+     "s": "A",
+     "en": "Yes. You have to be at the gate at nine thirty.",
+     "tr": "Evet. Dokuz buçukta kapıda olmanız gerekiyor."
+    },
+    {
+     "s": "B",
+     "en": "Great, thanks.",
+     "tr": "Harika, teşekkürler."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u19",
+  "n": 19,
+  "title": "Otelde",
+  "en": "At the hotel",
+  "icon": "bed",
+  "hue": "pink",
+  "goal": "Otelde giriş yapar, sorun bildirir, en iyisini sorarsın.",
+  "words": [
+   {
+    "en": "hotel",
+    "tr": "otel"
+   },
+   {
+    "en": "reservation",
+    "tr": "rezervasyon"
+   },
+   {
+    "en": "key",
+    "tr": "anahtar"
+   },
+   {
+    "en": "floor",
+    "tr": "kat, zemin"
+   },
+   {
+    "en": "elevator",
+    "tr": "asansör"
+   },
+   {
+    "en": "towel",
+    "tr": "havlu"
+   },
+   {
+    "en": "quiet",
+    "tr": "sessiz"
+   },
+   {
+    "en": "noisy",
+    "tr": "gürültülü"
+   },
+   {
+    "en": "clean",
+    "tr": "temiz"
+   },
+   {
+    "en": "dirty",
+    "tr": "kirli"
+   },
+   {
+    "en": "view",
+    "tr": "manzara"
+   },
+   {
+    "en": "best",
+    "tr": "en iyi",
+    "ex": {
+     "en": "This is the best pizza in town.",
+     "tr": "Bu şehirdeki en iyi pizza."
+    }
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I have a reservation.",
+    "tr": "Rezervasyonum var."
+   },
+   {
+    "en": "For two nights.",
+    "tr": "İki gece için."
+   },
+   {
+    "en": "What time is breakfast?",
+    "tr": "Kahvaltı saat kaçta?"
+   },
+   {
+    "en": "The room is too noisy.",
+    "tr": "Oda çok gürültülü."
+   },
+   {
+    "en": "Can I change rooms?",
+    "tr": "Oda değiştirebilir miyim?"
+   },
+   {
+    "en": "Could I have another towel?",
+    "tr": "Bir havlu daha alabilir miyim?"
+   },
+   {
+    "en": "What's the best restaurant near here?",
+    "tr": "Buralardaki en iyi restoran hangisi?"
+   }
+  ],
+  "grammar": {
+   "title": "En üstünlük: the -est / the most",
+   "points": [
+    "Kısa sıfatlara the + -est: cheap → the cheapest, big → the biggest.",
+    "Uzun sıfatlarda the most: the most expensive, the most beautiful.",
+    "Düzensiz: good → the best, bad → the worst."
+   ],
+   "examples": [
+    {
+     "en": "This is the cheapest room.",
+     "tr": "Bu en ucuz oda."
+    },
+    {
+     "en": "It's the best hotel in the city.",
+     "tr": "Şehrin en iyi oteli."
+    },
+    {
+     "en": "The top floor has the most beautiful view.",
+     "tr": "En güzel manzara en üst katta."
+    },
+    {
+     "en": "August is the busiest month.",
+     "tr": "Ağustos en yoğun ay."
+    }
+   ],
+   "tip": "İki şeyi karşılaştırırken -er, bir grubun \"en\"i için -est. \"the more cheap\" yanlış, \"the cheapest\" doğru.",
+   "drills": [
+    {
+     "q": "This is ___ room in the hotel. (en sessiz)",
+     "a": "the quietest",
+     "opts": [
+      "the quietest",
+      "quieter",
+      "quietest the"
+     ]
+    },
+    {
+     "q": "It's the ___ expensive hotel. (en)",
+     "a": "most",
+     "opts": [
+      "most",
+      "more",
+      "best"
+     ]
+    },
+    {
+     "q": "She is the ___ cook in our family. (en iyi)",
+     "a": "best",
+     "opts": [
+      "best",
+      "better",
+      "goodest"
+     ]
+    },
+    {
+     "q": "Today is the ___ day of the year. (en sıcak)",
+     "a": "hottest",
+     "opts": [
+      "hottest",
+      "hotter",
+      "most hot"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Resepsiyonda",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Good evening. Welcome to the Park Hotel.",
+     "tr": "İyi akşamlar. Park Otel'e hoş geldiniz."
+    },
+    {
+     "s": "B",
+     "en": "Hi. I have a reservation for two nights.",
+     "tr": "Merhaba. İki gecelik rezervasyonum var."
+    },
+    {
+     "s": "A",
+     "en": "What's your name, please?",
+     "tr": "Adınız, lütfen?"
+    },
+    {
+     "s": "B",
+     "en": "Murat Kaya.",
+     "tr": "Murat Kaya."
+    },
+    {
+     "s": "A",
+     "en": "Thank you. Your room is on the fifth floor. Here's your key.",
+     "tr": "Teşekkürler. Odanız beşinci katta. İşte anahtarınız."
+    },
+    {
+     "s": "B",
+     "en": "What time is breakfast?",
+     "tr": "Kahvaltı saat kaçta?"
+    },
+    {
+     "s": "A",
+     "en": "From seven to ten, on the first floor.",
+     "tr": "Yediden ona kadar, birinci katta."
+    },
+    {
+     "s": "B",
+     "en": "Great. Is there a good restaurant near here?",
+     "tr": "Harika. Yakında iyi bir restoran var mı?"
+    },
+    {
+     "s": "A",
+     "en": "Yes, Luna is the best restaurant on this street.",
+     "tr": "Evet, Luna bu sokaktaki en iyi restoran."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u20",
+  "n": 20,
+  "title": "Restoranda",
+  "en": "At the restaurant",
+  "icon": "tools-kitchen-2",
+  "hue": "amber",
+  "goal": "Restoranda sipariş verir, sorular sorar, teklifleri cevaplarsın.",
+  "words": [
+   {
+    "en": "waiter",
+    "tr": "garson"
+   },
+   {
+    "en": "order",
+    "tr": "sipariş (vermek)"
+   },
+   {
+    "en": "starter",
+    "tr": "başlangıç (yemek)",
+    "ex": {
+     "en": "I'll have the soup as a starter.",
+     "tr": "Başlangıç olarak çorba alayım."
+    }
+   },
+   {
+    "en": "main course",
+    "tr": "ana yemek"
+   },
+   {
+    "en": "dessert",
+    "tr": "tatlı"
+   },
+   {
+    "en": "soup",
+    "tr": "çorba"
+   },
+   {
+    "en": "salad",
+    "tr": "salata"
+   },
+   {
+    "en": "fish",
+    "tr": "balık",
+    "ex": {
+     "en": "I'd like the fish, please.",
+     "tr": "Balık istiyorum, lütfen."
+    }
+   },
+   {
+    "en": "spicy",
+    "tr": "acılı"
+   },
+   {
+    "en": "delicious",
+    "tr": "lezzetli"
+   },
+   {
+    "en": "vegetarian",
+    "tr": "vejetaryen"
+   },
+   {
+    "en": "tip",
+    "tr": "bahşiş"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "A table for two, please.",
+    "tr": "İki kişilik masa, lütfen."
+   },
+   {
+    "en": "Are you ready to order?",
+    "tr": "Sipariş vermeye hazır mısınız?"
+   },
+   {
+    "en": "I'll have the fish, please.",
+    "tr": "Ben balık alayım, lütfen."
+   },
+   {
+    "en": "Is it spicy?",
+    "tr": "Acılı mı?"
+   },
+   {
+    "en": "This is delicious!",
+    "tr": "Bu çok lezzetli!"
+   },
+   {
+    "en": "Could we have the bill, please?",
+    "tr": "Hesabı alabilir miyiz, lütfen?"
+   }
+  ],
+  "grammar": {
+   "title": "Would you like...? ve Do you like...?",
+   "points": [
+    "Would you like...? = İster misiniz? (şimdi, teklif): Would you like some tea?",
+    "Do you like...? = Sever misin? (genel olarak): Do you like fish?",
+    "Cevaplar: Yes, please. / No, thank you. — Yes, I do. / No, I don't."
+   ],
+   "examples": [
+    {
+     "en": "Would you like a dessert?",
+     "tr": "Tatlı ister misiniz?"
+    },
+    {
+     "en": "Do you like spicy food?",
+     "tr": "Acılı yemek sever misin?"
+    },
+    {
+     "en": "I'd like the soup, please.",
+     "tr": "Çorba istiyorum, lütfen."
+    },
+    {
+     "en": "I don't like fish.",
+     "tr": "Balık sevmem."
+    }
+   ],
+   "tip": "Garson \"Would you like...?\" diye sorar. Sen \"Do you like...?\" dersen \"genelde sever misin?\" diye sormuş olursun.",
+   "drills": [
+    {
+     "q": "___ you like some water? (ister misiniz)",
+     "a": "Would",
+     "opts": [
+      "Would",
+      "Do",
+      "Are"
+     ]
+    },
+    {
+     "q": "___ you like football? (sever misin)",
+     "a": "Do",
+     "opts": [
+      "Do",
+      "Would",
+      "Are"
+     ]
+    },
+    {
+     "q": "Would you like a coffee? — Yes, ___.",
+     "a": "please",
+     "opts": [
+      "please",
+      "I do",
+      "I like"
+     ]
+    },
+    {
+     "q": "Are you ready ___ order?",
+     "a": "to",
+     "opts": [
+      "to",
+      "for",
+      "at"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Akşam yemeği",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Good evening. Are you ready to order?",
+     "tr": "İyi akşamlar. Sipariş vermeye hazır mısınız?"
+    },
+    {
+     "s": "B",
+     "en": "Yes. I'll have the tomato soup to start.",
+     "tr": "Evet. Başlangıç olarak domates çorbası alayım."
+    },
+    {
+     "s": "A",
+     "en": "And for your main course?",
+     "tr": "Ana yemek olarak?"
+    },
+    {
+     "s": "B",
+     "en": "Is the chicken spicy?",
+     "tr": "Tavuk acılı mı?"
+    },
+    {
+     "s": "A",
+     "en": "Just a little.",
+     "tr": "Sadece biraz."
+    },
+    {
+     "s": "B",
+     "en": "OK, I'll have the chicken, please.",
+     "tr": "Tamam, tavuk alayım, lütfen."
+    },
+    {
+     "s": "A",
+     "en": "Would you like something to drink?",
+     "tr": "İçecek bir şey ister misiniz?"
+    },
+    {
+     "s": "B",
+     "en": "Just water, thanks.",
+     "tr": "Sadece su, teşekkürler."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u21",
+  "n": 21,
+  "title": "Hobiler",
+  "en": "Hobbies",
+  "icon": "ball-football",
+  "hue": "sky",
+  "goal": "Boş zamanlarını ve sevdiğin şeyleri anlatırsın.",
+  "words": [
+   {
+    "en": "hobby",
+    "tr": "hobi"
+   },
+   {
+    "en": "free time",
+    "tr": "boş zaman"
+   },
+   {
+    "en": "music",
+    "tr": "müzik",
+    "ex": {
+     "en": "I listen to music every day.",
+     "tr": "Her gün müzik dinlerim."
+    }
+   },
+   {
+    "en": "sport",
+    "tr": "spor"
+   },
+   {
+    "en": "football",
+    "tr": "futbol"
+   },
+   {
+    "en": "swim",
+    "tr": "yüzmek"
+   },
+   {
+    "en": "dance",
+    "tr": "dans etmek"
+   },
+   {
+    "en": "paint",
+    "tr": "resim yapmak",
+    "ex": {
+     "en": "She likes to paint flowers.",
+     "tr": "Çiçek resmi yapmayı sever."
+    }
+   },
+   {
+    "en": "game",
+    "tr": "oyun"
+   },
+   {
+    "en": "book",
+    "tr": "kitap"
+   },
+   {
+    "en": "enjoy",
+    "tr": "keyif almak"
+   },
+   {
+    "en": "hate",
+    "tr": "nefret etmek"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What do you do in your free time?",
+    "tr": "Boş zamanlarında ne yaparsın?"
+   },
+   {
+    "en": "I like reading.",
+    "tr": "Okumayı severim."
+   },
+   {
+    "en": "I love listening to music.",
+    "tr": "Müzik dinlemeye bayılırım."
+   },
+   {
+    "en": "I'm not very good at sports.",
+    "tr": "Sporda pek iyi değilim."
+   },
+   {
+    "en": "I go swimming twice a week.",
+    "tr": "Haftada iki kez yüzmeye giderim."
+   },
+   {
+    "en": "Do you want to play a game?",
+    "tr": "Bir oyun oynamak ister misin?"
+   }
+  ],
+  "grammar": {
+   "title": "like / love / hate + -ing",
+   "points": [
+    "Sevdiğin aktivite için like / love / enjoy + fiil-ing: I like cooking.",
+    "Sevmediğin için don't like / hate: I hate running.",
+    "Spor için play (play football), go + -ing (go swimming), do (do yoga)."
+   ],
+   "examples": [
+    {
+     "en": "She loves dancing.",
+     "tr": "Dans etmeye bayılır."
+    },
+    {
+     "en": "I don't like watching football.",
+     "tr": "Futbol izlemeyi sevmem."
+    },
+    {
+     "en": "We enjoy cooking together.",
+     "tr": "Birlikte yemek yapmaktan keyif alırız."
+    },
+    {
+     "en": "He goes running every morning.",
+     "tr": "Her sabah koşuya gider."
+    }
+   ],
+   "tip": "\"I like swim\" yanlış: like'tan sonra -ing gelir, \"I like swimming\". Türkçedeki \"-meyi severim\" gibi.",
+   "drills": [
+    {
+     "q": "I love ___ books. (okumaya)",
+     "a": "reading",
+     "opts": [
+      "reading",
+      "read",
+      "reads"
+     ]
+    },
+    {
+     "q": "Do you enjoy ___? (yemek yapmaktan)",
+     "a": "cooking",
+     "opts": [
+      "cooking",
+      "cook",
+      "to cooking"
+     ]
+    },
+    {
+     "q": "He ___ football every Sunday.",
+     "a": "plays",
+     "opts": [
+      "plays",
+      "goes",
+      "does"
+     ]
+    },
+    {
+     "q": "Let's go ___ on Saturday. (yüzmeye)",
+     "a": "swimming",
+     "opts": [
+      "swimming",
+      "swim",
+      "to swim"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Boş zaman sohbeti",
+   "lines": [
+    {
+     "s": "A",
+     "en": "What do you do in your free time?",
+     "tr": "Boş zamanlarında ne yaparsın?"
+    },
+    {
+     "s": "B",
+     "en": "I like reading and listening to music.",
+     "tr": "Okumayı ve müzik dinlemeyi severim."
+    },
+    {
+     "s": "A",
+     "en": "What kind of music?",
+     "tr": "Ne tür müzik?"
+    },
+    {
+     "s": "B",
+     "en": "Mostly jazz. And you? Do you have any hobbies?",
+     "tr": "Çoğunlukla caz. Ya sen? Hobilerin var mı?"
+    },
+    {
+     "s": "A",
+     "en": "I love playing tennis. I play every weekend.",
+     "tr": "Tenis oynamaya bayılırım. Her hafta sonu oynarım."
+    },
+    {
+     "s": "B",
+     "en": "Really? I'm not very good at sports.",
+     "tr": "Gerçekten mi? Sporda pek iyi değilim."
+    },
+    {
+     "s": "A",
+     "en": "Come with me on Saturday. It's fun!",
+     "tr": "Cumartesi benimle gel. Çok eğlenceli!"
+    },
+    {
+     "s": "B",
+     "en": "OK, why not?",
+     "tr": "Tamam, neden olmasın?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u22",
+  "n": 22,
+  "title": "Çocukken",
+  "en": "When I was a child",
+  "icon": "mood-kid",
+  "hue": "violet",
+  "goal": "Çocukluğunu ve eskiden yaptıklarını anlatırsın.",
+  "words": [
+   {
+    "en": "child",
+    "tr": "çocuk"
+   },
+   {
+    "en": "young",
+    "tr": "genç, küçük"
+   },
+   {
+    "en": "grow up",
+    "tr": "büyümek",
+    "ex": {
+     "en": "Where did you grow up?",
+     "tr": "Nerede büyüdün?"
+    }
+   },
+   {
+    "en": "village",
+    "tr": "köy"
+   },
+   {
+    "en": "school",
+    "tr": "okul"
+   },
+   {
+    "en": "remember",
+    "tr": "hatırlamak"
+   },
+   {
+    "en": "used to",
+    "tr": "eskiden ...-erdi",
+    "ex": {
+     "en": "I used to live in a village.",
+     "tr": "Eskiden bir köyde yaşardım."
+    }
+   },
+   {
+    "en": "play",
+    "tr": "oynamak"
+   },
+   {
+    "en": "toy",
+    "tr": "oyuncak"
+   },
+   {
+    "en": "grandmother",
+    "tr": "büyükanne"
+   },
+   {
+    "en": "grandfather",
+    "tr": "büyükbaba"
+   },
+   {
+    "en": "together",
+    "tr": "birlikte"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "When I was a child, I lived in a village.",
+    "tr": "Çocukken bir köyde yaşardım."
+   },
+   {
+    "en": "I grew up in Izmir.",
+    "tr": "İzmir'de büyüdüm."
+   },
+   {
+    "en": "I used to play football every day.",
+    "tr": "Eskiden her gün futbol oynardım."
+   },
+   {
+    "en": "My grandmother used to tell stories.",
+    "tr": "Büyükannem eskiden hikâyeler anlatırdı."
+   },
+   {
+    "en": "Do you remember your first teacher?",
+    "tr": "İlk öğretmenini hatırlıyor musun?"
+   },
+   {
+    "en": "Those were good days.",
+    "tr": "Güzel günlerdi."
+   }
+  ],
+  "grammar": {
+   "title": "Eskiden: used to",
+   "points": [
+    "Geçmişte düzenli yapılan ama artık yapılmayan şeyler: used to + yalın fiil.",
+    "I used to live in Ankara. (Artık orada yaşamıyorum.)",
+    "Olumsuz ve soru: didn't use to / Did you use to...?"
+   ],
+   "examples": [
+    {
+     "en": "I used to walk to school.",
+     "tr": "Eskiden okula yürüyerek giderdim."
+    },
+    {
+     "en": "We used to visit our grandparents every summer.",
+     "tr": "Eskiden her yaz büyükannemleri ziyaret ederdik."
+    },
+    {
+     "en": "He didn't use to drink coffee.",
+     "tr": "Eskiden kahve içmezdi."
+    },
+    {
+     "en": "Did you use to have a dog?",
+     "tr": "Eskiden köpeğin var mıydı?"
+    }
+   ],
+   "tip": "used to sadece geçmiş için. Bugünkü alışkanlık için geniş zaman kullanılır: \"I usually walk\". \"I use to walk\" yanlış.",
+   "drills": [
+    {
+     "q": "I ___ to live in a small town.",
+     "a": "used",
+     "opts": [
+      "used",
+      "use",
+      "using"
+     ]
+    },
+    {
+     "q": "She used to ___ the piano.",
+     "a": "play",
+     "opts": [
+      "play",
+      "played",
+      "playing"
+     ]
+    },
+    {
+     "q": "Did you ___ to go to this school?",
+     "a": "use",
+     "opts": [
+      "use",
+      "used",
+      "using"
+     ]
+    },
+    {
+     "q": "We ___ use to have a car. (yoktu)",
+     "a": "didn't",
+     "opts": [
+      "didn't",
+      "don't",
+      "weren't"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Eski fotoğraflar",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Is this you in the photo?",
+     "tr": "Fotoğraftaki sen misin?"
+    },
+    {
+     "s": "B",
+     "en": "Yes! I was eight. I grew up in a small village.",
+     "tr": "Evet! Sekiz yaşındaydım. Küçük bir köyde büyüdüm."
+    },
+    {
+     "s": "A",
+     "en": "Did you like it there?",
+     "tr": "Orayı sever miydin?"
+    },
+    {
+     "s": "B",
+     "en": "I loved it. I used to play outside all day.",
+     "tr": "Bayılırdım. Bütün gün dışarıda oynardım."
+    },
+    {
+     "s": "A",
+     "en": "And who is this?",
+     "tr": "Peki bu kim?"
+    },
+    {
+     "s": "B",
+     "en": "That's my grandmother. She used to make the best bread.",
+     "tr": "O büyükannem. Eskiden en güzel ekmeği o yapardı."
+    },
+    {
+     "s": "A",
+     "en": "Those were good days!",
+     "tr": "Güzel günlermiş!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u23",
+  "n": 23,
+  "title": "Ne oldu?",
+  "en": "What happened?",
+  "icon": "bolt",
+  "hue": "indigo",
+  "goal": "Geçmişte olan bir olayı sırayla anlatırsın.",
+  "words": [
+   {
+    "en": "happen",
+    "tr": "olmak, yaşanmak"
+   },
+   {
+    "en": "suddenly",
+    "tr": "aniden"
+   },
+   {
+    "en": "then",
+    "tr": "sonra, o zaman"
+   },
+   {
+    "en": "while",
+    "tr": "-iken",
+    "ex": {
+     "en": "I read while I wait.",
+     "tr": "Beklerken kitap okurum."
+    }
+   },
+   {
+    "en": "walk",
+    "tr": "yürümek"
+   },
+   {
+    "en": "fall",
+    "tr": "düşmek",
+    "ex": {
+     "en": "Be careful, don't fall!",
+     "tr": "Dikkat et, düşme!"
+    }
+   },
+   {
+    "en": "lose",
+    "tr": "kaybetmek"
+   },
+   {
+    "en": "find",
+    "tr": "bulmak",
+    "ex": {
+     "en": "I can't find my keys.",
+     "tr": "Anahtarlarımı bulamıyorum."
+    }
+   },
+   {
+    "en": "break",
+    "tr": "kırmak",
+    "ex": {
+     "en": "Don't break the glass.",
+     "tr": "Bardağı kırma."
+    }
+   },
+   {
+    "en": "accident",
+    "tr": "kaza"
+   },
+   {
+    "en": "lucky",
+    "tr": "şanslı"
+   },
+   {
+    "en": "story",
+    "tr": "hikâye"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What happened?",
+    "tr": "Ne oldu?"
+   },
+   {
+    "en": "I was walking home.",
+    "tr": "Eve yürüyordum."
+   },
+   {
+    "en": "Suddenly, it started to rain.",
+    "tr": "Aniden yağmur başladı."
+   },
+   {
+    "en": "I lost my wallet.",
+    "tr": "Cüzdanımı kaybettim."
+   },
+   {
+    "en": "Then a man found it.",
+    "tr": "Sonra bir adam onu buldu."
+   },
+   {
+    "en": "I was very lucky.",
+    "tr": "Çok şanslıydım."
+   }
+  ],
+  "grammar": {
+   "title": "Geçmişte süren olay: was / were + -ing",
+   "points": [
+    "Geçmişte bir anda süren olay: was / were + fiil-ing: I was cooking at eight.",
+    "Kısa olay araya girer: I was walking when I saw Tom.",
+    "while = -iken: While I was sleeping, the phone rang."
+   ],
+   "examples": [
+    {
+     "en": "I was reading when you called.",
+     "tr": "Sen aradığında kitap okuyordum."
+    },
+    {
+     "en": "They were watching TV at nine.",
+     "tr": "Saat dokuzda televizyon izliyorlardı."
+    },
+    {
+     "en": "She fell while she was running.",
+     "tr": "Koşarken düştü."
+    },
+    {
+     "en": "What were you doing yesterday at five?",
+     "tr": "Dün saat beşte ne yapıyordun?"
+    }
+   ],
+   "tip": "Uzun süren arka plan was/were + -ing, araya giren kısa olay geçmiş zaman: \"I was cooking when the phone rang.\"",
+   "drills": [
+    {
+     "q": "I ___ sleeping when you called.",
+     "a": "was",
+     "opts": [
+      "was",
+      "were",
+      "am"
+     ]
+    },
+    {
+     "q": "They were ___ dinner at eight.",
+     "a": "having",
+     "opts": [
+      "having",
+      "had",
+      "have"
+     ]
+    },
+    {
+     "q": "What ___ you doing at ten?",
+     "a": "were",
+     "opts": [
+      "were",
+      "was",
+      "did"
+     ]
+    },
+    {
+     "q": "I saw Tom ___ I was walking home. (-iken)",
+     "a": "while",
+     "opts": [
+      "while",
+      "then",
+      "so"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Kötü bir gün",
+   "lines": [
+    {
+     "s": "A",
+     "en": "You look tired. What happened?",
+     "tr": "Yorgun görünüyorsun. Ne oldu?"
+    },
+    {
+     "s": "B",
+     "en": "I had a bad day. I lost my wallet.",
+     "tr": "Kötü bir gün geçirdim. Cüzdanımı kaybettim."
+    },
+    {
+     "s": "A",
+     "en": "Oh no! Where?",
+     "tr": "Eyvah! Nerede?"
+    },
+    {
+     "s": "B",
+     "en": "I was walking to the station and it fell out of my bag.",
+     "tr": "İstasyona yürüyordum ve çantamdan düştü."
+    },
+    {
+     "s": "A",
+     "en": "Did you find it?",
+     "tr": "Buldun mu?"
+    },
+    {
+     "s": "B",
+     "en": "Yes! A woman found it and called me.",
+     "tr": "Evet! Bir kadın buldu ve beni aradı."
+    },
+    {
+     "s": "A",
+     "en": "You were very lucky!",
+     "tr": "Çok şanslıymışsın!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u24",
+  "n": 24,
+  "title": "Bence",
+  "en": "In my opinion",
+  "icon": "bulb",
+  "hue": "teal",
+  "goal": "Fikrini söyler, nedenini açıklarsın.",
+  "words": [
+   {
+    "en": "think",
+    "tr": "düşünmek"
+   },
+   {
+    "en": "agree",
+    "tr": "katılmak (fikre)"
+   },
+   {
+    "en": "idea",
+    "tr": "fikir"
+   },
+   {
+    "en": "because",
+    "tr": "çünkü"
+   },
+   {
+    "en": "so",
+    "tr": "bu yüzden",
+    "ex": {
+     "en": "I was tired, so I went to bed.",
+     "tr": "Yorgundum, bu yüzden yattım."
+    }
+   },
+   {
+    "en": "important",
+    "tr": "önemli"
+   },
+   {
+    "en": "easy",
+    "tr": "kolay"
+   },
+   {
+    "en": "difficult",
+    "tr": "zor"
+   },
+   {
+    "en": "boring",
+    "tr": "sıkıcı"
+   },
+   {
+    "en": "interesting",
+    "tr": "ilginç"
+   },
+   {
+    "en": "opinion",
+    "tr": "görüş"
+   },
+   {
+    "en": "probably",
+    "tr": "muhtemelen"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I think it's a good idea.",
+    "tr": "Bence iyi bir fikir."
+   },
+   {
+    "en": "I don't think so.",
+    "tr": "Sanmıyorum."
+   },
+   {
+    "en": "I agree with you.",
+    "tr": "Sana katılıyorum."
+   },
+   {
+    "en": "I'm not sure.",
+    "tr": "Emin değilim."
+   },
+   {
+    "en": "What do you think?",
+    "tr": "Sen ne düşünüyorsun?"
+   },
+   {
+    "en": "It's difficult because I don't have time.",
+    "tr": "Zor çünkü vaktim yok."
+   }
+  ],
+  "grammar": {
+   "title": "I think / I don't think, because / so",
+   "points": [
+    "Fikir: I think + cümle: I think English is easy.",
+    "Olumsuz fikirde genelde don't think kullanılır: I don't think it's expensive.",
+    "Neden için because (çünkü), sonuç için so (bu yüzden): I was tired, so I stayed home."
+   ],
+   "examples": [
+    {
+     "en": "I think this film is boring.",
+     "tr": "Bence bu film sıkıcı."
+    },
+    {
+     "en": "I don't think he's right.",
+     "tr": "Onun haklı olduğunu sanmıyorum."
+    },
+    {
+     "en": "I'm learning English because I want to travel.",
+     "tr": "İngilizce öğreniyorum çünkü seyahat etmek istiyorum."
+    },
+    {
+     "en": "It was raining, so we stayed at home.",
+     "tr": "Yağmur yağıyordu, bu yüzden evde kaldık."
+    }
+   ],
+   "tip": "\"I think it isn't good\" yerine \"I don't think it's good\" daha doğal duyulur.",
+   "drills": [
+    {
+     "q": "I ___ think it's a good idea. (sanmıyorum)",
+     "a": "don't",
+     "opts": [
+      "don't",
+      "doesn't",
+      "not"
+     ]
+    },
+    {
+     "q": "I stayed at home ___ I was sick. (çünkü)",
+     "a": "because",
+     "opts": [
+      "because",
+      "so",
+      "but"
+     ]
+    },
+    {
+     "q": "I was hungry, ___ I made a sandwich. (bu yüzden)",
+     "a": "so",
+     "opts": [
+      "so",
+      "because",
+      "or"
+     ]
+    },
+    {
+     "q": "I ___ with you. (katılıyorum)",
+     "a": "agree",
+     "opts": [
+      "agree",
+      "am agree",
+      "agreeing"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Bir karar",
+   "lines": [
+    {
+     "s": "A",
+     "en": "I want to learn to drive. What do you think?",
+     "tr": "Araba kullanmayı öğrenmek istiyorum. Sen ne düşünüyorsun?"
+    },
+    {
+     "s": "B",
+     "en": "I think it's a great idea.",
+     "tr": "Bence harika bir fikir."
+    },
+    {
+     "s": "A",
+     "en": "But it's expensive, and I'm busy.",
+     "tr": "Ama pahalı ve meşgulüm."
+    },
+    {
+     "s": "B",
+     "en": "I agree, but it's important. You can drive to work.",
+     "tr": "Katılıyorum ama önemli. İşe arabayla gidebilirsin."
+    },
+    {
+     "s": "A",
+     "en": "Hmm, maybe. Is it difficult?",
+     "tr": "Hmm, belki. Zor mu?"
+    },
+    {
+     "s": "B",
+     "en": "I don't think so. It's easy after a few lessons.",
+     "tr": "Sanmıyorum. Birkaç dersten sonra kolay."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u25",
+  "n": 25,
+  "title": "Deneyimler",
+  "en": "Experiences",
+  "icon": "world",
+  "hue": "green",
+  "goal": "Hayatında yaptığın ve hiç yapmadığın şeyleri anlatırsın.",
+  "words": [
+   {
+    "en": "ever",
+    "tr": "hiç (soruda)",
+    "ex": {
+     "en": "Have you ever been to Paris?",
+     "tr": "Hiç Paris'e gittin mi?"
+    }
+   },
+   {
+    "en": "once",
+    "tr": "bir kez"
+   },
+   {
+    "en": "twice",
+    "tr": "iki kez"
+   },
+   {
+    "en": "been",
+    "tr": "bulunmuş (be'nin 3. hali)"
+   },
+   {
+    "en": "tried",
+    "tr": "denedi, denemiş"
+   },
+   {
+    "en": "seen",
+    "tr": "görmüş (see'nin 3. hali)",
+    "ex": {
+     "en": "Have you seen my phone?",
+     "tr": "Telefonumu gördün mü?"
+    }
+   },
+   {
+    "en": "eaten",
+    "tr": "yemiş (eat'in 3. hali)"
+   },
+   {
+    "en": "abroad",
+    "tr": "yurt dışı(na)"
+   },
+   {
+    "en": "already",
+    "tr": "zaten, çoktan"
+   },
+   {
+    "en": "yet",
+    "tr": "henüz"
+   },
+   {
+    "en": "just",
+    "tr": "az önce",
+    "ex": {
+     "en": "I've just arrived.",
+     "tr": "Az önce geldim."
+    }
+   },
+   {
+    "en": "experience",
+    "tr": "deneyim"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Have you ever been to London?",
+    "tr": "Hiç Londra'ya gittin mi?"
+   },
+   {
+    "en": "No, I've never been there.",
+    "tr": "Hayır, oraya hiç gitmedim."
+   },
+   {
+    "en": "I've been to Germany twice.",
+    "tr": "Almanya'ya iki kez gittim."
+   },
+   {
+    "en": "Have you ever tried sushi?",
+    "tr": "Hiç suşi denedin mi?"
+   },
+   {
+    "en": "I've already eaten.",
+    "tr": "Ben zaten yedim."
+   },
+   {
+    "en": "I haven't finished yet.",
+    "tr": "Henüz bitirmedim."
+   }
+  ],
+  "grammar": {
+   "title": "Hayat deneyimi: have / has + 3. hal",
+   "points": [
+    "Ne zaman olduğu önemli değilse: have / has + fiilin 3. hali: I have visited Rome.",
+    "Have you ever...? = Hiç ...dın mı? Cevap: Yes, I have. / No, I haven't.",
+    "Sık 3. haller: be → been, see → seen, eat → eaten, do → done, go → gone."
+   ],
+   "examples": [
+    {
+     "en": "I've seen this film three times.",
+     "tr": "Bu filmi üç kez izledim."
+    },
+    {
+     "en": "Has she ever been abroad?",
+     "tr": "O hiç yurt dışına çıktı mı?"
+    },
+    {
+     "en": "We've never eaten Thai food.",
+     "tr": "Hiç Tayland yemeği yemedik."
+    },
+    {
+     "en": "I've just finished my work.",
+     "tr": "İşimi az önce bitirdim."
+    }
+   ],
+   "tip": "Belli bir zaman söylersen geçmiş zaman kullan: \"I went to Rome in 2019\". Zaman söylemiyorsan: \"I've been to Rome\".",
+   "drills": [
+    {
+     "q": "Have you ever ___ to Paris?",
+     "a": "been",
+     "opts": [
+      "been",
+      "went",
+      "go"
+     ]
+    },
+    {
+     "q": "She ___ never seen snow.",
+     "a": "has",
+     "opts": [
+      "has",
+      "have",
+      "is"
+     ]
+    },
+    {
+     "q": "We have ___ lunch. (yedik)",
+     "a": "eaten",
+     "opts": [
+      "eaten",
+      "ate",
+      "eat"
+     ]
+    },
+    {
+     "q": "Have you finished ___? (henüz)",
+     "a": "yet",
+     "opts": [
+      "yet",
+      "already",
+      "ever"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Seyahat sohbeti",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Have you ever been abroad?",
+     "tr": "Hiç yurt dışına çıktın mı?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, I've been to Germany twice.",
+     "tr": "Evet, Almanya'ya iki kez gittim."
+    },
+    {
+     "s": "A",
+     "en": "Nice! Have you ever been to London?",
+     "tr": "Güzel! Hiç Londra'ya gittin mi?"
+    },
+    {
+     "s": "B",
+     "en": "No, I haven't. But I really want to go.",
+     "tr": "Hayır, gitmedim. Ama çok gitmek istiyorum."
+    },
+    {
+     "s": "A",
+     "en": "I went there last year. It was amazing.",
+     "tr": "Ben geçen yıl gittim. Muhteşemdi."
+    },
+    {
+     "s": "B",
+     "en": "Did you try the food?",
+     "tr": "Yemeklerini denedin mi?"
+    },
+    {
+     "s": "A",
+     "en": "Yes, but I've eaten better!",
+     "tr": "Evet ama daha iyilerini yedim!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u26",
+  "n": 26,
+  "title": "Ev işleri",
+  "en": "Chores and favours",
+  "icon": "tool",
+  "hue": "amber",
+  "goal": "Ev işlerini paylaşır, yardım ister ve teklif edersin.",
+  "words": [
+   {
+    "en": "tidy",
+    "tr": "toplamak, düzenli"
+   },
+   {
+    "en": "wash",
+    "tr": "yıkamak"
+   },
+   {
+    "en": "dishes",
+    "tr": "bulaşık"
+   },
+   {
+    "en": "laundry",
+    "tr": "çamaşır"
+   },
+   {
+    "en": "trash",
+    "tr": "çöp"
+   },
+   {
+    "en": "vacuum",
+    "tr": "süpürmek (elektrikli)",
+    "ex": {
+     "en": "I vacuum the house on Sundays.",
+     "tr": "Pazar günleri evi süpürürüm."
+    }
+   },
+   {
+    "en": "shopping",
+    "tr": "alışveriş"
+   },
+   {
+    "en": "carry",
+    "tr": "taşımak",
+    "ex": {
+     "en": "Can you carry this bag?",
+     "tr": "Bu çantayı taşıyabilir misin?"
+    }
+   },
+   {
+    "en": "fix",
+    "tr": "tamir etmek"
+   },
+   {
+    "en": "turn off",
+    "tr": "kapatmak"
+   },
+   {
+    "en": "turn on",
+    "tr": "açmak (cihaz)",
+    "ex": {
+     "en": "Turn on the light, please.",
+     "tr": "Işığı aç, lütfen."
+    }
+   },
+   {
+    "en": "borrow",
+    "tr": "ödünç almak"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Can you help me with the dishes?",
+    "tr": "Bulaşıkta bana yardım edebilir misin?"
+   },
+   {
+    "en": "I'll take out the trash.",
+    "tr": "Çöpü ben çıkarırım."
+   },
+   {
+    "en": "Could you turn off the TV?",
+    "tr": "Televizyonu kapatabilir misin?"
+   },
+   {
+    "en": "Can I borrow your car?",
+    "tr": "Arabanı ödünç alabilir miyim?"
+   },
+   {
+    "en": "Shall I carry that for you?",
+    "tr": "Onu senin için taşıyayım mı?"
+   },
+   {
+    "en": "No problem.",
+    "tr": "Sorun değil."
+   },
+   {
+    "en": "Thanks, that's very kind of you.",
+    "tr": "Teşekkürler, çok naziksin."
+   }
+  ],
+  "grammar": {
+   "title": "Teklif ve söz: I'll... / Shall I...?",
+   "points": [
+    "Anlık teklif ve söz için I'll (I will): I'll help you.",
+    "Teklif sorusu: Shall I...? = ...-eyim mi?: Shall I open the window?",
+    "Rica: Can you...? / Could you...? Cevap: Sure. / No problem. / Sorry, I can't."
+   ],
+   "examples": [
+    {
+     "en": "I'll do the laundry today.",
+     "tr": "Bugün çamaşırları ben yıkarım."
+    },
+    {
+     "en": "Shall I make some tea?",
+     "tr": "Biraz çay yapayım mı?"
+    },
+    {
+     "en": "Could you help me with this box?",
+     "tr": "Bu kutuda bana yardım edebilir misin?"
+    },
+    {
+     "en": "I'll fix it tomorrow.",
+     "tr": "Yarın tamir ederim."
+    }
+   ],
+   "tip": "Teklif ederken \"I help you\" değil, \"I'll help you\" de. will burada \"hemen yaparım\" anlamı verir.",
+   "drills": [
+    {
+     "q": "___ I open the window? (açayım mı)",
+     "a": "Shall",
+     "opts": [
+      "Shall",
+      "Do",
+      "Am"
+     ]
+    },
+    {
+     "q": "Don't worry, I ___ wash the dishes. (yıkarım)",
+     "a": "will",
+     "opts": [
+      "will",
+      "am",
+      "do"
+     ]
+    },
+    {
+     "q": "Can I ___ your pen? (ödünç almak)",
+     "a": "borrow",
+     "opts": [
+      "borrow",
+      "lend",
+      "borrowing"
+     ]
+    },
+    {
+     "q": "Could you turn ___ the light? It's dark.",
+     "a": "on",
+     "opts": [
+      "on",
+      "off",
+      "in"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Cumartesi sabahı",
+   "lines": [
+    {
+     "s": "A",
+     "en": "The house is a mess. Can you help me?",
+     "tr": "Ev çok dağınık. Bana yardım edebilir misin?"
+    },
+    {
+     "s": "B",
+     "en": "Sure. I'll do the dishes.",
+     "tr": "Tabii. Bulaşığı ben yıkarım."
+    },
+    {
+     "s": "A",
+     "en": "Thanks. I'll vacuum the living room.",
+     "tr": "Teşekkürler. Ben oturma odasını süpürürüm."
+    },
+    {
+     "s": "B",
+     "en": "Shall I take out the trash too?",
+     "tr": "Çöpü de çıkarayım mı?"
+    },
+    {
+     "s": "A",
+     "en": "Yes, please. And could you turn off the TV?",
+     "tr": "Evet, lütfen. Bir de televizyonu kapatabilir misin?"
+    },
+    {
+     "s": "B",
+     "en": "No problem.",
+     "tr": "Sorun değil."
+    },
+    {
+     "s": "A",
+     "en": "That's very kind of you!",
+     "tr": "Çok naziksin!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u27",
+  "n": 27,
+  "title": "Bir sorun var",
+  "en": "There's a problem",
+  "icon": "alert-circle",
+  "hue": "rose",
+  "goal": "Bir sorunu kibarca anlatır, çözüm istersin.",
+  "words": [
+   {
+    "en": "problem",
+    "tr": "sorun"
+   },
+   {
+    "en": "broken",
+    "tr": "bozuk, kırık"
+   },
+   {
+    "en": "wrong",
+    "tr": "yanlış"
+   },
+   {
+    "en": "refund",
+    "tr": "para iadesi"
+   },
+   {
+    "en": "receipt",
+    "tr": "fiş"
+   },
+   {
+    "en": "change",
+    "tr": "değiştirmek",
+    "ex": {
+     "en": "Can I change my seat?",
+     "tr": "Koltuğumu değiştirebilir miyim?"
+    }
+   },
+   {
+    "en": "complain",
+    "tr": "şikâyet etmek"
+   },
+   {
+    "en": "manager",
+    "tr": "müdür"
+   },
+   {
+    "en": "enough",
+    "tr": "yeterli, yeterince",
+    "ex": {
+     "en": "Is there enough milk?",
+     "tr": "Yeterince süt var mı?"
+    }
+   },
+   {
+    "en": "too",
+    "tr": "fazla (olumsuz)",
+    "ex": {
+     "en": "This coat is too big.",
+     "tr": "Bu mont fazla büyük."
+    }
+   },
+   {
+    "en": "sorry",
+    "tr": "üzgün, özür dilerim"
+   },
+   {
+    "en": "return",
+    "tr": "iade etmek, geri dönmek"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Excuse me, there's a problem.",
+    "tr": "Afedersiniz, bir sorun var."
+   },
+   {
+    "en": "This doesn't work.",
+    "tr": "Bu çalışmıyor."
+   },
+   {
+    "en": "It's broken.",
+    "tr": "Bozuk."
+   },
+   {
+    "en": "I'd like to return this.",
+    "tr": "Bunu iade etmek istiyorum."
+   },
+   {
+    "en": "Here's the receipt.",
+    "tr": "Buyurun, fiş."
+   },
+   {
+    "en": "Can I get a refund?",
+    "tr": "Paramı geri alabilir miyim?"
+   },
+   {
+    "en": "Can I speak to the manager?",
+    "tr": "Müdürle konuşabilir miyim?"
+   }
+  ],
+  "grammar": {
+   "title": "too ve enough",
+   "points": [
+    "too + sıfat = fazla (sorun var): It's too big. (Fazla büyük, olmuyor.)",
+    "sıfat + enough = yeterince: It isn't big enough. (Yeterince büyük değil.)",
+    "enough + isim: We don't have enough time."
+   ],
+   "examples": [
+    {
+     "en": "This coffee is too hot.",
+     "tr": "Bu kahve fazla sıcak."
+    },
+    {
+     "en": "The room isn't warm enough.",
+     "tr": "Oda yeterince sıcak değil."
+    },
+    {
+     "en": "These shoes are too small.",
+     "tr": "Bu ayakkabılar fazla küçük."
+    },
+    {
+     "en": "I don't have enough money.",
+     "tr": "Yeterli param yok."
+    }
+   ],
+   "tip": "enough sıfattan SONRA gelir: \"enough big\" yanlış, \"big enough\" doğru. İsimden ise önce gelir: enough money.",
+   "drills": [
+    {
+     "q": "This soup is ___ salty. I can't eat it.",
+     "a": "too",
+     "opts": [
+      "too",
+      "enough",
+      "very much"
+     ]
+    },
+    {
+     "q": "The bag isn't big ___.",
+     "a": "enough",
+     "opts": [
+      "enough",
+      "too",
+      "much"
+     ]
+    },
+    {
+     "q": "We don't have ___ chairs. (yeterli)",
+     "a": "enough",
+     "opts": [
+      "enough",
+      "too",
+      "so"
+     ]
+    },
+    {
+     "q": "I'd like to ___ this jacket. (iade etmek)",
+     "a": "return",
+     "opts": [
+      "return",
+      "refund",
+      "complain"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "İade",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hello. How can I help you?",
+     "tr": "Merhaba. Size nasıl yardımcı olabilirim?"
+    },
+    {
+     "s": "B",
+     "en": "Hi. I bought this phone yesterday, but it doesn't work.",
+     "tr": "Merhaba. Bu telefonu dün aldım ama çalışmıyor."
+    },
+    {
+     "s": "A",
+     "en": "Oh, I'm sorry. Do you have the receipt?",
+     "tr": "Ah, üzgünüm. Fişiniz var mı?"
+    },
+    {
+     "s": "B",
+     "en": "Yes, here it is.",
+     "tr": "Evet, buyurun."
+    },
+    {
+     "s": "A",
+     "en": "Would you like a new one or a refund?",
+     "tr": "Yenisini mi istersiniz, yoksa para iadesi mi?"
+    },
+    {
+     "s": "B",
+     "en": "A new one, please.",
+     "tr": "Yenisi, lütfen."
+    },
+    {
+     "s": "A",
+     "en": "No problem. I'll get it for you.",
+     "tr": "Sorun değil. Hemen getiriyorum."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u28",
+  "n": 28,
+  "title": "Eğer",
+  "en": "If...",
+  "icon": "route",
+  "hue": "cyan",
+  "goal": "Olasılıkları ve sonuçlarını anlatırsın.",
+  "words": [
+   {
+    "en": "if",
+    "tr": "eğer"
+   },
+   {
+    "en": "future",
+    "tr": "gelecek"
+   },
+   {
+    "en": "hope",
+    "tr": "ummak"
+   },
+   {
+    "en": "decide",
+    "tr": "karar vermek"
+   },
+   {
+    "en": "chance",
+    "tr": "şans, ihtimal"
+   },
+   {
+    "en": "win",
+    "tr": "kazanmak"
+   },
+   {
+    "en": "miss",
+    "tr": "kaçırmak, özlemek"
+   },
+   {
+    "en": "save",
+    "tr": "biriktirmek, kurtarmak",
+    "ex": {
+     "en": "I'm saving money for a trip.",
+     "tr": "Bir gezi için para biriktiriyorum."
+    }
+   },
+   {
+    "en": "money",
+    "tr": "para",
+    "ex": {
+     "en": "I don't have much money.",
+     "tr": "Çok param yok."
+    }
+   },
+   {
+    "en": "rich",
+    "tr": "zengin"
+   },
+   {
+    "en": "dream",
+    "tr": "hayal, rüya"
+   },
+   {
+    "en": "careful",
+    "tr": "dikkatli"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "If it rains, we'll stay at home.",
+    "tr": "Yağmur yağarsa evde kalırız."
+   },
+   {
+    "en": "If you hurry, you won't miss the bus.",
+    "tr": "Acele edersen otobüsü kaçırmazsın."
+   },
+   {
+    "en": "I hope so.",
+    "tr": "Umarım."
+   },
+   {
+    "en": "What will you do if you win?",
+    "tr": "Kazanırsan ne yapacaksın?"
+   },
+   {
+    "en": "Be careful!",
+    "tr": "Dikkat et!"
+   },
+   {
+    "en": "I'm saving money for a car.",
+    "tr": "Araba için para biriktiriyorum."
+   }
+  ],
+  "grammar": {
+   "title": "If + geniş zaman, will",
+   "points": [
+    "Gerçek bir olasılık: If + geniş zaman, will + fiil: If I have time, I'll call you.",
+    "If kısmında will kullanılmaz: \"If it will rain\" yanlış.",
+    "Cümle sırası değişebilir: I'll call you if I have time."
+   ],
+   "examples": [
+    {
+     "en": "If you study, you'll pass the exam.",
+     "tr": "Çalışırsan sınavı geçersin."
+    },
+    {
+     "en": "If it's sunny, we'll go to the beach.",
+     "tr": "Hava güneşli olursa sahile gideriz."
+    },
+    {
+     "en": "She'll be angry if you're late.",
+     "tr": "Geç kalırsan kızar."
+    },
+    {
+     "en": "What will you do if you miss the train?",
+     "tr": "Treni kaçırırsan ne yapacaksın?"
+    }
+   ],
+   "tip": "Türkçedeki \"-se/-sa\" ekini if karşılar ve if'ten sonra fiil geniş zamanda kalır: If it rains (yağarsa).",
+   "drills": [
+    {
+     "q": "If it ___, we'll stay home.",
+     "a": "rains",
+     "opts": [
+      "rains",
+      "will rain",
+      "rain"
+     ]
+    },
+    {
+     "q": "If you hurry, you ___ miss the bus.",
+     "a": "won't",
+     "opts": [
+      "won't",
+      "don't",
+      "aren't"
+     ]
+    },
+    {
+     "q": "I'll call you ___ I have time. (eğer)",
+     "a": "if",
+     "opts": [
+      "if",
+      "so",
+      "because"
+     ]
+    },
+    {
+     "q": "If she ___ the lottery, she'll buy a house.",
+     "a": "wins",
+     "opts": [
+      "wins",
+      "will win",
+      "win"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Pazar planı",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Let's go to the beach on Sunday.",
+     "tr": "Pazar günü sahile gidelim."
+    },
+    {
+     "s": "B",
+     "en": "OK, but if it rains, we'll stay at home.",
+     "tr": "Tamam ama yağmur yağarsa evde kalırız."
+    },
+    {
+     "s": "A",
+     "en": "I hope it'll be sunny.",
+     "tr": "Umarım güneşli olur."
+    },
+    {
+     "s": "B",
+     "en": "Me too. If it's sunny, I'll bring the food.",
+     "tr": "Ben de. Güneşli olursa yemeği ben getiririm."
+    },
+    {
+     "s": "A",
+     "en": "Great! We have to leave early.",
+     "tr": "Harika! Erken çıkmamız lazım."
+    },
+    {
+     "s": "B",
+     "en": "If we leave at eight, we won't be late.",
+     "tr": "Sekizde çıkarsak geç kalmayız."
+    }
+   ]
+  }
+ },
+ {
+  "id": "u29",
+  "n": 29,
+  "title": "Ne zamandır?",
+  "en": "How long?",
+  "icon": "message-circle",
+  "hue": "orange",
+  "goal": "Sohbeti sürdürür, ne sıklıkla ve ne zamandır sorularını sorarsın.",
+  "words": [
+   {
+    "en": "often",
+    "tr": "sık sık"
+   },
+   {
+    "en": "how often",
+    "tr": "ne sıklıkla"
+   },
+   {
+    "en": "how long",
+    "tr": "ne kadar süre"
+   },
+   {
+    "en": "since",
+    "tr": "-den beri"
+   },
+   {
+    "en": "for",
+    "tr": "(süre) -dir, boyunca",
+    "ex": {
+     "en": "I've lived here for two years.",
+     "tr": "İki yıldır burada yaşıyorum."
+    }
+   },
+   {
+    "en": "year",
+    "tr": "yıl"
+   },
+   {
+    "en": "month",
+    "tr": "ay"
+   },
+   {
+    "en": "neighbor",
+    "tr": "komşu"
+   },
+   {
+    "en": "every",
+    "tr": "her"
+   },
+   {
+    "en": "hour",
+    "tr": "saat (süre)"
+   },
+   {
+    "en": "still",
+    "tr": "hâlâ",
+    "ex": {
+     "en": "Are you still at work?",
+     "tr": "Hâlâ işte misin?"
+    }
+   },
+   {
+    "en": "chat",
+    "tr": "sohbet etmek"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "How often do you go to the gym?",
+    "tr": "Spor salonuna ne sıklıkla gidersin?"
+   },
+   {
+    "en": "Three times a week.",
+    "tr": "Haftada üç kez."
+   },
+   {
+    "en": "How long have you lived here?",
+    "tr": "Ne zamandır burada yaşıyorsun?"
+   },
+   {
+    "en": "For five years.",
+    "tr": "Beş yıldır."
+   },
+   {
+    "en": "We've been friends since school.",
+    "tr": "Okuldan beri arkadaşız."
+   },
+   {
+    "en": "Nice talking to you.",
+    "tr": "Seninle konuşmak güzeldi."
+   }
+  ],
+  "grammar": {
+   "title": "How often? ve How long ... for / since",
+   "points": [
+    "Sıklık: How often...? Cevap: every day, once a week, twice a month.",
+    "Süre: How long have you...? (Ne zamandır...?) Cevap: for + süre (for two years).",
+    "Başlangıç noktası: since + zaman (since 2020, since Monday)."
+   ],
+   "examples": [
+    {
+     "en": "I visit my parents once a month.",
+     "tr": "Ailemi ayda bir ziyaret ederim."
+    },
+    {
+     "en": "How long have you worked here?",
+     "tr": "Ne zamandır burada çalışıyorsun?"
+    },
+    {
+     "en": "I've lived in this city for ten years.",
+     "tr": "On yıldır bu şehirde yaşıyorum."
+    },
+    {
+     "en": "She's been my neighbor since May.",
+     "tr": "Mayıstan beri komşum."
+    }
+   ],
+   "tip": "Türkçede \"beş yıldır burada yaşıyorum\" şimdiki zamanla söylenir. İngilizcede \"I've lived here for five years\" denir; \"I live here for five years\" yanlış.",
+   "drills": [
+    {
+     "q": "I've lived here ___ 2018.",
+     "a": "since",
+     "opts": [
+      "since",
+      "for",
+      "from"
+     ]
+    },
+    {
+     "q": "She's worked there ___ six months.",
+     "a": "for",
+     "opts": [
+      "for",
+      "since",
+      "ago"
+     ]
+    },
+    {
+     "q": "How ___ do you play tennis? (ne sıklıkla)",
+     "a": "often",
+     "opts": [
+      "often",
+      "long",
+      "much"
+     ]
+    },
+    {
+     "q": "How ___ have you known him? (ne zamandır)",
+     "a": "long",
+     "opts": [
+      "long",
+      "often",
+      "many"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "Yeni komşu",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Hi! Are you new here?",
+     "tr": "Merhaba! Burada yeni misin?"
+    },
+    {
+     "s": "B",
+     "en": "No, I've lived here for three years.",
+     "tr": "Hayır, üç yıldır burada yaşıyorum."
+    },
+    {
+     "s": "A",
+     "en": "Oh, I just moved in last month.",
+     "tr": "Ah, ben geçen ay taşındım."
+    },
+    {
+     "s": "B",
+     "en": "Welcome! How do you like it here?",
+     "tr": "Hoş geldin! Burayı nasıl buldun?"
+    },
+    {
+     "s": "A",
+     "en": "It's great. How often does the bus come?",
+     "tr": "Harika. Otobüs ne sıklıkla geliyor?"
+    },
+    {
+     "s": "B",
+     "en": "Every ten minutes. The stop is on the corner.",
+     "tr": "On dakikada bir. Durak köşede."
+    },
+    {
+     "s": "A",
+     "en": "Thanks! Nice talking to you.",
+     "tr": "Teşekkürler! Seninle konuşmak güzeldi."
+    },
+    {
+     "s": "B",
+     "en": "You too. See you around!",
+     "tr": "Ben de memnun oldum. Görüşürüz!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "u30",
+  "n": 30,
+  "title": "Kendini anlat",
+  "en": "Tell me about yourself",
+  "icon": "user",
+  "hue": "pink",
+  "goal": "Kendini, geçmişini ve hedeflerini bir görüşmede rahatça anlatırsın.",
+  "words": [
+   {
+    "en": "interview",
+    "tr": "görüşme, mülakat"
+   },
+   {
+    "en": "skill",
+    "tr": "beceri"
+   },
+   {
+    "en": "career",
+    "tr": "kariyer"
+   },
+   {
+    "en": "degree",
+    "tr": "diploma (üniversite)",
+    "ex": {
+     "en": "She has a degree in English.",
+     "tr": "İngilizce bölümünden diploması var."
+    }
+   },
+   {
+    "en": "graduate",
+    "tr": "mezun olmak"
+   },
+   {
+    "en": "company",
+    "tr": "şirket",
+    "ex": {
+     "en": "He works for a big company.",
+     "tr": "Büyük bir şirkette çalışıyor."
+    }
+   },
+   {
+    "en": "strong",
+    "tr": "güçlü"
+   },
+   {
+    "en": "weakness",
+    "tr": "zayıf yön"
+   },
+   {
+    "en": "goal",
+    "tr": "hedef",
+    "ex": {
+     "en": "My goal is to speak English.",
+     "tr": "Hedefim İngilizce konuşmak."
+    }
+   },
+   {
+    "en": "improve",
+    "tr": "geliştirmek"
+   },
+   {
+    "en": "language",
+    "tr": "dil",
+    "ex": {
+     "en": "English is a useful language.",
+     "tr": "İngilizce faydalı bir dil."
+    }
+   },
+   {
+    "en": "team",
+    "tr": "takım, ekip"
+   }
+  ],
+  "phrases": [
+   {
+    "en": "Tell me about yourself.",
+    "tr": "Bana kendinden bahset."
+   },
+   {
+    "en": "I graduated in 2010.",
+    "tr": "2010'da mezun oldum."
+   },
+   {
+    "en": "I've worked here for five years.",
+    "tr": "Beş yıldır burada çalışıyorum."
+   },
+   {
+    "en": "I'm good at working in a team.",
+    "tr": "Takım çalışmasında iyiyim."
+   },
+   {
+    "en": "I want to improve my English.",
+    "tr": "İngilizcemi geliştirmek istiyorum."
+   },
+   {
+    "en": "My goal is to speak English fluently.",
+    "tr": "Hedefim akıcı İngilizce konuşmak."
+   }
+  ],
+  "grammar": {
+   "title": "Tekrar: zamanları birlikte kullanmak",
+   "points": [
+    "Bugün ve her zaman: geniş zaman (I work in a bank).",
+    "Geçmişte bitmiş: geçmiş zaman (I graduated in 2010).",
+    "Geçmişten bugüne: have + 3. hal (I've worked here for five years).",
+    "Gelecek: going to / will (I'm going to learn more)."
+   ],
+   "examples": [
+    {
+     "en": "I live in Ankara and I work as an engineer.",
+     "tr": "Ankara'da yaşıyorum ve mühendis olarak çalışıyorum."
+    },
+    {
+     "en": "I studied at a university in Istanbul.",
+     "tr": "İstanbul'da bir üniversitede okudum."
+    },
+    {
+     "en": "I've worked with many teams.",
+     "tr": "Birçok ekiple çalıştım."
+    },
+    {
+     "en": "Next year, I'm going to take an English course.",
+     "tr": "Gelecek yıl bir İngilizce kursuna gideceğim."
+    }
+   ],
+   "tip": "Kendini anlatırken bu sırayı izle: şimdi kimsin, geçmişte ne yaptın, bugüne kadar ne biriktirdin, gelecekte ne istiyorsun.",
+   "drills": [
+    {
+     "q": "I ___ from university in 2012. (mezun oldum)",
+     "a": "graduated",
+     "opts": [
+      "graduated",
+      "have graduated",
+      "graduate"
+     ]
+    },
+    {
+     "q": "I've worked here ___ ten years.",
+     "a": "for",
+     "opts": [
+      "for",
+      "since",
+      "ago"
+     ]
+    },
+    {
+     "q": "Next month I'm going ___ start a new job.",
+     "a": "to",
+     "opts": [
+      "to",
+      "for",
+      "at"
+     ]
+    },
+    {
+     "q": "She ___ in a big company. (çalışır, genel)",
+     "a": "works",
+     "opts": [
+      "works",
+      "worked",
+      "work"
+     ]
+    }
+   ]
+  },
+  "dialogue": {
+   "title": "İş görüşmesi",
+   "lines": [
+    {
+     "s": "A",
+     "en": "Good morning. Please, tell me about yourself.",
+     "tr": "Günaydın. Lütfen bana kendinizden bahsedin."
+    },
+    {
+     "s": "B",
+     "en": "Sure. I'm an engineer. I graduated from university in 2012.",
+     "tr": "Tabii. Mühendisim. 2012'de üniversiteden mezun oldum."
+    },
+    {
+     "s": "A",
+     "en": "How long have you worked at your company?",
+     "tr": "Şirketinizde ne zamandır çalışıyorsunuz?"
+    },
+    {
+     "s": "B",
+     "en": "For six years. I work with a great team.",
+     "tr": "Altı yıldır. Harika bir ekiple çalışıyorum."
+    },
+    {
+     "s": "A",
+     "en": "What are your strengths?",
+     "tr": "Güçlü yönleriniz neler?"
+    },
+    {
+     "s": "B",
+     "en": "I'm good at solving problems, and I learn fast.",
+     "tr": "Sorun çözmede iyiyim ve hızlı öğrenirim."
+    },
+    {
+     "s": "A",
+     "en": "And why do you want this job?",
+     "tr": "Peki bu işi neden istiyorsunuz?"
+    },
+    {
+     "s": "B",
+     "en": "I want to improve my skills and use my English every day.",
+     "tr": "Becerilerimi geliştirmek ve İngilizcemi her gün kullanmak istiyorum."
+    }
+   ]
+  }
+ }
+]
