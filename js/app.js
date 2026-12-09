@@ -7,7 +7,7 @@ import * as L from "./lesson.js";
 import * as AI from "./ai.js";
 import corpus from "./data/corpus.js";
 
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.4.1";
 let units = [];
 let yapilar = { parts: [] };
 let tab = "today";
@@ -433,7 +433,7 @@ function startReview(extra = false) {
       },
       rate(el) {
         const r = +el.dataset.r;
-        if (r === Rating.Again) { again++; store.answer(false, { en: c.en }); play("wrong"); }
+        if (r === Rating.Again) { again++; store.answer(false, { en: c.en, kind: reverse ? "Tekrar kartı (Türkçeden)" : "Tekrar kartı" }); play("wrong"); }
         else { good++; store.answer(true, {}); play("correct"); }
         const next = store.markMastered(c, grade(c, r), r >= Rating.Good);
         store.setCard(id, next);

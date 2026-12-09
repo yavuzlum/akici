@@ -19,6 +19,7 @@ const fresh = () => ({
   speak: [],        // last 200: { t, en, score }
   listen: [],       // last 200: 1 / 0 (listening exercise results)
   mistakes: {},     // en -> count
+  mistakeLog: [],   // last 200: { t, en, kind, given }
 });
 
 let S = load();
@@ -75,12 +76,16 @@ export function endTick() {
   save();
 }
 
-export function answer(ok, { en, listening } = {}) {
+// kind: which exercise (e.g. "Dikte"), given: what the learner answered. Both go to the report.
+export function answer(ok, { en, listening, kind, given } = {}) {
   const d = day();
   d.total++;
   if (ok) d.correct++;
   if (listening) push(S.listen, ok ? 1 : 0);
-  if (!ok && en) S.mistakes[en] = (S.mistakes[en] || 0) + 1;
+  if (!ok && en) {
+    S.mistakes[en] = (S.mistakes[en] || 0) + 1;
+    push((S.mistakeLog ||= []), { t: Date.now(), en, kind: kind || "", given: given ? String(given).slice(0, 80) : "" });
+  }
 }
 
 export function logSpeak(en, score) {
@@ -206,6 +211,16 @@ export function report(units) {
     .map(([, c]) => `${c.en} (${c.lapses})`);
   const mist = Object.entries(S.mistakes).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => `${k} (${v})`);
   const lowSpeak = S.speak.filter((s) => s.score < 70).slice(-10).map((s) => `${s.en} → %${s.score}`);
+  // last mistakes grouped by item and exercise, with what was answered
+  const groups = {};
+  for (const m of (S.mistakeLog || []).slice(-60)) {
+    const g = (groups[m.en] ||= { n: 0, kinds: {}, given: [] });
+    g.n++;
+    g.kinds[m.kind || "?"] = (g.kinds[m.kind || "?"] || 0) + 1;
+    if (m.given && !g.given.includes(m.given)) g.given.push(m.given);
+  }
+  const detail = Object.entries(groups).sort((a, b) => b[1].n - a[1].n).slice(0, 12).map(([en, g]) =>
+    `- ${en}: ${Object.entries(g.kinds).map(([k, v]) => `${k} ×${v}`).join(", ")}${g.given.length ? ` · cevabın: ${g.given.slice(-4).map((x) => `"${x}"`).join(", ")}` : ""}`);
   return [
     `AKICI RAPORU · ${today()}`,
     `Seri: ${streak()} gün · Son 14 gün: ${totalMin} dk · Günlük hedef: ${S.profile.goal} dk`,
@@ -216,6 +231,8 @@ export function report(units) {
     `Üniteler: ${unitLines}`,
     `Zor kelimeler (unutma sayısı): ${weak.join(", ") || "-"}`,
     `Sık hatalar: ${mist.join(", ") || "-"}`,
+    `Hata ayrıntısı (son 60 hata, alıştırma ve verdiğin cevap):`,
+    ...(detail.length ? detail : ["- (1.4.1'den sonraki hatalar burada görünür)"]),
     `Düşük telaffuz: ${lowSpeak.join(" | ") || "-"}`,
     `Zor cümleler destesi: ${hardSentences().length} · Hatırlama hedefi: %${Math.round(S.settings.retention * 100)}`,
   ].join("\n");

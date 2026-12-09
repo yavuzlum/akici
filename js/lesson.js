@@ -326,15 +326,24 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
     next();
   }
 
-  // grading helper for checkable steps
-  function graded(step, ok, correctText) {
+  // exercise name for the report's mistake details
+  function kindOf(step) {
+    if (step.type === "dictate") return step.word ? "Kelime dikte" : "Cümle dikte";
+    if (step.type === "build") return step.mode === "listen" ? "Duyduğunu kur" : "Türkçeden kur";
+    if (step.type === "judge") return "Doğru mu tuzak mı";
+    if (step.placement) return "Seviye testi";
+    return step.title || step.type;
+  }
+
+  // grading helper for checkable steps; given = what the learner answered
+  function graded(step, ok, correctText, given) {
     const first = !step._r;
     if (first) {
       results.graded++;
       if (ok) results.firstTry++;
     }
     if (step.placement) results.placement[step.placement] = (results.placement[step.placement] ?? true) && ok;
-    store.answer(ok, { en: step.key, listening: step.listening });
+    store.answer(ok, { en: step.key, listening: step.listening, kind: kindOf(step), given });
     if (!ok) results.wrongKeys.add(step.key);
     if (!step.quiet) play(ok ? "correct" : "wrong");
     if (!ok && !step.noRetry && !step._r) {
@@ -436,7 +445,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
       root.querySelector("#js").classList.add(s.ok ? "j-ok" : "j-bad");
       s.after = ok && !s.ok ? `Doğrusu: ${s.fix} · ${s.why}` : s.why;
       if (!ok && !s.ok) saveHard(s.fix, s.tr, s.unit);
-      graded(s, ok, s.ok ? "Bu cümle doğruydu." : s.fix);
+      graded(s, ok, s.ok ? "Bu cümle doğruydu." : s.fix, b.dataset.v === "1" ? "Doğru dedin" : "Tuzak dedin");
       speak(right);
     }));
   }
@@ -485,7 +494,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
         ${r.typos.length ? `<div class="muted small">Küçük yazım hatası: ${esc(r.typos.join(", "))}</div>` : ""}`;
       chk.classList.add("hidden");
       if (!r.ok && !s.word) saveHard(s.en, s.tr, s.unit);
-      graded(s, r.ok, s.en);
+      graded(s, r.ok, s.en, ti.value.trim());
     };
   }
 
@@ -545,7 +554,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
         }
       });
       chk.classList.add("hidden");
-      graded(s, ok, s.answer);
+      graded(s, ok, s.answer, sel);
     };
   }
 
@@ -581,7 +590,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
       if (!chosen.length) return;
       const said = chosen.map((k) => s.bank[k]).join(" ");
       chk.classList.add("hidden");
-      graded(s, same(said, s.en), s.en);
+      graded(s, same(said, s.en), s.en, said);
     };
   }
 
@@ -627,7 +636,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
         } else {
           miss = true;
           play("wrong");
-          store.answer(false, { en: x.dataset.v });
+          store.answer(false, { en: x.dataset.v, kind: "Eşleştir", given: y.dataset.v });
           [x, y].forEach((e) => { e.classList.remove("sel"); e.classList.add("wrong"); });
           setTimeout(() => [x, y].forEach((e) => e.classList.remove("wrong")), 500);
         }
