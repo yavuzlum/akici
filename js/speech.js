@@ -32,26 +32,35 @@ function voice() {
   return pool[0];
 }
 
+// The utterance being spoken. Keeping a reference stops the browser from dropping it half-way (garbage collection).
+let current = null;
+
 export function speak(text, { slow = false } = {}) {
   return new Promise((resolve) => {
     if (!("speechSynthesis" in window)) return resolve();
     // iOS: voice objects can go stale and the engine can stay paused after the app was in the background
     loadVoices();
+    // iOS clips the start of a new sentence if it is queued right after cancelling another one: wait a moment
+    const busy = speechSynthesis.speaking || speechSynthesis.pending;
     speechSynthesis.cancel();
     if (speechSynthesis.paused) speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(text);
+    current = u;
     const v = voice();
     if (v) u.voice = v;
     u.lang = v?.lang || "en-US";
     u.rate = (slow ? 0.62 : 0.95) * (state().settings.rate || 1);
-    u.onend = u.onerror = () => resolve();
-    speechSynthesis.speak(u);
+    u.onend = u.onerror = () => { if (current === u) current = null; resolve(); };
+    // speak synchronously when possible: iOS only allows audio started inside the tap
+    if (busy) setTimeout(() => { if (current === u) speechSynthesis.speak(u); }, 150);
+    else speechSynthesis.speak(u);
     // iOS sometimes never fires onend
-    setTimeout(resolve, 1200 + text.length * 110 / u.rate);
+    setTimeout(resolve, 1500 + text.length * 110 / u.rate);
   });
 }
 
 export function stopSpeaking() {
+  current = null; // also drops a sentence still waiting to start
   if ("speechSynthesis" in window) speechSynthesis.cancel();
 }
 

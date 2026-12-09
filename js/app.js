@@ -7,7 +7,7 @@ import * as L from "./lesson.js";
 import * as AI from "./ai.js";
 import corpus from "./data/corpus.js";
 
-const APP_VERSION = "1.4.1";
+const APP_VERSION = "1.4.2";
 let units = [];
 let yapilar = { parts: [] };
 let tab = "today";
