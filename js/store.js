@@ -13,7 +13,8 @@ const fresh = () => ({
   settings: { sfx: true, rate: 1, voice: "", trMode: "auto", retention: 0.9, theme: "dark" },
   resume: null,     // unfinished lesson: { uid, i, queue, idx, total, graded, firstTry, wrongKeys, t }
   lessons: {},      // "u1": [true, false, false, false]
-  cards: {},        // id -> { ...fsrsCard, en, tr, unit, kind }
+  yapi: {},         // Yapılar lessons done: "c1" -> true
+  cards: {},        // id -> { ...fsrsCard, en, tr, unit, kind, mastered? (ms) }
   days: {},         // "2026-12-07" -> { sec, lessons, reviews, correct, total }
   speak: [],        // last 200: { t, en, score }
   listen: [],       // last 200: 1 / 0 (listening exercise results)
@@ -36,6 +37,14 @@ function migrate(d) {
   // keep unknown future fields, fill missing ones
   const out = { ...base, ...d, profile: { ...base.profile, ...d.profile }, settings: { ...base.settings, ...d.settings } };
   out.schema = SCHEMA;
+  // "kalıcı öğrenildi" came in 1.4.0: cards already well known (3+ reviews, next one 7+ days away) count from their last review
+  if (!out.masteredInit) {
+    for (const c of Object.values(out.cards)) {
+      if (c.mastered || c.kind === "sentence" || !c.last_review) continue;
+      if (c.reps >= 3 && new Date(c.due) - new Date(c.last_review) >= 7 * 864e5) c.mastered = new Date(c.last_review).getTime();
+    }
+    out.masteredInit = true;
+  }
   return out;
 }
 
@@ -131,6 +140,15 @@ export function unitUnlocked(units, n) {
   return prev && unitProgress(prev.id) === 4;
 }
 
+export function yapiDone(id) {
+  return !!S.yapi[id];
+}
+export function setYapiDone(id) {
+  S.yapi[id] = true;
+  day().lessons++;
+  save();
+}
+
 // ---------- cards ----------
 export function addCard(id, data) {
   if (!S.cards[id]) S.cards[id] = { ...newCard(), ...data };
@@ -149,6 +167,20 @@ export function hardSentences() {
 }
 export function learnedCount() {
   return Object.values(S.cards).filter((c) => !isNew(c)).length;
+}
+
+// "Kalıcı öğrenildi": answered right in a review 3+ days after the previous one. Never goes back down.
+const MASTER_GAP = 3 * 864e5;
+export function markMastered(before, after, ok) {
+  if (ok && !before.mastered && before.kind !== "sentence" && before.last_review && Date.now() - new Date(before.last_review) >= MASTER_GAP) {
+    after.mastered = Date.now();
+  }
+  return after;
+}
+export function mastered() {
+  const list = Object.values(S.cards).filter((c) => c.mastered);
+  const week = Date.now() - 7 * 864e5;
+  return { count: list.length, week: list.filter((c) => c.mastered >= week).length };
 }
 
 // ---------- skills ----------
@@ -178,7 +210,8 @@ export function report(units) {
     `AKICI RAPORU · ${today()}`,
     `Seri: ${streak()} gün · Son 14 gün: ${totalMin} dk · Günlük hedef: ${S.profile.goal} dk`,
     `Günlük dakikalar (14 gün): ${days.map((d) => Math.round(d.sec / 60)).join(" ")}`,
-    `Öğrenilen kart: ${learnedCount()} · Bekleyen tekrar: ${dueCards().length}`,
+    `Öğrenilen kart: ${learnedCount()} · Kalıcı öğrenilen: ${mastered().count} · Bekleyen tekrar: ${dueCards().length}`,
+    `Yapılar dersleri: ${Object.keys(S.yapi).join(", ") || "-"}`,
     `Beceriler: dinleme %${sk.listen} · konuşma %${sk.speak} · kelime hatırlama %${sk.vocab}`,
     `Üniteler: ${unitLines}`,
     `Zor kelimeler (unutma sayısı): ${weak.join(", ") || "-"}`,

@@ -158,6 +158,26 @@
       "are"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "I happy today.",
+     "fix": "I'm happy today.",
+     "tr": "Bugün mutluyum.",
+     "why": "İngilizcede be fiili atlanmaz: I am (I'm)."
+    },
+    {
+     "s": "She are my sister.",
+     "fix": "She is my sister.",
+     "tr": "O benim kız kardeşim.",
+     "why": "he / she / it ile is kullanılır."
+    },
+    {
+     "s": "We're from Turkey.",
+     "ok": true,
+     "tr": "Biz Türkiyeliyiz.",
+     "why": "we ile are, kısaltması we're: doğru."
+    }
    ]
   },
   "dialogue": {
@@ -369,6 +389,26 @@
       "am"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "You are a student?",
+     "fix": "Are you a student?",
+     "tr": "Öğrenci misin?",
+     "why": "Soruda be fiili başa geçer: Are you...?"
+    },
+    {
+     "s": "I amn't tired.",
+     "fix": "I'm not tired.",
+     "tr": "Yorgun değilim.",
+     "why": "\"amn't\" diye bir kısaltma yok: I'm not."
+    },
+    {
+     "s": "Is he your brother?",
+     "ok": true,
+     "tr": "O senin erkek kardeşin mi?",
+     "why": "Is + özne: doğru soru."
+    }
    ]
   },
   "dialogue": {
@@ -567,6 +607,26 @@
       "in"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "I'll see you in Monday.",
+     "fix": "I'll see you on Monday.",
+     "tr": "Pazartesi görüşürüz.",
+     "why": "Günlerden önce on kullanılır."
+    },
+    {
+     "s": "The class starts on nine o'clock.",
+     "fix": "The class starts at nine o'clock.",
+     "tr": "Ders saat dokuzda başlar.",
+     "why": "Saatten önce at kullanılır."
+    },
+    {
+     "s": "My birthday is in May.",
+     "ok": true,
+     "tr": "Doğum günüm mayısta.",
+     "why": "Aylardan önce in: doğru."
+    }
    ]
   },
   "dialogue": {
@@ -760,6 +820,26 @@
       "my"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "She have two children.",
+     "fix": "She has two children.",
+     "tr": "İki çocuğu var.",
+     "why": "he / she / it ile has kullanılır."
+    },
+    {
+     "s": "This is my brother. His name is Can.",
+     "ok": true,
+     "tr": "Bu benim erkek kardeşim. Adı Can.",
+     "why": "Erkek için his: doğru."
+    },
+    {
+     "s": "My sister loves his job.",
+     "fix": "My sister loves her job.",
+     "tr": "Kız kardeşim işini seviyor.",
+     "why": "Kadın için her kullanılır; Türkçedeki gibi tek \"onun\" yok."
+    }
    ]
   },
   "dialogue": {
@@ -952,6 +1032,26 @@
       "an",
       "some"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "I want a coffee.",
+     "fix": "I'd like a coffee, please.",
+     "tr": "Bir kahve alabilir miyim, lütfen?",
+     "why": "\"I want\" kaba durabilir; siparişte I'd like ... please daha kibar."
+    },
+    {
+     "s": "Can I have the menu, please?",
+     "ok": true,
+     "tr": "Menüyü alabilir miyim, lütfen?",
+     "why": "Kibar istek: doğru."
+    },
+    {
+     "s": "I'd like to ordering a tea.",
+     "fix": "I'd like to order a tea.",
+     "tr": "Bir çay sipariş etmek istiyorum.",
+     "why": "I'd like to'dan sonra fiil yalın gelir."
     }
    ]
   },
@@ -1148,6 +1248,26 @@
       "sleeps",
       "sleeping"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "He work in a bank.",
+     "fix": "He works in a bank.",
+     "tr": "O bir bankada çalışıyor.",
+     "why": "Geniş zamanda he / she / it ile fiil -s alır."
+    },
+    {
+     "s": "Does she drinks coffee?",
+     "fix": "Does she drink coffee?",
+     "tr": "Kahve içer mi?",
+     "why": "does varsa fiil -s almaz."
+    },
+    {
+     "s": "I don't eat breakfast.",
+     "ok": true,
+     "tr": "Kahvaltı yapmam.",
+     "why": "I + don't + fiil: doğru."
     }
    ]
   },
@@ -1349,6 +1469,26 @@
       "Turns",
       "Turning"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "There is two banks near here.",
+     "fix": "There are two banks near here.",
+     "tr": "Buraya yakın iki banka var.",
+     "why": "Çoğul için there are kullanılır."
+    },
+    {
+     "s": "Turn left at the corner.",
+     "ok": true,
+     "tr": "Köşeden sola dön.",
+     "why": "Emir cümlesi yalın fiille başlar: doğru."
+    },
+    {
+     "s": "Is a pharmacy near here?",
+     "fix": "Is there a pharmacy near here?",
+     "tr": "Buralarda eczane var mı?",
+     "why": "\"Var mı?\" sorusu Is there ile kurulur."
     }
    ]
   },
@@ -1568,6 +1708,26 @@
       "a coffee"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "How much are these shoes?",
+     "ok": true,
+     "tr": "Bu ayakkabılar ne kadar?",
+     "why": "Çoğul için these ve are: doğru."
+    },
+    {
+     "s": "I like this shoes.",
+     "fix": "I like these shoes.",
+     "tr": "Bu ayakkabıları beğendim.",
+     "why": "Çoğul isimle these kullanılır."
+    },
+    {
+     "s": "Two coffee, please.",
+     "fix": "Two coffees, please.",
+     "tr": "İki kahve, lütfen.",
+     "why": "Sayıdan sonra isim çoğul olur; Türkçedeki gibi tekil kalmaz."
+    }
    ]
   },
   "dialogue": {
@@ -1772,6 +1932,26 @@
       "watching"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "I go to the cinema yesterday.",
+     "fix": "I went to the cinema yesterday.",
+     "tr": "Dün sinemaya gittim.",
+     "why": "yesterday geçmiş zaman ister: went."
+    },
+    {
+     "s": "Did you saw the match?",
+     "fix": "Did you see the match?",
+     "tr": "Maçı gördün mü?",
+     "why": "did varsa fiil yalın kalır."
+    },
+    {
+     "s": "We didn't stay long.",
+     "ok": true,
+     "tr": "Uzun kalmadık.",
+     "why": "didn't + yalın fiil: doğru."
+    }
    ]
   },
   "dialogue": {
@@ -1973,6 +2153,26 @@
       "Will",
       "Do"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "I going to visit my aunt.",
+     "fix": "I'm going to visit my aunt.",
+     "tr": "Teyzemi ziyaret edeceğim.",
+     "why": "going to'dan önce be gerekir: I'm."
+    },
+    {
+     "s": "It's cold. I will close the window.",
+     "ok": true,
+     "tr": "Hava soğuk. Pencereyi kapatayım.",
+     "why": "Anlık karar için will: doğru."
+    },
+    {
+     "s": "She will to call you.",
+     "fix": "She will call you.",
+     "tr": "Seni arayacak.",
+     "why": "will'den sonra to gelmez."
     }
    ]
   },
@@ -2176,6 +2376,26 @@
       "under"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "The keys are on the table.",
+     "ok": true,
+     "tr": "Anahtarlar masanın üstünde.",
+     "why": "Yüzeyin üstü on: doğru."
+    },
+    {
+     "s": "The cat is under of the bed.",
+     "fix": "The cat is under the bed.",
+     "tr": "Kedi yatağın altında.",
+     "why": "under'dan sonra of gelmez."
+    },
+    {
+     "s": "The bank is between the school and the park.",
+     "ok": true,
+     "tr": "Banka okul ile park arasında.",
+     "why": "between ... and ...: doğru."
+    }
    ]
   },
   "dialogue": {
@@ -2375,6 +2595,26 @@
       "don't"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "I'm cook now.",
+     "fix": "I'm cooking now.",
+     "tr": "Şu an yemek yapıyorum.",
+     "why": "Şimdiki zamanda fiil -ing alır."
+    },
+    {
+     "s": "She is watching TV at the moment.",
+     "ok": true,
+     "tr": "Şu anda televizyon izliyor.",
+     "why": "be + -ing: doğru."
+    },
+    {
+     "s": "I am knowing the answer.",
+     "fix": "I know the answer.",
+     "tr": "Cevabı biliyorum.",
+     "why": "know, like, want gibi fiiller -ing almaz."
+    }
    ]
   },
   "dialogue": {
@@ -2559,6 +2799,26 @@
       "any",
       "many"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "How many water do you need?",
+     "fix": "How much water do you need?",
+     "tr": "Ne kadar suya ihtiyacın var?",
+     "why": "Sayılamayan isimler için how much."
+    },
+    {
+     "s": "We don't have some milk.",
+     "fix": "We don't have any milk.",
+     "tr": "Hiç sütümüz yok.",
+     "why": "Olumsuzda any kullanılır."
+    },
+    {
+     "s": "How many eggs do we need?",
+     "ok": true,
+     "tr": "Kaç yumurtaya ihtiyacımız var?",
+     "why": "Sayılabilen çoğul için how many: doğru."
     }
    ]
   },
@@ -2759,6 +3019,26 @@
       "then"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "Today is more hot than yesterday.",
+     "fix": "Today is hotter than yesterday.",
+     "tr": "Bugün dünden daha sıcak.",
+     "why": "Kısa sıfatlar -er alır: hotter."
+    },
+    {
+     "s": "This city is more expensive than my town.",
+     "ok": true,
+     "tr": "Bu şehir benim kasabamdan daha pahalı.",
+     "why": "Uzun sıfat more ile: doğru."
+    },
+    {
+     "s": "My car is bigger from yours.",
+     "fix": "My car is bigger than yours.",
+     "tr": "Benim arabam seninkinden büyük.",
+     "why": "Karşılaştırmada \"-den\" than ile söylenir."
+    }
    ]
   },
   "dialogue": {
@@ -2947,6 +3227,26 @@
       "Do",
       "Am"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "You should to rest.",
+     "fix": "You should rest.",
+     "tr": "Dinlenmelisin.",
+     "why": "should'dan sonra to gelmez."
+    },
+    {
+     "s": "You shouldn't eat so much sugar.",
+     "ok": true,
+     "tr": "Bu kadar şeker yememelisin.",
+     "why": "shouldn't + yalın fiil: doğru."
+    },
+    {
+     "s": "Do I should take this medicine?",
+     "fix": "Should I take this medicine?",
+     "tr": "Bu ilacı almalı mıyım?",
+     "why": "Soruda should başa geçer; do kullanılmaz."
     }
    ]
   },
@@ -3147,6 +3447,26 @@
       "finishing"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "I can to speak English.",
+     "fix": "I can speak English.",
+     "tr": "İngilizce konuşabilirim.",
+     "why": "can'den sonra to gelmez."
+    },
+    {
+     "s": "Could you open the door, please?",
+     "ok": true,
+     "tr": "Kapıyı açar mısınız, lütfen?",
+     "why": "Kibar rica: doğru."
+    },
+    {
+     "s": "She cans drive.",
+     "fix": "She can drive.",
+     "tr": "Araba kullanabilir.",
+     "why": "can hiç -s almaz."
+    }
    ]
   },
   "dialogue": {
@@ -3345,6 +3665,26 @@
       "we",
       "our"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "Can you call I tomorrow?",
+     "fix": "Can you call me tomorrow?",
+     "tr": "Yarın beni arayabilir misin?",
+     "why": "Fiilden sonra nesne zamiri gelir: me."
+    },
+    {
+     "s": "I saw them at the station.",
+     "ok": true,
+     "tr": "Onları istasyonda gördüm.",
+     "why": "Nesne zamiri them: doğru."
+    },
+    {
+     "s": "Please tell to her I called.",
+     "fix": "Please tell her I called.",
+     "tr": "Lütfen ona aradığımı söyle.",
+     "why": "tell'den sonra kişi doğrudan gelir; to kullanılmaz."
     }
    ]
   },
@@ -3553,6 +3893,26 @@
       "must"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "You must to show your passport.",
+     "fix": "You must show your passport.",
+     "tr": "Pasaportunu göstermelisin.",
+     "why": "must'tan sonra to gelmez."
+    },
+    {
+     "s": "She has to check in at six.",
+     "ok": true,
+     "tr": "Altıda check-in yapması gerekiyor.",
+     "why": "she ile has to: doğru."
+    },
+    {
+     "s": "You don't have to pay. It's free.",
+     "ok": true,
+     "tr": "Ödemen gerekmiyor. Ücretsiz.",
+     "why": "don't have to = gerekmiyor: doğru."
+    }
    ]
   },
   "dialogue": {
@@ -3755,6 +4115,26 @@
       "hotter",
       "most hot"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "This is the most cheap room.",
+     "fix": "This is the cheapest room.",
+     "tr": "Bu en ucuz oda.",
+     "why": "Kısa sıfat -est alır: cheapest."
+    },
+    {
+     "s": "It's the best hotel in the city.",
+     "ok": true,
+     "tr": "Şehrin en iyi oteli.",
+     "why": "good → the best: doğru."
+    },
+    {
+     "s": "He is the most tall in the class.",
+     "fix": "He is the tallest in the class.",
+     "tr": "Sınıfın en uzunu o.",
+     "why": "Kısa sıfat -est alır: the tallest."
     }
    ]
   },
@@ -3964,6 +4344,26 @@
       "at"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "Would you like some water?",
+     "ok": true,
+     "tr": "Biraz su ister misiniz?",
+     "why": "Teklif için Would you like: doğru."
+    },
+    {
+     "s": "Do you like a coffee now?",
+     "fix": "Would you like a coffee now?",
+     "tr": "Şimdi bir kahve ister misin?",
+     "why": "Şu anki teklif would you like; do you like genel zevk sorar."
+    },
+    {
+     "s": "I would like order now.",
+     "fix": "I would like to order now.",
+     "tr": "Şimdi sipariş vermek istiyorum.",
+     "why": "would like'tan sonra fiil to ile gelir."
+    }
    ]
   },
   "dialogue": {
@@ -4167,6 +4567,26 @@
       "to swim"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "I love read books.",
+     "fix": "I love reading books.",
+     "tr": "Kitap okumayı severim.",
+     "why": "love / like / hate'ten sonra fiil -ing alır."
+    },
+    {
+     "s": "She hates getting up early.",
+     "ok": true,
+     "tr": "Erken kalkmaktan nefret eder.",
+     "why": "hate + -ing: doğru."
+    },
+    {
+     "s": "Do you like to swimming?",
+     "fix": "Do you like swimming?",
+     "tr": "Yüzmeyi sever misin?",
+     "why": "to ile -ing birlikte kullanılmaz."
+    }
    ]
   },
   "dialogue": {
@@ -4369,6 +4789,26 @@
       "don't",
       "weren't"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "I use to play in the street.",
+     "fix": "I used to play in the street.",
+     "tr": "Eskiden sokakta oynardım.",
+     "why": "Geçmiş alışkanlık used to ile söylenir."
+    },
+    {
+     "s": "Did you use to have a dog?",
+     "ok": true,
+     "tr": "Eskiden köpeğin var mıydı?",
+     "why": "did varsa use to: doğru."
+    },
+    {
+     "s": "We used to living in a village.",
+     "fix": "We used to live in a village.",
+     "tr": "Eskiden bir köyde yaşardık.",
+     "why": "used to'dan sonra fiil yalın gelir."
     }
    ]
   },
@@ -4576,6 +5016,26 @@
       "so"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "I was sleep when you called.",
+     "fix": "I was sleeping when you called.",
+     "tr": "Aradığında uyuyordum.",
+     "why": "Geçmişte süren olay was + -ing."
+    },
+    {
+     "s": "They were playing football at five.",
+     "ok": true,
+     "tr": "Saat beşte futbol oynuyorlardı.",
+     "why": "they ile were + -ing: doğru."
+    },
+    {
+     "s": "What you were doing last night?",
+     "fix": "What were you doing last night?",
+     "tr": "Dün gece ne yapıyordun?",
+     "why": "Soruda were öznenin önüne geçer."
+    }
    ]
   },
   "dialogue": {
@@ -4769,6 +5229,26 @@
       "am agree",
       "agreeing"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "I think it isn't a good idea.",
+     "fix": "I don't think it's a good idea.",
+     "tr": "Bence iyi bir fikir değil.",
+     "why": "İngilizcede olumsuzluk genelde think'e verilir: I don't think..."
+    },
+    {
+     "s": "I like it because it's simple.",
+     "ok": true,
+     "tr": "Basit olduğu için beğeniyorum.",
+     "why": "because + tam cümle: doğru."
+    },
+    {
+     "s": "In my opinion, it's too expensive.",
+     "ok": true,
+     "tr": "Bence çok pahalı.",
+     "why": "Fikir bildirme kalıbı: doğru."
     }
    ]
   },
@@ -4966,6 +5446,26 @@
       "already",
       "ever"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "I have went to Paris.",
+     "fix": "I have been to Paris.",
+     "tr": "Paris'e gittim (bulundum).",
+     "why": "have'den sonra 3. hal gelir; deneyim için been to."
+    },
+    {
+     "s": "Have you ever eaten sushi?",
+     "ok": true,
+     "tr": "Hiç suşi yedin mi?",
+     "why": "have + 3. hal (eaten): doğru."
+    },
+    {
+     "s": "I have seen him yesterday.",
+     "fix": "I saw him yesterday.",
+     "tr": "Onu dün gördüm.",
+     "why": "yesterday gibi belli zamanla geçmiş zaman kullanılır."
     }
    ]
   },
@@ -5173,6 +5673,26 @@
       "in"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "Shall I open the window?",
+     "ok": true,
+     "tr": "Pencereyi açayım mı?",
+     "why": "Teklif için Shall I: doğru."
+    },
+    {
+     "s": "Don't worry, I help you.",
+     "fix": "Don't worry, I'll help you.",
+     "tr": "Merak etme, sana yardım ederim.",
+     "why": "Söz ve anlık teklif için I'll kullanılır."
+    },
+    {
+     "s": "I'll to wash the dishes.",
+     "fix": "I'll wash the dishes.",
+     "tr": "Bulaşıkları ben yıkarım.",
+     "why": "will ('ll) sonrası to gelmez."
+    }
    ]
   },
   "dialogue": {
@@ -5379,6 +5899,26 @@
       "complain"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "This coffee is too much hot.",
+     "fix": "This coffee is too hot.",
+     "tr": "Bu kahve çok sıcak.",
+     "why": "Sıfattan önce sadece too: too hot."
+    },
+    {
+     "s": "I'm not old enough to drive.",
+     "ok": true,
+     "tr": "Araba kullanacak kadar büyük değilim.",
+     "why": "enough sıfattan sonra gelir: doğru."
+    },
+    {
+     "s": "We don't have chairs enough.",
+     "fix": "We don't have enough chairs.",
+     "tr": "Yeterli sandalyemiz yok.",
+     "why": "enough isimden önce gelir."
+    }
    ]
   },
   "dialogue": {
@@ -5577,6 +6117,26 @@
       "win"
      ]
     }
+   ],
+   "traps": [
+    {
+     "s": "If it will rain, I'll take a taxi.",
+     "fix": "If it rains, I'll take a taxi.",
+     "tr": "Yağmur yağarsa taksiye binerim.",
+     "why": "if'li tarafta will kullanılmaz."
+    },
+    {
+     "s": "If you heat ice, it melts.",
+     "ok": true,
+     "tr": "Buzu ısıtırsan erir.",
+     "why": "Genel gerçek: if + geniş zaman, geniş zaman."
+    },
+    {
+     "s": "I'll call you if I will be late.",
+     "fix": "I'll call you if I'm late.",
+     "tr": "Geç kalırsam seni ararım.",
+     "why": "if'ten sonra will gelmez."
+    }
    ]
   },
   "dialogue": {
@@ -5769,6 +6329,26 @@
       "often",
       "many"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "I live here since 2020.",
+     "fix": "I have lived here since 2020.",
+     "tr": "2020'den beri burada yaşıyorum.",
+     "why": "Hâlâ süren durum since ile have + 3. hal ister."
+    },
+    {
+     "s": "How often do you go to the gym?",
+     "ok": true,
+     "tr": "Ne sıklıkla spor salonuna gidersin?",
+     "why": "Sıklık sorusu: doğru."
+    },
+    {
+     "s": "I've worked here for five years.",
+     "ok": true,
+     "tr": "Beş yıldır burada çalışıyorum.",
+     "why": "Süre için for: doğru."
     }
    ]
   },
@@ -5981,6 +6561,26 @@
       "worked",
       "work"
      ]
+    }
+   ],
+   "traps": [
+    {
+     "s": "Yesterday I have met my friend.",
+     "fix": "Yesterday I met my friend.",
+     "tr": "Dün arkadaşımla buluştum.",
+     "why": "yesterday gibi belli geçmiş zamanla have + 3. hal kullanılmaz."
+    },
+    {
+     "s": "Last year I moved to a new city.",
+     "ok": true,
+     "tr": "Geçen yıl yeni bir şehre taşındım.",
+     "why": "Belli geçmiş zaman: doğru."
+    },
+    {
+     "s": "Next year I will to study more.",
+     "fix": "Next year I will study more.",
+     "tr": "Gelecek yıl daha çok çalışacağım.",
+     "why": "will'den sonra to gelmez."
     }
    ]
   },

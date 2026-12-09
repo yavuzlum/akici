@@ -405,3 +405,16 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Yapılar + Doğru mu, tuzak mı? (1.4.0) */
+.lesson-row.locked { opacity: .5; }
+.judge-s { font-size: 22px; font-weight: 700; text-align: center; padding: 26px 16px; line-height: 1.35; border: 2px solid transparent; }
+.judge-s.j-ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok-ink); }
+.judge-s.j-bad { border-color: var(--bad); background: var(--bad-soft); color: var(--bad-ink); text-decoration: line-through; text-decoration-thickness: 2px; }
+.ydiag { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 6px; justify-content: center; padding: 18px 12px; }
+.yb { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.yb b { padding: 7px 11px; border-radius: 10px; font-weight: 700; font-size: 17px; }
+.yb small { font-size: 12px; color: var(--muted); }
+.yb-k { background: var(--warm); color: #fff; }
+.yb-c { background: var(--pri-soft); color: var(--pri-ink); }
+.yp { font-size: 22px; font-weight: 700; align-self: center; margin-top: -18px; }

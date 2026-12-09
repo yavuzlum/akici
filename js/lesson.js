@@ -169,6 +169,7 @@ export function buildLesson(u, i) {
     const g = u.grammar;
     steps.push({ type: "grammar", unit: u.n, g });
     shuffle(g.drills).forEach((d) => steps.push({ type: "mcq", unit: u.n, title: "Boşluğu doldur", show: d.q, fill: true, options: shuffle(d.opts), answer: d.a, key: d.q }));
+    shuffle(g.traps || []).forEach((t) => steps.push(judgeStep(u.n, t)));
     pick(g.examples, 2).forEach((e) => steps.push(buildStep(u, e, "tr")));
     pick(g.examples, 2).forEach((e) => steps.push(speakStep(u, e)));
   } else {
@@ -187,6 +188,37 @@ export function buildLesson(u, i) {
     steps.push({ type: "roleplay", unit: u.n, d });
   }
   return steps;
+}
+
+// "Doğru mu, tuzak mı?": t = { s, ok } for a correct sentence or { s, fix } for a trap; tr and why for both.
+function judgeStep(unitN, t) {
+  return { type: "judge", unit: unitN, s: t.s, ok: !!t.ok, fix: t.fix || "", tr: t.tr, why: t.why, key: t.s };
+}
+
+// Yapılar lesson: for each pattern a rule card, two true/trap checks, a gap fill and a sentence to say.
+export function buildPatternLesson(part, lesson) {
+  const n = lesson.unit;
+  return lesson.patterns.flatMap((p) => [
+    { type: "yrule", unit: n, part: part.title, p },
+    ...shuffle([...p.traps]).map((t) => judgeStep(n, t)),
+    { type: "mcq", unit: n, title: "Boşluğu doldur", show: p.fill.q, fill: true, options: shuffle([...p.fill.opts]), answer: p.fill.a, key: p.fill.q },
+    speakStep({ n }, p.ex[0]),
+  ]);
+}
+
+export function completePatternLesson(lesson, res) {
+  store.setYapiDone(lesson.id);
+  let added = 0;
+  lesson.patterns.forEach((p, k) => {
+    const id = `y:${lesson.id}:${k}`;
+    if (store.state().cards[id]) return;
+    const missed = [p.fill.q, ...p.traps.map((t) => t.s)].some((key) => res.wrongKeys.has(key));
+    store.addCard(id, { en: p.ex[0].en, tr: p.ex[0].tr, unit: lesson.unit, kind: "pattern", label: p.en });
+    store.setCard(id, grade(store.state().cards[id], missed ? Rating.Again : Rating.Good));
+    added++;
+  });
+  store.save();
+  return added;
 }
 
 export function buildShadow(units) {
@@ -385,8 +417,50 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
   }
 
   function render(step) {
-    const R = { intro, mcq, build, pairs, speak: speakR, grammar, dialogue, roleplay, dictate }[step.type];
+    const R = { intro, mcq, build, pairs, speak: speakR, grammar, dialogue, roleplay, dictate, judge, yrule }[step.type];
     R(step);
+  }
+
+  function judge(s) {
+    frame(
+      `<div class="q-title">Doğru mu, tuzak mı?</div>
+       <div class="card judge-s" id="js">${esc(s.s)}</div>
+       <div class="muted small" style="text-align:center">Bu cümlede hata var mı?</div>`,
+      `<div class="row" id="jb" style="gap:10px"><button class="btn ok" data-v="1" style="flex:1">${icon("check")} Doğru</button>
+        <button class="btn bad" data-v="0" style="flex:1">${icon("x")} Tuzak</button></div>`
+    );
+    root.querySelectorAll("#jb button").forEach((b) => (b.onclick = () => {
+      const ok = (b.dataset.v === "1") === s.ok;
+      const right = s.ok ? s.s : s.fix;
+      root.querySelector("#jb").remove();
+      root.querySelector("#js").classList.add(s.ok ? "j-ok" : "j-bad");
+      s.after = ok && !s.ok ? `Doğrusu: ${s.fix} · ${s.why}` : s.why;
+      if (!ok && !s.ok) saveHard(s.fix, s.tr, s.unit);
+      graded(s, ok, s.ok ? "Bu cümle doğruydu." : s.fix);
+      speak(right);
+    }));
+  }
+
+  function yrule(s) {
+    const p = s.p;
+    const diagram = p.blocks.map(([t, label, k]) => (k === "x"
+      ? `<span class="yp">${esc(t)}</span>`
+      : `<span class="yb"><b class="yb-${k}">${esc(t)}</b><small>${esc(label)}</small></span>`)).join("");
+    frame(
+      `<div class="muted small" style="font-weight:600">${esc(s.part)} · Yeni yapı</div>
+       <div class="row" style="gap:12px;align-items:baseline"><div class="q-title" style="font-size:30px">${esc(p.en)}</div>
+         <button class="round soft" data-act="say" data-text="${esc(p.en)}" aria-label="Dinle">${icon("volume")}</button></div>
+       <div style="font-size:18px;font-weight:600;color:var(--pri);margin-top:-6px">${esc(p.tr)}</div>
+       <div class="card ydiag">${diagram}</div>
+       <div>${esc(p.note)}</div>
+       <div class="card" style="display:flex;flex-direction:column;gap:12px">
+         ${p.ex.map((e) => `<button style="text-align:left" data-act="say" data-text="${esc(e.en)}"><div class="row">${icon("volume")}<b style="font-weight:600">${esc(e.en)}</b></div><div class="tr" style="margin-left:28px">${esc(e.tr)}</div></button>`).join("")}
+       </div>
+       <div class="hint">${icon("bulb")} <b>Püf noktası:</b> ${esc(p.tip)}</div>`,
+      `<button class="btn" id="go">Anladım</button>`
+    );
+    speak(p.ex[0].en);
+    root.querySelector("#go").onclick = () => { play("tap"); advance(); };
   }
 
   function dictate(s) {

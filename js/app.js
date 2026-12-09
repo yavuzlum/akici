@@ -7,9 +7,11 @@ import * as L from "./lesson.js";
 import * as AI from "./ai.js";
 import corpus from "./data/corpus.js";
 
-const APP_VERSION = "1.3.2";
+const APP_VERSION = "1.4.0";
 let units = [];
+let yapilar = { parts: [] };
 let tab = "today";
+let unitsView = "units"; // Dersler tab: "units" | "yapi"
 
 const TABS = [
   ["today", "home", "Bugün"],
@@ -28,6 +30,7 @@ const LESSONS = [
 async function boot() {
   $("#sprite").innerHTML = await (await fetch("icons/sprite.svg")).text();
   units = await (await fetch("js/data/units.json")).json();
+  yapilar = await (await fetch("js/data/patterns.json")).json();
   L.setData({ units, corpus });
   setRetention(store.state().settings.retention);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.applyTheme(store.state().settings.theme));
@@ -87,6 +90,20 @@ function weekDots() {
     return `<div>${l}<span class="dot ${on ? "on" : isToday ? "today" : ""}">${on ? icon("check") : ""}</span></div>`;
   }).join("");
 }
+// "Kalıcı öğrenildi" strip: words + phrases + Yapılar patterns.
+function masteryCard() {
+  const total = units.reduce((a, u) => a + u.words.length + u.phrases.length, 0)
+    + yapilar.parts.reduce((a, p) => a + p.lessons.reduce((b, l) => b + l.patterns.length, 0), 0);
+  const m = store.mastered();
+  const goal = [10, 25, 50].find((g) => g > m.count) || (Math.floor(m.count / 50) + 1) * 50;
+  return `<div class="card">
+    <div class="row between"><b>${icon("circle-check")} Kalıcı öğrenildi</b><span class="small muted">${m.week ? `Bu hafta +${m.week}` : "Bu hafta henüz yok"}</span></div>
+    <div class="row" style="align-items:baseline;gap:6px;margin-top:6px"><span class="stat-n">${m.count}</span><span class="muted">/ ${total}</span></div>
+    <div class="bar" style="height:8px;margin:6px 0"><i style="width:${Math.min(100, (m.count / total) * 100)}%;background:var(--ok)"></i></div>
+    <div class="sub">${goal <= total ? `Sonraki hedef ${goal}: ${goal - m.count} kaldı · ` : ""}Öğrendiğin bir şeyi 3+ gün sonra tekrarda bilirsen kalıcı sayılır ve bu sayı hiç düşmez.</div>
+  </div>`;
+}
+
 function phraseOfDay() {
   // only units the learner can already open, so the phrase is never above their level
   const all = units.filter((u) => store.unitUnlocked(units, u.n)).flatMap((u) => u.phrases);
@@ -193,6 +210,7 @@ function todayScreen() {
       <button class="card tap" data-act="speakTab" style="text-align:left">
         <div style="color:var(--ok)">${icon("microphone")}</div><div class="stat-n">${store.skills().speak ? "%" + store.skills().speak : "—"}</div><div class="sub">telaffuz</div></button>
     </div>
+    ${masteryCard()}
     <button class="card tap row" data-act="pod" style="text-align:left">
       <div class="ic h-amber">${icon("bulb")}</div>
       <div class="grow"><div class="sub">Günün kalıbı</div><div style="font-weight:700">${esc(p.en)}</div><div class="sub">${esc(p.tr)}</div></div>
@@ -210,12 +228,20 @@ function todayScreen() {
   });
 }
 
+function unitsSeg() {
+  return `<div class="seg"><button class="${unitsView === "units" ? "on" : ""}" data-act="view" data-v="units">Üniteler</button>
+    <button class="${unitsView === "yapi" ? "on" : ""}" data-act="view" data-v="yapi">Yapılar</button></div>`;
+}
+const setView = (el) => { play("tap"); unitsView = el.dataset.v; refresh(); };
+
 function unitsScreen() {
+  if (unitsView === "yapi") return yapiScreen();
   const done = units.reduce((a, u) => a + store.unitProgress(u.id), 0);
   const pct = Math.round((done / (units.length * 4)) * 100);
   const cur = currentUnit();
   screen(`
     <div class="title">Dersler</div>
+    ${unitsSeg()}
     <div class="card"><div class="row between small" style="font-weight:700"><span style="color:var(--pri)">Şu an ${cur && cur.n > 10 ? "A2" : "A1"}</span><span class="muted">1–10 A1 · 11–30 A2 · %${pct}</span></div>
       <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
     ${units.map((u) => {
@@ -230,10 +256,57 @@ function unitsScreen() {
       </button>`;
     }).join("")}
   `, {
+    view: setView,
     unit(el) {
       const u = units[+el.dataset.u - 1];
       if (!store.unitUnlocked(units, u.n)) return toast("Önceki üniteyi bitirince açılır");
       unitDetail(u);
+    },
+  });
+}
+
+// ---------- Yapılar (connectors, verb + preposition, phrasal verbs) ----------
+function yapiScreen() {
+  const all = yapilar.parts.flatMap((p) => p.lessons);
+  const done = all.filter((l) => store.yapiDone(l.id)).length;
+  screen(`
+    <div class="title">Dersler</div>
+    ${unitsSeg()}
+    <div class="card"><div class="row between small" style="font-weight:700"><span style="color:var(--pri)">Konuşmayı bağlayan yapılar</span><span class="muted">${done}/${all.length} ders</span></div>
+      <div class="bar" style="margin-top:8px"><i style="width:${(done / all.length) * 100}%"></i></div>
+      <div class="sub" style="margin-top:8px">Her ders 3 yapı, yaklaşık 5 dakika. Bir yapı, ilgili ünite açılınca açılır.</div></div>
+    ${yapilar.parts.map((part) => `
+      <div class="sec-title row" style="gap:8px"><span class="ic h-${part.hue}" style="width:30px;height:30px;font-size:16px">${icon(part.icon)}</span>${esc(part.title)}
+        <span class="sub" style="font-weight:500">· ${esc(part.sub)}</span></div>
+      <div class="card" style="padding:4px 14px">
+        ${part.lessons.map((l, k) => {
+          const d = store.yapiDone(l.id);
+          const open = store.unitUnlocked(units, l.unit);
+          return `<button class="lesson-row ${open ? "" : "locked"}" data-act="ylesson" data-id="${l.id}" style="width:100%;text-align:left">
+            <span class="num ${d ? "done" : ""}">${d ? icon("check") : k + 1}</span>
+            <span class="grow"><b style="font-weight:700">${esc(l.title)}</b><br><span class="sub">${open ? (d ? "Tamamlandı · tekrar et" : "3 yapı · kural, tuzak, söyle") : `Ünite ${l.unit} açılınca`}</span></span>
+            ${open ? icon("chevron-right") : icon("lock")}</button>`;
+        }).join("")}
+      </div>`).join("")}
+  `, {
+    view: setView,
+    ylesson(el) {
+      const part = yapilar.parts.find((p) => p.lessons.some((l) => l.id === el.dataset.id));
+      const lesson = part.lessons.find((l) => l.id === el.dataset.id);
+      if (!store.unitUnlocked(units, lesson.unit)) return toast(`Ünite ${lesson.unit} açılınca açılır`);
+      startYapi(part, lesson);
+    },
+  });
+}
+
+function startYapi(part, lesson) {
+  L.runSession({
+    steps: L.buildPatternLesson(part, lesson),
+    label: part.title,
+    onExit: refresh,
+    onFinish(res) {
+      const added = L.completePatternLesson(lesson, res);
+      return { title: "Yapılar dersi tamam", subtitle: lesson.title, newItems: added, newLabel: "yeni yapı", onClose: refresh };
     },
   });
 }
@@ -332,7 +405,7 @@ function startReview(extra = false) {
         <div class="bar"><i style="width:${(i / list.length) * 100}%"></i></div><span class="muted small">${i + 1}/${list.length}</span></div>
       <div class="session-body">
         <div class="fc-wrap"><div class="fc" id="fc">
-          ${u ? `<span class="pill h-${u.hue}">${icon(u.icon)} ${esc(u.title)}</span>` : ""}
+          ${c.kind === "pattern" ? `<span class="pill h-violet">${icon("route")} Yapı · ${esc(c.label)}</span>` : u ? `<span class="pill h-${u.hue}">${icon(u.icon)} ${esc(u.title)}</span>` : ""}
           ${front}
           <div id="back" class="hidden" style="display:flex;flex-direction:column;gap:8px;align-items:center;width:100%">
             <div class="divider"></div>
@@ -362,7 +435,9 @@ function startReview(extra = false) {
         const r = +el.dataset.r;
         if (r === Rating.Again) { again++; store.answer(false, { en: c.en }); play("wrong"); }
         else { good++; store.answer(true, {}); play("correct"); }
-        store.setCard(id, grade(c, r));
+        const next = store.markMastered(c, grade(c, r), r >= Rating.Good);
+        store.setCard(id, next);
+        if (next.mastered && !c.mastered) toast("Kalıcı öğrenildi: " + (c.label || c.en));
         store.save();
         i++;
         card();
@@ -462,6 +537,7 @@ function progressScreen() {
       <div class="card"><div class="stat-n">${store.streak()}</div><div class="sub">gün seri</div></div>
       <div class="card"><div class="stat-n">${units.reduce((a, u) => a + store.unitProgress(u.id), 0)}/${units.length * 4}</div><div class="sub">ders</div></div>
     </div>
+    ${masteryCard()}
     <div class="card"><b>Son 7 gün (dakika)</b>
       <div class="chart" style="margin-top:12px">${days.map((d, k) => `<i class="${k === 6 ? "today" : ""}" style="height:${Math.max(4, (d.sec / max) * 100)}%"></i>`).join("")}</div>
       <div class="chart-l">${days.map((d) => `<span>${DAYS[(d.d.getDay() + 6) % 7]}</span>`).join("")}</div></div>

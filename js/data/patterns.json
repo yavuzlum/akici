@@ -1,0 +1,3631 @@
+{
+ "parts": [
+  {
+   "id": "conj",
+   "title": "Bağlaçlar",
+   "sub": "Cümleleri birbirine bağlayan kelimeler",
+   "icon": "route",
+   "hue": "teal",
+   "lessons": [
+    {
+     "id": "c1",
+     "title": "and · but · or",
+     "unit": 1,
+     "patterns": [
+      {
+       "en": "and",
+       "tr": "ve",
+       "blocks": [
+        [
+         "I like tea",
+         "cümle",
+         "c"
+        ],
+        [
+         "and",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "she likes coffee",
+         "cümle",
+         "c"
+        ]
+       ],
+       "note": "İki bilgiyi ya da iki cümleyi yan yana ekler.",
+       "ex": [
+        {
+         "en": "I have a brother and a sister.",
+         "tr": "Bir erkek kardeşim ve bir kız kardeşim var."
+        },
+        {
+         "en": "She cooks and I clean.",
+         "tr": "O yemek yapar, ben temizlerim."
+        }
+       ],
+       "tip": "Türkçede \"-ip\" ile bağladığımız cümleler İngilizcede and ile bağlanır: \"Eve gidip uyudum\" = I went home and slept.",
+       "traps": [
+        {
+         "s": "I went home and I slept.",
+         "ok": true,
+         "tr": "Eve gittim ve uyudum.",
+         "why": "İkinci cümlede özne tekrar edilebilir; atlamak da doğru olur."
+        },
+        {
+         "s": "I like tea, coffee, and.",
+         "fix": "I like tea and coffee.",
+         "tr": "Çay ve kahveyi severim.",
+         "why": "and iki şeyin arasına gelir, sona değil."
+        }
+       ],
+       "fill": {
+        "q": "I eat bread ___ cheese for breakfast.",
+        "a": "and",
+        "opts": [
+         "and",
+         "but",
+         "so"
+        ]
+       }
+      },
+      {
+       "en": "but",
+       "tr": "ama, fakat",
+       "blocks": [
+        [
+         "It is small",
+         "cümle",
+         "c"
+        ],
+        [
+         "but",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "it is nice",
+         "cümle",
+         "c"
+        ]
+       ],
+       "note": "İkinci cümle birincinin tersini ya da beklenmeyen bir şeyi söyler.",
+       "ex": [
+        {
+         "en": "I'm tired, but I'm happy.",
+         "tr": "Yorgunum ama mutluyum."
+        },
+        {
+         "en": "He is rich, but he isn't happy.",
+         "tr": "O zengin ama mutlu değil."
+        }
+       ],
+       "tip": "but'tan önce genelde virgül konur, sonra yeni bir cümle gelir: özne + fiil.",
+       "traps": [
+        {
+         "s": "The hotel is old but clean.",
+         "ok": true,
+         "tr": "Otel eski ama temiz.",
+         "why": "Aynı özne için iki sıfatı but ile bağlayabilirsin."
+        },
+        {
+         "s": "I like it but is expensive.",
+         "fix": "I like it, but it is expensive.",
+         "tr": "Beğendim ama pahalı.",
+         "why": "but'tan sonra yeni cümlenin öznesi gerekir: it is."
+        }
+       ],
+       "fill": {
+        "q": "The food was cheap ___ very good.",
+        "a": "but",
+        "opts": [
+         "but",
+         "or",
+         "because"
+        ]
+       }
+      },
+      {
+       "en": "or",
+       "tr": "veya, yoksa",
+       "blocks": [
+        [
+         "Tea",
+         "seçenek",
+         "c"
+        ],
+        [
+         "or",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "coffee",
+         "seçenek",
+         "c"
+        ],
+        [
+         "?",
+         "",
+         "x"
+        ]
+       ],
+       "note": "Seçenekler arasında kullanılır. Olumsuz cümlede \"ne... ne...\" anlamı da verir.",
+       "ex": [
+        {
+         "en": "Do you want tea or coffee?",
+         "tr": "Çay mı istersin, kahve mi?"
+        },
+        {
+         "en": "I don't eat meat or fish.",
+         "tr": "Et de balık da yemem."
+        }
+       ],
+       "tip": "Soru içinde \"mı ... mı\" yapısı or ile kurulur: Is it big or small? (Büyük mü, küçük mü?)",
+       "traps": [
+        {
+         "s": "I don't drink tea and coffee.",
+         "fix": "I don't drink tea or coffee.",
+         "tr": "Çay da kahve de içmem.",
+         "why": "Olumsuz cümlede iki şeyi birden reddederken or kullanılır."
+        },
+        {
+         "s": "Is your house big or small?",
+         "ok": true,
+         "tr": "Evin büyük mü küçük mü?",
+         "why": "İki seçenek sorarken or doğrudur."
+        }
+       ],
+       "fill": {
+        "q": "Is it Monday ___ Tuesday today?",
+        "a": "or",
+        "opts": [
+         "or",
+         "and",
+         "but"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "title": "because · so · because of",
+     "unit": 6,
+     "patterns": [
+      {
+       "en": "because",
+       "tr": "çünkü, -diği için",
+       "blocks": [
+        [
+         "I stayed home",
+         "sonuç",
+         "c"
+        ],
+        [
+         "because",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I was sick",
+         "sebep",
+         "c"
+        ]
+       ],
+       "note": "because'tan sonra sebep gelir ve sebep tam bir cümledir: özne + fiil.",
+       "ex": [
+        {
+         "en": "I'm late because the bus didn't come.",
+         "tr": "Geç kaldım çünkü otobüs gelmedi."
+        },
+        {
+         "en": "She is happy because she passed the test.",
+         "tr": "Mutlu çünkü sınavı geçti."
+        }
+       ],
+       "tip": "Türkçede sebep önce gelir (\"Hasta olduğum için evde kaldım\"); İngilizcede genelde sonuç önce, sebep sonra gelir.",
+       "traps": [
+        {
+         "s": "I didn't go out because it was raining.",
+         "ok": true,
+         "tr": "Yağmur yağdığı için dışarı çıkmadım.",
+         "why": "Sonuç önce, because + sebep cümlesi sonra: doğru."
+        },
+        {
+         "s": "I stayed home because sick.",
+         "fix": "I stayed home because I was sick.",
+         "tr": "Hasta olduğum için evde kaldım.",
+         "why": "because'tan sonra tam cümle gelir: I was sick."
+        }
+       ],
+       "fill": {
+        "q": "I'm hungry ___ I didn't have breakfast.",
+        "a": "because",
+        "opts": [
+         "because",
+         "so",
+         "but"
+        ]
+       }
+      },
+      {
+       "en": "so",
+       "tr": "bu yüzden, o yüzden",
+       "blocks": [
+        [
+         "It was cold",
+         "sebep",
+         "c"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "so",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I wore a coat",
+         "sonuç",
+         "c"
+        ]
+       ],
+       "note": "so'dan önce sebep, sonra sonuç gelir. because'un tersi yöndedir.",
+       "ex": [
+        {
+         "en": "I was tired, so I went to bed early.",
+         "tr": "Yorgundum, bu yüzden erken yattım."
+        },
+        {
+         "en": "The shop was closed, so we went home.",
+         "tr": "Dükkan kapalıydı, o yüzden eve gittik."
+        }
+       ],
+       "tip": "Aynı anlam iki yoldan: \"I stayed home because I was sick\" = \"I was sick, so I stayed home.\"",
+       "traps": [
+        {
+         "s": "I was sick, so I stayed home.",
+         "ok": true,
+         "tr": "Hastaydım, bu yüzden evde kaldım.",
+         "why": "Sebep önce, so + sonuç sonra: doğru."
+        },
+        {
+         "s": "I stayed home, so I was sick.",
+         "fix": "I was sick, so I stayed home.",
+         "tr": "Hastaydım, bu yüzden evde kaldım.",
+         "why": "so'dan sonra sonuç gelir; burada sebep ile sonuç yer değiştirmiş."
+        }
+       ],
+       "fill": {
+        "q": "It was raining, ___ we took a taxi.",
+        "a": "so",
+        "opts": [
+         "so",
+         "because",
+         "or"
+        ]
+       }
+      },
+      {
+       "en": "because of",
+       "tr": "-den dolayı, yüzünden",
+       "blocks": [
+        [
+         "We were late",
+         "sonuç",
+         "c"
+        ],
+        [
+         "because of",
+         "edat",
+         "k"
+        ],
+        [
+         "the traffic",
+         "isim",
+         "c"
+        ]
+       ],
+       "note": "because of'tan sonra cümle değil, isim gelir.",
+       "ex": [
+        {
+         "en": "The game was cancelled because of the rain.",
+         "tr": "Maç yağmur yüzünden iptal edildi."
+        },
+        {
+         "en": "I couldn't sleep because of the noise.",
+         "tr": "Gürültü yüzünden uyuyamadım."
+        }
+       ],
+       "tip": "because + cümle (because it rained) · because of + isim (because of the rain). İkisini karıştırma.",
+       "traps": [
+        {
+         "s": "We stayed inside because of it was raining.",
+         "fix": "We stayed inside because it was raining.",
+         "tr": "Yağmur yağdığı için içeride kaldık.",
+         "why": "Arkadan cümle geliyorsa of kullanılmaz."
+        },
+        {
+         "s": "We stayed inside because of the rain.",
+         "ok": true,
+         "tr": "Yağmur yüzünden içeride kaldık.",
+         "why": "because of + isim: doğru."
+        }
+       ],
+       "fill": {
+        "q": "The flight was late ___ the snow.",
+        "a": "because of",
+        "opts": [
+         "because of",
+         "because",
+         "so"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "title": "when · before · after",
+     "unit": 9,
+     "patterns": [
+      {
+       "en": "when",
+       "tr": "-dığında, -ince",
+       "blocks": [
+        [
+         "When",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I got home",
+         "zaman",
+         "c"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "I called you",
+         "ana cümle",
+         "c"
+        ]
+       ],
+       "note": "İki olayı zamanda birbirine bağlar. Başta ya da ortada olabilir.",
+       "ex": [
+        {
+         "en": "When I was a child, I lived in Izmir.",
+         "tr": "Çocukken İzmir'de yaşıyordum."
+        },
+        {
+         "en": "Call me when you arrive.",
+         "tr": "Varınca beni ara."
+        }
+       ],
+       "tip": "Gelecekten bahsederken when'den sonra will kullanılmaz: \"when you arrive\" (when you will arrive değil).",
+       "traps": [
+        {
+         "s": "Call me when you will arrive.",
+         "fix": "Call me when you arrive.",
+         "tr": "Varınca beni ara.",
+         "why": "when'den sonra gelecek anlamında bile geniş zaman kullanılır."
+        },
+        {
+         "s": "When I saw him, I said hello.",
+         "ok": true,
+         "tr": "Onu görünce merhaba dedim.",
+         "why": "when başta ise iki cümlenin arasına virgül konur: doğru."
+        }
+       ],
+       "fill": {
+        "q": "___ I was a child, I lived in a village.",
+        "a": "When",
+        "opts": [
+         "When",
+         "Before",
+         "After"
+        ]
+       }
+      },
+      {
+       "en": "before",
+       "tr": "-meden önce",
+       "blocks": [
+        [
+         "Wash your hands",
+         "ana cümle",
+         "c"
+        ],
+        [
+         "before",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "you eat",
+         "sonraki olay",
+         "c"
+        ]
+       ],
+       "note": "before'dan sonra cümle ya da fiil + -ing gelebilir.",
+       "ex": [
+        {
+         "en": "I drink coffee before I go to work.",
+         "tr": "İşe gitmeden önce kahve içerim."
+        },
+        {
+         "en": "Turn off the lights before leaving.",
+         "tr": "Çıkmadan önce ışıkları kapat."
+        }
+       ],
+       "tip": "before'dan sonra fiil gelirse -ing alır: before eating, before leaving (before eat değil).",
+       "traps": [
+        {
+         "s": "Brush your teeth before sleep.",
+         "fix": "Brush your teeth before sleeping.",
+         "tr": "Uyumadan önce dişlerini fırçala.",
+         "why": "before'dan sonra fiil -ing alır ya da tam cümle gelir (before you sleep)."
+        },
+        {
+         "s": "I always read before I go to bed.",
+         "ok": true,
+         "tr": "Yatmadan önce hep okurum.",
+         "why": "before + tam cümle: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Look both ways ___ you cross the street.",
+        "a": "before",
+        "opts": [
+         "before",
+         "after",
+         "until"
+        ]
+       }
+      },
+      {
+       "en": "after",
+       "tr": "-dikten sonra",
+       "blocks": [
+        [
+         "After",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I finish work",
+         "önceki olay",
+         "c"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "I go to the gym",
+         "ana cümle",
+         "c"
+        ]
+       ],
+       "note": "Önce olan olay after'dan sonra yazılır.",
+       "ex": [
+        {
+         "en": "After dinner, we watched a film.",
+         "tr": "Akşam yemeğinden sonra film izledik."
+        },
+        {
+         "en": "I'll call you after I finish.",
+         "tr": "Bitirdikten sonra seni ararım."
+        }
+       ],
+       "tip": "\"Sonra\" tek başına (cümle sonunda) after değil, later ya da then olur: \"I'll call you later.\"",
+       "traps": [
+        {
+         "s": "I'll call you after.",
+         "fix": "I'll call you later.",
+         "tr": "Seni sonra ararım.",
+         "why": "Cümle sonunda tek başına \"sonra\" için later kullanılır."
+        },
+        {
+         "s": "After the lesson, we had lunch.",
+         "ok": true,
+         "tr": "Dersten sonra öğle yemeği yedik.",
+         "why": "after + isim: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Wash the dishes ___ dinner, not before.",
+        "a": "after",
+        "opts": [
+         "after",
+         "before",
+         "while"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "title": "while · until · as soon as",
+     "unit": 23,
+     "patterns": [
+      {
+       "en": "while",
+       "tr": "-iken, sırasında",
+       "blocks": [
+        [
+         "While",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I was cooking",
+         "süren olay",
+         "c"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "the phone rang",
+         "kısa olay",
+         "c"
+        ]
+       ],
+       "note": "Bir şey sürerken başka bir şey olduğunu anlatır. Süren olay çoğu zaman -ing'li zamanla gelir.",
+       "ex": [
+        {
+         "en": "I listen to music while I work.",
+         "tr": "Çalışırken müzik dinlerim."
+        },
+        {
+         "en": "While we were walking, it started to rain.",
+         "tr": "Biz yürürken yağmur başladı."
+        }
+       ],
+       "tip": "while = süren eylem (while I was sleeping); when = kısa an (when the phone rang).",
+       "traps": [
+        {
+         "s": "While I was sleeping, someone knocked.",
+         "ok": true,
+         "tr": "Ben uyurken biri kapıyı çaldı.",
+         "why": "Süren olay while + was -ing: doğru."
+        },
+        {
+         "s": "While the phone rang, I was cooking.",
+         "fix": "When the phone rang, I was cooking.",
+         "tr": "Telefon çaldığında yemek yapıyordum.",
+         "why": "Telefonun çalması kısa bir an; while değil when kullanılır."
+        }
+       ],
+       "fill": {
+        "q": "Don't use your phone ___ you are driving.",
+        "a": "while",
+        "opts": [
+         "while",
+         "until",
+         "after"
+        ]
+       }
+      },
+      {
+       "en": "until",
+       "tr": "-e kadar, -inceye kadar",
+       "blocks": [
+        [
+         "Wait here",
+         "ana cümle",
+         "c"
+        ],
+        [
+         "until",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I come back",
+         "bitiş",
+         "c"
+        ]
+       ],
+       "note": "Bir şeyin ne zamana kadar sürdüğünü söyler. Arkasından zaman ya da cümle gelir.",
+       "ex": [
+        {
+         "en": "The shop is open until nine.",
+         "tr": "Dükkan dokuza kadar açık."
+        },
+        {
+         "en": "Stay in bed until you feel better.",
+         "tr": "Kendini daha iyi hissedene kadar yatakta kal."
+        }
+       ],
+       "tip": "until'den sonraki cümle olumsuz olmaz: \"until you feel better\" (Türkçedeki \"iyileşmeyene kadar\" gibi değil).",
+       "traps": [
+        {
+         "s": "Wait until I don't come.",
+         "fix": "Wait until I come.",
+         "tr": "Ben gelene kadar bekle.",
+         "why": "until'den sonra olumsuz kullanılmaz."
+        },
+        {
+         "s": "I worked until midnight.",
+         "ok": true,
+         "tr": "Gece yarısına kadar çalıştım.",
+         "why": "until + zaman: doğru."
+        }
+       ],
+       "fill": {
+        "q": "I'll wait ___ you finish.",
+        "a": "until",
+        "opts": [
+         "until",
+         "while",
+         "before"
+        ]
+       }
+      },
+      {
+       "en": "as soon as",
+       "tr": "-ir -mez, -diği anda",
+       "blocks": [
+        [
+         "As soon as",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I get home",
+         "ilk olay",
+         "c"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "I'll call you",
+         "hemen sonra",
+         "c"
+        ]
+       ],
+       "note": "İkinci olayın birincinin hemen ardından olduğunu söyler.",
+       "ex": [
+        {
+         "en": "I'll text you as soon as I land.",
+         "tr": "İner inmez sana mesaj atarım."
+        },
+        {
+         "en": "As soon as she saw me, she smiled.",
+         "tr": "Beni görür görmez gülümsedi."
+        }
+       ],
+       "tip": "when gibi: gelecek anlamında bile as soon as'tan sonra will gelmez.",
+       "traps": [
+        {
+         "s": "I'll call you as soon as I will arrive.",
+         "fix": "I'll call you as soon as I arrive.",
+         "tr": "Varır varmaz seni ararım.",
+         "why": "as soon as'tan sonra will kullanılmaz."
+        },
+        {
+         "s": "As soon as the film ended, we left.",
+         "ok": true,
+         "tr": "Film biter bitmez çıktık.",
+         "why": "Geçmişte iki olay art arda: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Please reply ___ you can.",
+        "a": "as soon as",
+        "opts": [
+         "as soon as",
+         "until",
+         "while"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "title": "although · even though · however",
+     "unit": 24,
+     "patterns": [
+      {
+       "en": "although",
+       "tr": "-e rağmen, -diği hâlde",
+       "blocks": [
+        [
+         "Although",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "it rained",
+         "özne + fiil",
+         "c"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "we went out",
+         "özne + fiil",
+         "c"
+        ]
+       ],
+       "note": "Beklenenin tersi olduğunu söyler. Arkasından tam bir cümle gelir.",
+       "ex": [
+        {
+         "en": "Although I was tired, I finished the work.",
+         "tr": "Yorgun olmama rağmen işi bitirdim."
+        },
+        {
+         "en": "We enjoyed the trip although the hotel was bad.",
+         "tr": "Otel kötü olsa da geziden keyif aldık."
+        }
+       ],
+       "tip": "although varsa aynı cümlede but kullanılmaz. Ya biri ya öteki.",
+       "traps": [
+        {
+         "s": "Although it was cold, but we swam.",
+         "fix": "Although it was cold, we swam.",
+         "tr": "Hava soğuk olmasına rağmen yüzdük.",
+         "why": "although ile but aynı cümlede birlikte kullanılmaz."
+        },
+        {
+         "s": "Although he is young, he is very wise.",
+         "ok": true,
+         "tr": "Genç olmasına rağmen çok bilge.",
+         "why": "although + tam cümle, virgül, ana cümle: doğru."
+        }
+       ],
+       "fill": {
+        "q": "___ it was raining, we went to the beach.",
+        "a": "Although",
+        "opts": [
+         "Although",
+         "However",
+         "But"
+        ]
+       }
+      },
+      {
+       "en": "even though",
+       "tr": "-diği hâlde (daha güçlü)",
+       "blocks": [
+        [
+         "I went to work",
+         "ana cümle",
+         "c"
+        ],
+        [
+         "even though",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "I was sick",
+         "özne + fiil",
+         "c"
+        ]
+       ],
+       "note": "although ile aynı anlam, ama şaşkınlığı daha güçlü vurgular.",
+       "ex": [
+        {
+         "en": "She didn't come even though I invited her.",
+         "tr": "Onu davet ettiğim hâlde gelmedi."
+        },
+        {
+         "en": "Even though it was expensive, he bought it.",
+         "tr": "Pahalı olduğu hâlde onu aldı."
+        }
+       ],
+       "tip": "even though = although. \"even\" tek başına bağlaç değildir: \"Even I was sick\" yanlış.",
+       "traps": [
+        {
+         "s": "Even I was tired, I helped them.",
+         "fix": "Even though I was tired, I helped them.",
+         "tr": "Yorgun olduğum hâlde onlara yardım ettim.",
+         "why": "Bağlaç even değil, even though'dur."
+        },
+        {
+         "s": "He failed even though he studied hard.",
+         "ok": true,
+         "tr": "Çok çalıştığı hâlde kaldı.",
+         "why": "Ana cümle + even though + cümle: doğru."
+        }
+       ],
+       "fill": {
+        "q": "He kept running ___ his leg hurt.",
+        "a": "even though",
+        "opts": [
+         "even though",
+         "because",
+         "so"
+        ]
+       }
+      },
+      {
+       "en": "however",
+       "tr": "ancak, bununla birlikte",
+       "blocks": [
+        [
+         "It rained",
+         "cümle",
+         "c"
+        ],
+        [
+         ".",
+         "",
+         "x"
+        ],
+        [
+         "However",
+         "geçiş sözcüğü",
+         "k"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "we went out",
+         "yeni cümle",
+         "c"
+        ]
+       ],
+       "note": "Önceki cümle biter; however yeni cümlenin başında durur ve arkasından virgül alır.",
+       "ex": [
+        {
+         "en": "The car is old. However, it works well.",
+         "tr": "Araba eski. Ancak iyi çalışıyor."
+        },
+        {
+         "en": "I wanted to come. However, I was busy.",
+         "tr": "Gelmek istedim. Ancak meşguldüm."
+        }
+       ],
+       "tip": "but iki cümleyi birleştirir; however iki ayrı cümle ister: \"... . However, ...\"",
+       "traps": [
+        {
+         "s": "I like the city, however it is very crowded.",
+         "fix": "I like the city. However, it is very crowded.",
+         "tr": "Şehri seviyorum. Ancak çok kalabalık.",
+         "why": "however iki cümleyi virgülle birleştiremez; önce nokta, sonra However + virgül."
+        },
+        {
+         "s": "The test was hard. However, I passed.",
+         "ok": true,
+         "tr": "Sınav zordu. Ancak geçtim.",
+         "why": "Nokta, However, virgül: doğru."
+        }
+       ],
+       "fill": {
+        "q": "The room was small. ___, it was clean.",
+        "a": "However",
+        "opts": [
+         "However",
+         "Although",
+         "Because"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "title": "if · unless · in case",
+     "unit": 28,
+     "patterns": [
+      {
+       "en": "if",
+       "tr": "eğer, -se",
+       "blocks": [
+        [
+         "If",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "it rains",
+         "şart (geniş zaman)",
+         "c"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "we will stay home",
+         "sonuç (will)",
+         "c"
+        ]
+       ],
+       "note": "Gerçek bir ihtimali anlatır: if + geniş zaman, sonra will.",
+       "ex": [
+        {
+         "en": "If you're hungry, I'll make a sandwich.",
+         "tr": "Açsan sana sandviç yaparım."
+        },
+        {
+         "en": "If I have time, I'll call you.",
+         "tr": "Vaktim olursa seni ararım."
+        }
+       ],
+       "tip": "Türkçedeki \"-se\" gibi: will if'li tarafa değil, sonuç tarafına gelir.",
+       "traps": [
+        {
+         "s": "If it will rain, we will stay home.",
+         "fix": "If it rains, we will stay home.",
+         "tr": "Yağmur yağarsa evde kalırız.",
+         "why": "if'li cümlede will kullanılmaz."
+        },
+        {
+         "s": "If you study, you will pass.",
+         "ok": true,
+         "tr": "Çalışırsan geçersin.",
+         "why": "if + geniş zaman, will + fiil: doğru."
+        }
+       ],
+       "fill": {
+        "q": "___ you need help, call me.",
+        "a": "If",
+        "opts": [
+         "If",
+         "Unless",
+         "Although"
+        ]
+       }
+      },
+      {
+       "en": "unless",
+       "tr": "-medikçe, -mezse",
+       "blocks": [
+        [
+         "You won't pass",
+         "sonuç",
+         "c"
+        ],
+        [
+         "unless",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "you study",
+         "şart",
+         "c"
+        ]
+       ],
+       "note": "unless = if not. Kendisi olumsuz anlam taşır.",
+       "ex": [
+        {
+         "en": "I won't go unless you come with me.",
+         "tr": "Sen benimle gelmezsen gitmem."
+        },
+        {
+         "en": "Don't call me unless it's important.",
+         "tr": "Önemli değilse beni arama."
+        }
+       ],
+       "tip": "unless zaten \"değilse\" demektir; arkasına bir olumsuzluk daha eklenmez.",
+       "traps": [
+        {
+         "s": "I'll be there unless I don't work late.",
+         "fix": "I'll be there unless I work late.",
+         "tr": "Geç saate kadar çalışmazsam orada olacağım.",
+         "why": "unless'tan sonra not kullanılmaz; unless zaten olumsuzdur."
+        },
+        {
+         "s": "You can't enter unless you have a ticket.",
+         "ok": true,
+         "tr": "Biletin yoksa giremezsin.",
+         "why": "unless + olumlu cümle: doğru."
+        }
+       ],
+       "fill": {
+        "q": "We'll miss the bus ___ we hurry.",
+        "a": "unless",
+        "opts": [
+         "unless",
+         "if",
+         "because"
+        ]
+       }
+      },
+      {
+       "en": "in case",
+       "tr": "-ir diye, ihtimaline karşı",
+       "blocks": [
+        [
+         "Take an umbrella",
+         "önlem",
+         "c"
+        ],
+        [
+         "in case",
+         "bağlaç",
+         "k"
+        ],
+        [
+         "it rains",
+         "ihtimal",
+         "c"
+        ]
+       ],
+       "note": "Bir şey olma ihtimaline karşı önceden önlem almayı anlatır.",
+       "ex": [
+        {
+         "en": "Take some money in case you need it.",
+         "tr": "Lazım olur diye biraz para al."
+        },
+        {
+         "en": "I'll write it down in case I forget.",
+         "tr": "Unuturum diye yazacağım."
+        }
+       ],
+       "tip": "if = olursa yaparım; in case = olur diye şimdiden yaparım. \"Take an umbrella if it rains\" ile anlam farklıdır.",
+       "traps": [
+        {
+         "s": "Bring a jacket in case it will get cold.",
+         "fix": "Bring a jacket in case it gets cold.",
+         "tr": "Hava soğur diye bir ceket getir.",
+         "why": "in case'ten sonra will kullanılmaz."
+        },
+        {
+         "s": "Save the file in case the computer crashes.",
+         "ok": true,
+         "tr": "Bilgisayar çöker diye dosyayı kaydet.",
+         "why": "Önlem + in case + ihtimal: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Charge your phone ___ you get lost.",
+        "a": "in case",
+        "opts": [
+         "in case",
+         "unless",
+         "so"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "title": "Fiil + edat",
+   "sub": "Hangi fiil hangi edatla gider?",
+   "icon": "arrow-right",
+   "hue": "violet",
+   "lessons": [
+    {
+     "id": "v1",
+     "title": "listen to · look at · wait for",
+     "unit": 3,
+     "patterns": [
+      {
+       "en": "listen to",
+       "tr": "-i dinlemek",
+       "blocks": [
+        [
+         "I",
+         "özne",
+         "c"
+        ],
+        [
+         "listen to",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "music",
+         "nesne",
+         "c"
+        ]
+       ],
+       "note": "listen'den sonra bir şey söylüyorsan to gerekir.",
+       "ex": [
+        {
+         "en": "I listen to the radio in the car.",
+         "tr": "Arabada radyo dinlerim."
+        },
+        {
+         "en": "Listen to me, please.",
+         "tr": "Lütfen beni dinle."
+        }
+       ],
+       "tip": "Nesne yoksa to gelmez: \"Listen!\" Nesne varsa gelir: \"Listen to this!\"",
+       "traps": [
+        {
+         "s": "I like listening music.",
+         "fix": "I like listening to music.",
+         "tr": "Müzik dinlemeyi severim.",
+         "why": "Nesneden (music) önce to gerekir."
+        },
+        {
+         "s": "Listen! Someone is singing.",
+         "ok": true,
+         "tr": "Dinle! Biri şarkı söylüyor.",
+         "why": "Nesne yok, to gerekmez: doğru."
+        }
+       ],
+       "fill": {
+        "q": "She never listens ___ me.",
+        "a": "to",
+        "opts": [
+         "to",
+         "at",
+         "for"
+        ]
+       }
+      },
+      {
+       "en": "look at",
+       "tr": "-e bakmak",
+       "blocks": [
+        [
+         "Look at",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "this photo",
+         "nesne",
+         "c"
+        ]
+       ],
+       "note": "Bir şeye gözünü çevirip bakmak: look at + şey.",
+       "ex": [
+        {
+         "en": "Look at the sky!",
+         "tr": "Gökyüzüne bak!"
+        },
+        {
+         "en": "He looked at his watch.",
+         "tr": "Saatine baktı."
+        }
+       ],
+       "tip": "\"Bana bak\" = look at me (look me değil). Türkçedeki -e eki at ile karşılanır.",
+       "traps": [
+        {
+         "s": "Why are you looking me?",
+         "fix": "Why are you looking at me?",
+         "tr": "Neden bana bakıyorsun?",
+         "why": "look'tan sonra nesne varsa at gerekir."
+        },
+        {
+         "s": "Look at those clouds.",
+         "ok": true,
+         "tr": "Şu bulutlara bak.",
+         "why": "look at + nesne: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Look ___ the board, please.",
+        "a": "at",
+        "opts": [
+         "at",
+         "to",
+         "for"
+        ]
+       }
+      },
+      {
+       "en": "wait for",
+       "tr": "-i beklemek",
+       "blocks": [
+        [
+         "I'm",
+         "özne",
+         "c"
+        ],
+        [
+         "waiting for",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the bus",
+         "nesne",
+         "c"
+        ]
+       ],
+       "note": "Kimi ya da neyi beklediğini söylerken for gerekir.",
+       "ex": [
+        {
+         "en": "Wait for me!",
+         "tr": "Beni bekle!"
+        },
+        {
+         "en": "We waited for an hour.",
+         "tr": "Bir saat bekledik."
+        }
+       ],
+       "tip": "\"Seni bekliyorum\" = I'm waiting for you (I'm waiting you değil).",
+       "traps": [
+        {
+         "s": "I'm waiting you at the door.",
+         "fix": "I'm waiting for you at the door.",
+         "tr": "Seni kapıda bekliyorum.",
+         "why": "wait'ten sonra kişi ya da şey gelirse for gerekir."
+        },
+        {
+         "s": "Please wait here.",
+         "ok": true,
+         "tr": "Lütfen burada bekle.",
+         "why": "Nesne yok, for gerekmez: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Are you waiting ___ a taxi?",
+        "a": "for",
+        "opts": [
+         "for",
+         "to",
+         "at"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "v2",
+     "title": "talk to · talk about · think about",
+     "unit": 5,
+     "patterns": [
+      {
+       "en": "talk to",
+       "tr": "biriyle konuşmak",
+       "blocks": [
+        [
+         "I",
+         "özne",
+         "c"
+        ],
+        [
+         "talked to",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "my boss",
+         "kişi",
+         "c"
+        ]
+       ],
+       "note": "Konuştuğun kişiden önce to (ya da with) gelir.",
+       "ex": [
+        {
+         "en": "Can I talk to you for a minute?",
+         "tr": "Bir dakika seninle konuşabilir miyim?"
+        },
+        {
+         "en": "She talks to her mother every day.",
+         "tr": "Annesiyle her gün konuşur."
+        }
+       ],
+       "tip": "\"Onunla konuştum\" = I talked to him. \"I talked him\" yanlış.",
+       "traps": [
+        {
+         "s": "I need to talk you.",
+         "fix": "I need to talk to you.",
+         "tr": "Seninle konuşmam lazım.",
+         "why": "Kişiden önce to gerekir."
+        },
+        {
+         "s": "Did you talk to the doctor?",
+         "ok": true,
+         "tr": "Doktorla konuştun mu?",
+         "why": "talk to + kişi: doğru."
+        }
+       ],
+       "fill": {
+        "q": "I talked ___ my neighbour yesterday.",
+        "a": "to",
+        "opts": [
+         "to",
+         "about",
+         "at"
+        ]
+       }
+      },
+      {
+       "en": "talk about",
+       "tr": "-den bahsetmek, hakkında konuşmak",
+       "blocks": [
+        [
+         "We",
+         "özne",
+         "c"
+        ],
+        [
+         "talked about",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the film",
+         "konu",
+         "c"
+        ]
+       ],
+       "note": "Konuşulan konu about ile gelir.",
+       "ex": [
+        {
+         "en": "Let's talk about your plans.",
+         "tr": "Planlarından konuşalım."
+        },
+        {
+         "en": "What are you talking about?",
+         "tr": "Neden bahsediyorsun?"
+        }
+       ],
+       "tip": "to = kiminle, about = ne hakkında: \"I talked to Ali about work.\"",
+       "traps": [
+        {
+         "s": "We talked the weather.",
+         "fix": "We talked about the weather.",
+         "tr": "Havadan konuştuk.",
+         "why": "Konudan önce about gerekir."
+        },
+        {
+         "s": "I talked to my friend about the trip.",
+         "ok": true,
+         "tr": "Arkadaşımla gezi hakkında konuştum.",
+         "why": "to + kişi, about + konu: doğru."
+        }
+       ],
+       "fill": {
+        "q": "They often talk ___ football.",
+        "a": "about",
+        "opts": [
+         "about",
+         "to",
+         "for"
+        ]
+       }
+      },
+      {
+       "en": "think about",
+       "tr": "-i düşünmek",
+       "blocks": [
+        [
+         "I'm",
+         "özne",
+         "c"
+        ],
+        [
+         "thinking about",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "my holiday",
+         "konu",
+         "c"
+        ]
+       ],
+       "note": "Aklında bir şeyi evirip çevirmek: think about + şey.",
+       "ex": [
+        {
+         "en": "I'm thinking about you.",
+         "tr": "Seni düşünüyorum."
+        },
+        {
+         "en": "Think about it and tell me tomorrow.",
+         "tr": "Bunu düşün ve yarın söyle."
+        }
+       ],
+       "tip": "Fikir bildirirken edat yok: \"I think (that) it's good.\" Bir şeyi düşünürken about var: \"I think about it.\"",
+       "traps": [
+        {
+         "s": "I always think my family.",
+         "fix": "I always think about my family.",
+         "tr": "Hep ailemi düşünürüm.",
+         "why": "think'ten sonra nesne gelirse about gerekir."
+        },
+        {
+         "s": "I think it's a good idea.",
+         "ok": true,
+         "tr": "Bence iyi bir fikir.",
+         "why": "Fikir bildirirken edat gerekmez: doğru."
+        }
+       ],
+       "fill": {
+        "q": "What are you thinking ___?",
+        "a": "about",
+        "opts": [
+         "about",
+         "to",
+         "at"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "v3",
+     "title": "look for · look after · ask for",
+     "unit": 8,
+     "patterns": [
+      {
+       "en": "look for",
+       "tr": "-i aramak",
+       "blocks": [
+        [
+         "I'm",
+         "özne",
+         "c"
+        ],
+        [
+         "looking for",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "my keys",
+         "aranan şey",
+         "c"
+        ]
+       ],
+       "note": "Kaybettiğin ya da bulmak istediğin bir şeyi aramak.",
+       "ex": [
+        {
+         "en": "Can I help you? Yes, I'm looking for a jacket.",
+         "tr": "Yardım edebilir miyim? Evet, bir ceket arıyorum."
+        },
+        {
+         "en": "She is looking for a new job.",
+         "tr": "Yeni bir iş arıyor."
+        }
+       ],
+       "tip": "Telefonla aramak call'dır: \"I'll call you\" (I'll look for you değil).",
+       "traps": [
+        {
+         "s": "I'm looking my phone.",
+         "fix": "I'm looking for my phone.",
+         "tr": "Telefonumu arıyorum.",
+         "why": "Aramak anlamında look for kullanılır."
+        },
+        {
+         "s": "I'll call you tonight.",
+         "ok": true,
+         "tr": "Bu akşam seni ararım.",
+         "why": "Telefonla aramak = call: doğru."
+        }
+       ],
+       "fill": {
+        "q": "We're looking ___ a cheap hotel.",
+        "a": "for",
+        "opts": [
+         "for",
+         "after",
+         "at"
+        ]
+       }
+      },
+      {
+       "en": "look after",
+       "tr": "-e bakmak, -e göz kulak olmak",
+       "blocks": [
+        [
+         "Can you",
+         "",
+         "c"
+        ],
+        [
+         "look after",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "my cat",
+         "kişi / hayvan",
+         "c"
+        ]
+       ],
+       "note": "Birinin bakımını üstlenmek, ilgilenmek.",
+       "ex": [
+        {
+         "en": "My mother looks after the kids on Mondays.",
+         "tr": "Pazartesileri çocuklara annem bakar."
+        },
+        {
+         "en": "Look after yourself.",
+         "tr": "Kendine iyi bak."
+        }
+       ],
+       "tip": "Türkçede ikisi de \"bakmak\": look at = gözle bakmak, look after = bakımını yapmak.",
+       "traps": [
+        {
+         "s": "Who looks at your children when you work?",
+         "fix": "Who looks after your children when you work?",
+         "tr": "Sen çalışırken çocuklarına kim bakıyor?",
+         "why": "Bakımını yapmak anlamında look after kullanılır."
+        },
+        {
+         "s": "She looks after her old father.",
+         "ok": true,
+         "tr": "Yaşlı babasına bakıyor.",
+         "why": "Bakım anlamında look after: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Can you look ___ my bag for a minute?",
+        "a": "after",
+        "opts": [
+         "after",
+         "for",
+         "to"
+        ]
+       }
+      },
+      {
+       "en": "ask for",
+       "tr": "-i istemek, talep etmek",
+       "blocks": [
+        [
+         "He",
+         "özne",
+         "c"
+        ],
+        [
+         "asked for",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the bill",
+         "istenen şey",
+         "c"
+        ]
+       ],
+       "note": "Birinden bir şey istemek: ask for + şey. Kişi araya girer: ask someone for something.",
+       "ex": [
+        {
+         "en": "Let's ask for the bill.",
+         "tr": "Hesabı isteyelim."
+        },
+        {
+         "en": "I asked the waiter for some water.",
+         "tr": "Garsondan biraz su istedim."
+        }
+       ],
+       "tip": "ask + kişi = birine sormak; ask for + şey = bir şey istemek.",
+       "traps": [
+        {
+         "s": "I asked a glass of water.",
+         "fix": "I asked for a glass of water.",
+         "tr": "Bir bardak su istedim.",
+         "why": "Bir şeyi istemek için ask for gerekir."
+        },
+        {
+         "s": "Can I ask you a question?",
+         "ok": true,
+         "tr": "Sana bir soru sorabilir miyim?",
+         "why": "Soru sormak = ask + kişi: doğru."
+        }
+       ],
+       "fill": {
+        "q": "If you need help, ask ___ it.",
+        "a": "for",
+        "opts": [
+         "for",
+         "after",
+         "about"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "v4",
+     "title": "pay for · belong to · depend on",
+     "unit": 13,
+     "patterns": [
+      {
+       "en": "pay for",
+       "tr": "-in parasını ödemek",
+       "blocks": [
+        [
+         "I",
+         "özne",
+         "c"
+        ],
+        [
+         "paid for",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the tickets",
+         "alınan şey",
+         "c"
+        ]
+       ],
+       "note": "Ödenen şeyden önce for gelir. Para miktarı ya da fatura için edat yok.",
+       "ex": [
+        {
+         "en": "Who paid for dinner?",
+         "tr": "Yemeğin parasını kim ödedi?"
+        },
+        {
+         "en": "I paid twenty lira for this shirt.",
+         "tr": "Bu gömleğe yirmi lira ödedim."
+        }
+       ],
+       "tip": "pay the bill (faturayı öde) ama pay for the food (yemeğin parasını öde).",
+       "traps": [
+        {
+         "s": "I'll pay the drinks.",
+         "fix": "I'll pay for the drinks.",
+         "tr": "İçeceklerin parasını ben öderim.",
+         "why": "Satın alınan şeyden önce for gerekir."
+        },
+        {
+         "s": "Can I pay by card?",
+         "ok": true,
+         "tr": "Kartla ödeyebilir miyim?",
+         "why": "Ödeme şekli by ile söylenir: doğru."
+        }
+       ],
+       "fill": {
+        "q": "How much did you pay ___ your phone?",
+        "a": "for",
+        "opts": [
+         "for",
+         "to",
+         "on"
+        ]
+       }
+      },
+      {
+       "en": "belong to",
+       "tr": "-e ait olmak",
+       "blocks": [
+        [
+         "This bag",
+         "özne",
+         "c"
+        ],
+        [
+         "belongs to",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "me",
+         "sahibi",
+         "c"
+        ]
+       ],
+       "note": "Bir şeyin kime ait olduğunu söyler.",
+       "ex": [
+        {
+         "en": "Does this phone belong to you?",
+         "tr": "Bu telefon senin mi?"
+        },
+        {
+         "en": "The house belongs to my uncle.",
+         "tr": "Ev amcama ait."
+        }
+       ],
+       "tip": "belong -ing ile kullanılmaz: \"It belongs to me\" (It is belonging değil).",
+       "traps": [
+        {
+         "s": "This car is belonging to my father.",
+         "fix": "This car belongs to my father.",
+         "tr": "Bu araba babama ait.",
+         "why": "belong şimdiki zamanda -ing almaz."
+        },
+        {
+         "s": "Who does this umbrella belong to?",
+         "ok": true,
+         "tr": "Bu şemsiye kimin?",
+         "why": "Soruda to sona gelir: doğru."
+        }
+       ],
+       "fill": {
+        "q": "These books belong ___ the library.",
+        "a": "to",
+        "opts": [
+         "to",
+         "for",
+         "on"
+        ]
+       }
+      },
+      {
+       "en": "depend on",
+       "tr": "-e bağlı olmak",
+       "blocks": [
+        [
+         "It",
+         "özne",
+         "c"
+        ],
+        [
+         "depends on",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the weather",
+         "etken",
+         "c"
+        ]
+       ],
+       "note": "Sonucun bir şeye bağlı olduğunu söyler. \"It depends\" tek başına \"duruma göre\" demektir.",
+       "ex": [
+        {
+         "en": "Are you coming? It depends on my work.",
+         "tr": "Geliyor musun? İşime bağlı."
+        },
+        {
+         "en": "The price depends on the size.",
+         "tr": "Fiyat boyuta bağlı."
+        }
+       ],
+       "tip": "Türkçedeki \"-e\" ekine bakıp to deme: depend on (depend to değil).",
+       "traps": [
+        {
+         "s": "It depends to the price.",
+         "fix": "It depends on the price.",
+         "tr": "Fiyata bağlı.",
+         "why": "depend'in edatı on'dur."
+        },
+        {
+         "s": "Can we go? It depends.",
+         "ok": true,
+         "tr": "Gidebilir miyiz? Duruma göre.",
+         "why": "Tek başına It depends: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Our plans depend ___ the weather.",
+        "a": "on",
+        "opts": [
+         "on",
+         "to",
+         "for"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "v5",
+     "title": "arrive in · arrive at · get to",
+     "unit": 18,
+     "patterns": [
+      {
+       "en": "arrive in",
+       "tr": "(şehre, ülkeye) varmak",
+       "blocks": [
+        [
+         "We",
+         "özne",
+         "c"
+        ],
+        [
+         "arrived in",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "London",
+         "şehir / ülke",
+         "c"
+        ]
+       ],
+       "note": "Büyük yerler (şehir, ülke) için in kullanılır.",
+       "ex": [
+        {
+         "en": "We arrived in Rome at night.",
+         "tr": "Roma'ya gece vardık."
+        },
+        {
+         "en": "When did you arrive in Turkey?",
+         "tr": "Türkiye'ye ne zaman geldin?"
+        }
+       ],
+       "tip": "arrive hiçbir zaman to almaz: \"arrive to London\" yanlış.",
+       "traps": [
+        {
+         "s": "We arrived to Paris on Monday.",
+         "fix": "We arrived in Paris on Monday.",
+         "tr": "Pazartesi Paris'e vardık.",
+         "why": "Şehre varmak = arrive in; arrive to almaz."
+        },
+        {
+         "s": "They arrived in Ankara yesterday.",
+         "ok": true,
+         "tr": "Dün Ankara'ya vardılar.",
+         "why": "Şehir için arrive in: doğru."
+        }
+       ],
+       "fill": {
+        "q": "The plane arrived ___ Istanbul on time.",
+        "a": "in",
+        "opts": [
+         "in",
+         "to",
+         "at"
+        ]
+       }
+      },
+      {
+       "en": "arrive at",
+       "tr": "(bina, nokta) varmak",
+       "blocks": [
+        [
+         "I",
+         "özne",
+         "c"
+        ],
+        [
+         "arrived at",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the airport",
+         "bina / nokta",
+         "c"
+        ]
+       ],
+       "note": "Bina, istasyon, havalimanı gibi belli noktalar için at kullanılır.",
+       "ex": [
+        {
+         "en": "We arrived at the hotel at six.",
+         "tr": "Otele altıda vardık."
+        },
+        {
+         "en": "Please arrive at the station early.",
+         "tr": "Lütfen istasyona erken gel."
+        }
+       ],
+       "tip": "home'dan önce edat yok: \"I arrived home\" (arrived at home değil).",
+       "traps": [
+        {
+         "s": "I arrived to home late.",
+         "fix": "I arrived home late.",
+         "tr": "Eve geç vardım.",
+         "why": "home'dan önce edat kullanılmaz."
+        },
+        {
+         "s": "We arrived at the airport two hours early.",
+         "ok": true,
+         "tr": "Havalimanına iki saat erken vardık.",
+         "why": "Bina için arrive at: doğru."
+        }
+       ],
+       "fill": {
+        "q": "What time did you arrive ___ the office?",
+        "a": "at",
+        "opts": [
+         "at",
+         "in",
+         "to"
+        ]
+       }
+      },
+      {
+       "en": "get to",
+       "tr": "-e varmak, ulaşmak",
+       "blocks": [
+        [
+         "How do I",
+         "",
+         "c"
+        ],
+        [
+         "get to",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the station",
+         "yer",
+         "c"
+        ],
+        [
+         "?",
+         "",
+         "x"
+        ]
+       ],
+       "note": "Konuşmada arrive yerine çok kullanılır ve to alır.",
+       "ex": [
+        {
+         "en": "How do I get to the museum?",
+         "tr": "Müzeye nasıl giderim?"
+        },
+        {
+         "en": "I got to work at nine.",
+         "tr": "İşe dokuzda vardım."
+        }
+       ],
+       "tip": "get to = to alır, arrive = in/at alır. home ile ikisi de edatsız: get home, arrive home.",
+       "traps": [
+        {
+         "s": "How can I get the airport?",
+         "fix": "How can I get to the airport?",
+         "tr": "Havalimanına nasıl gidebilirim?",
+         "why": "Yer belirtirken get to gerekir."
+        },
+        {
+         "s": "What time did you get home?",
+         "ok": true,
+         "tr": "Eve kaçta geldin?",
+         "why": "home ile edat kullanılmaz: doğru."
+        }
+       ],
+       "fill": {
+        "q": "How long does it take to get ___ the city centre?",
+        "a": "to",
+        "opts": [
+         "to",
+         "in",
+         "at"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "v6",
+     "title": "good at · interested in · afraid of",
+     "unit": 21,
+     "patterns": [
+      {
+       "en": "good at",
+       "tr": "-de iyi olmak",
+       "blocks": [
+        [
+         "She",
+         "özne",
+         "c"
+        ],
+        [
+         "is good at",
+         "sıfat + edat",
+         "k"
+        ],
+        [
+         "maths",
+         "konu",
+         "c"
+        ]
+       ],
+       "note": "Bir konuda becerikli olmak. Arkasından fiil gelirse -ing alır.",
+       "ex": [
+        {
+         "en": "I'm not good at cooking.",
+         "tr": "Yemek yapmada iyi değilim."
+        },
+        {
+         "en": "He is very good at football.",
+         "tr": "Futbolda çok iyi."
+        }
+       ],
+       "tip": "good in değil good at. Fiil gelirse -ing: good at swimming.",
+       "traps": [
+        {
+         "s": "I'm good in English.",
+         "fix": "I'm good at English.",
+         "tr": "İngilizcede iyiyim.",
+         "why": "Beceri için good at kullanılır."
+        },
+        {
+         "s": "My sister is good at drawing.",
+         "ok": true,
+         "tr": "Kız kardeşim resim çizmede iyi.",
+         "why": "good at + fiil-ing: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Are you good ___ singing?",
+        "a": "at",
+        "opts": [
+         "at",
+         "in",
+         "of"
+        ]
+       }
+      },
+      {
+       "en": "interested in",
+       "tr": "-e ilgi duymak",
+       "blocks": [
+        [
+         "I'm",
+         "özne + be",
+         "c"
+        ],
+        [
+         "interested in",
+         "sıfat + edat",
+         "k"
+        ],
+        [
+         "history",
+         "konu",
+         "c"
+        ]
+       ],
+       "note": "Bir şeye ilgin olduğunu söyler.",
+       "ex": [
+        {
+         "en": "Are you interested in art?",
+         "tr": "Sanata ilgin var mı?"
+        },
+        {
+         "en": "He isn't interested in politics.",
+         "tr": "Siyasetle ilgilenmiyor."
+        }
+       ],
+       "tip": "interested = ilgilenen kişi (ben); interesting = ilgi çekici şey (film). \"I'm interesting\" = \"Ben ilginç biriyim\" olur.",
+       "traps": [
+        {
+         "s": "I'm interesting in music.",
+         "fix": "I'm interested in music.",
+         "tr": "Müzikle ilgileniyorum.",
+         "why": "Kişinin duygusu -ed ile söylenir: interested."
+        },
+        {
+         "s": "This book is very interesting.",
+         "ok": true,
+         "tr": "Bu kitap çok ilginç.",
+         "why": "Şey ilgi çekiyorsa -ing: doğru."
+        }
+       ],
+       "fill": {
+        "q": "She is interested ___ learning Spanish.",
+        "a": "in",
+        "opts": [
+         "in",
+         "at",
+         "on"
+        ]
+       }
+      },
+      {
+       "en": "afraid of",
+       "tr": "-den korkmak",
+       "blocks": [
+        [
+         "My son",
+         "özne",
+         "c"
+        ],
+        [
+         "is afraid of",
+         "sıfat + edat",
+         "k"
+        ],
+        [
+         "dogs",
+         "korkulan şey",
+         "c"
+        ]
+       ],
+       "note": "Korkulan şeyden önce of gelir.",
+       "ex": [
+        {
+         "en": "Are you afraid of the dark?",
+         "tr": "Karanlıktan korkar mısın?"
+        },
+        {
+         "en": "I'm afraid of flying.",
+         "tr": "Uçmaktan korkarım."
+        }
+       ],
+       "tip": "Türkçedeki \"-den\" ekine bakıp from deme: afraid of (afraid from değil).",
+       "traps": [
+        {
+         "s": "She is afraid from spiders.",
+         "fix": "She is afraid of spiders.",
+         "tr": "Örümceklerden korkar.",
+         "why": "afraid'in edatı of'tur."
+        },
+        {
+         "s": "Don't be afraid of making mistakes.",
+         "ok": true,
+         "tr": "Hata yapmaktan korkma.",
+         "why": "afraid of + fiil-ing: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Many people are afraid ___ snakes.",
+        "a": "of",
+        "opts": [
+         "of",
+         "from",
+         "at"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "v7",
+     "title": "worry about · agree with · laugh at",
+     "unit": 24,
+     "patterns": [
+      {
+       "en": "worry about",
+       "tr": "-i dert etmek, için endişelenmek",
+       "blocks": [
+        [
+         "Don't",
+         "",
+         "c"
+        ],
+        [
+         "worry about",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "me",
+         "konu / kişi",
+         "c"
+        ]
+       ],
+       "note": "Endişelenilen şeyden önce about gelir.",
+       "ex": [
+        {
+         "en": "Don't worry about it.",
+         "tr": "Onu dert etme."
+        },
+        {
+         "en": "Mothers always worry about their children.",
+         "tr": "Anneler hep çocukları için endişelenir."
+        }
+       ],
+       "tip": "\"Endişeliyim\" = I'm worried (I'm worry değil).",
+       "traps": [
+        {
+         "s": "I'm worry about the exam.",
+         "fix": "I'm worried about the exam.",
+         "tr": "Sınav için endişeliyim.",
+         "why": "be ile sıfat hâli kullanılır: worried."
+        },
+        {
+         "s": "Don't worry about the money.",
+         "ok": true,
+         "tr": "Parayı dert etme.",
+         "why": "worry about + şey: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Stop worrying ___ small things.",
+        "a": "about",
+        "opts": [
+         "about",
+         "with",
+         "at"
+        ]
+       }
+      },
+      {
+       "en": "agree with",
+       "tr": "-e katılmak, ile aynı fikirde olmak",
+       "blocks": [
+        [
+         "I",
+         "özne",
+         "c"
+        ],
+        [
+         "agree with",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "you",
+         "kişi / fikir",
+         "c"
+        ]
+       ],
+       "note": "Birinin fikrine katılmak. agree bir fiildir, önüne be gelmez.",
+       "ex": [
+        {
+         "en": "I totally agree with you.",
+         "tr": "Sana tamamen katılıyorum."
+        },
+        {
+         "en": "She doesn't agree with me.",
+         "tr": "Bana katılmıyor."
+        }
+       ],
+       "tip": "\"Katılıyorum\" = I agree (I am agree değil). Olumsuzu: I don't agree.",
+       "traps": [
+        {
+         "s": "I am agree with you.",
+         "fix": "I agree with you.",
+         "tr": "Sana katılıyorum.",
+         "why": "agree fiildir; am kullanılmaz."
+        },
+        {
+         "s": "Do you agree with this idea?",
+         "ok": true,
+         "tr": "Bu fikre katılıyor musun?",
+         "why": "Soru do ile: doğru."
+        }
+       ],
+       "fill": {
+        "q": "I don't agree ___ him at all.",
+        "a": "with",
+        "opts": [
+         "with",
+         "to",
+         "about"
+        ]
+       }
+      },
+      {
+       "en": "laugh at",
+       "tr": "-e gülmek",
+       "blocks": [
+        [
+         "Everyone",
+         "özne",
+         "c"
+        ],
+        [
+         "laughed at",
+         "fiil + edat",
+         "k"
+        ],
+        [
+         "the joke",
+         "gülünen şey",
+         "c"
+        ]
+       ],
+       "note": "Bir şeye ya da birine gülmek. Kişi için kullanılırsa alay etmek anlamı da olabilir.",
+       "ex": [
+        {
+         "en": "We laughed at his funny story.",
+         "tr": "Komik hikayesine güldük."
+        },
+        {
+         "en": "Please don't laugh at me.",
+         "tr": "Lütfen bana gülme."
+        }
+       ],
+       "tip": "\"Bana gülme\" = Don't laugh at me (laugh me değil).",
+       "traps": [
+        {
+         "s": "Why are you laughing me?",
+         "fix": "Why are you laughing at me?",
+         "tr": "Neden bana gülüyorsun?",
+         "why": "Gülünen kişiden önce at gerekir."
+        },
+        {
+         "s": "The baby laughed a lot.",
+         "ok": true,
+         "tr": "Bebek çok güldü.",
+         "why": "Nesne yok, at gerekmez: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Nobody laughed ___ my joke.",
+        "a": "at",
+        "opts": [
+         "at",
+         "to",
+         "with"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal",
+   "title": "Phrasal verb",
+   "sub": "Fiil + küçük kelime = yeni anlam",
+   "icon": "rocket",
+   "hue": "orange",
+   "lessons": [
+    {
+     "id": "p1",
+     "title": "UP: get up · wake up · pick up",
+     "unit": 6,
+     "patterns": [
+      {
+       "en": "get up",
+       "tr": "kalkmak (yataktan)",
+       "blocks": [
+        [
+         "I",
+         "özne",
+         "c"
+        ],
+        [
+         "get up",
+         "fiil + up",
+         "k"
+        ],
+        [
+         "at seven",
+         "zaman",
+         "c"
+        ]
+       ],
+       "note": "up yukarı demektir: yataktan kalkıp ayağa dikilmek.",
+       "ex": [
+        {
+         "en": "What time do you get up?",
+         "tr": "Kaçta kalkarsın?"
+        },
+        {
+         "en": "I got up late today.",
+         "tr": "Bugün geç kalktım."
+        }
+       ],
+       "tip": "wake up = gözünü açmak, get up = yataktan çıkmak. Önce uyanır, sonra kalkarsın.",
+       "traps": [
+        {
+         "s": "I wake up at seven, but I get up at half past seven.",
+         "ok": true,
+         "tr": "Yedide uyanırım ama yedi buçukta kalkarım.",
+         "why": "Önce uyanmak, sonra kalkmak: doğru."
+        },
+        {
+         "s": "I get at seven every day.",
+         "fix": "I get up at seven every day.",
+         "tr": "Her gün yedide kalkarım.",
+         "why": "Kalkmak anlamı up ile gelir; get tek başına \"almak\" olur."
+        }
+       ],
+       "fill": {
+        "q": "On Sundays I get ___ at ten.",
+        "a": "up",
+        "opts": [
+         "up",
+         "on",
+         "out"
+        ]
+       }
+      },
+      {
+       "en": "wake up",
+       "tr": "uyanmak, uyandırmak",
+       "blocks": [
+        [
+         "Please",
+         "",
+         "c"
+        ],
+        [
+         "wake",
+         "fiil",
+         "k"
+        ],
+        [
+         "me",
+         "kişi",
+         "c"
+        ],
+        [
+         "up",
+         "",
+         "k"
+        ],
+        [
+         "at six",
+         "zaman",
+         "c"
+        ]
+       ],
+       "note": "Birini uyandırırken kişi araya girer: wake me up.",
+       "ex": [
+        {
+         "en": "I woke up at five this morning.",
+         "tr": "Bu sabah beşte uyandım."
+        },
+        {
+         "en": "Don't wake the baby up.",
+         "tr": "Bebeği uyandırma."
+        }
+       ],
+       "tip": "Kişi zamirse mutlaka araya girer: wake me up (wake up me değil).",
+       "traps": [
+        {
+         "s": "Can you wake up me tomorrow?",
+         "fix": "Can you wake me up tomorrow?",
+         "tr": "Yarın beni uyandırabilir misin?",
+         "why": "me, him, her gibi zamirler fiil ile up'ın arasına girer."
+        },
+        {
+         "s": "I woke up because of the noise.",
+         "ok": true,
+         "tr": "Gürültü yüzünden uyandım.",
+         "why": "Nesne yok: doğru."
+        }
+       ],
+       "fill": {
+        "q": "The alarm woke me ___.",
+        "a": "up",
+        "opts": [
+         "up",
+         "off",
+         "out"
+        ]
+       }
+      },
+      {
+       "en": "pick up",
+       "tr": "almak (yerden ya da birini arabayla)",
+       "blocks": [
+        [
+         "I'll",
+         "özne",
+         "c"
+        ],
+        [
+         "pick",
+         "fiil",
+         "k"
+        ],
+        [
+         "you",
+         "kişi",
+         "c"
+        ],
+        [
+         "up",
+         "",
+         "k"
+        ],
+        [
+         "at eight",
+         "zaman",
+         "c"
+        ]
+       ],
+       "note": "Yerden bir şey kaldırmak ya da birini bir yerden arabayla almak.",
+       "ex": [
+        {
+         "en": "Can you pick me up from the station?",
+         "tr": "Beni istasyondan alabilir misin?"
+        },
+        {
+         "en": "Pick up your toys, please.",
+         "tr": "Lütfen oyuncaklarını topla."
+        }
+       ],
+       "tip": "it, them gibi zamirler araya girer: pick it up (pick up it değil).",
+       "traps": [
+        {
+         "s": "Your phone is on the floor. Pick up it.",
+         "fix": "Your phone is on the floor. Pick it up.",
+         "tr": "Telefonun yerde. Onu al.",
+         "why": "it fiil ile up'ın arasına girer."
+        },
+        {
+         "s": "I pick up my daughter from school at three.",
+         "ok": true,
+         "tr": "Kızımı üçte okuldan alırım.",
+         "why": "İsim nesne up'tan sonra da gelebilir: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Who will pick the kids ___?",
+        "a": "up",
+        "opts": [
+         "up",
+         "on",
+         "back"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "title": "ON / OFF: turn on · turn off · put on",
+     "unit": 11,
+     "patterns": [
+      {
+       "en": "turn on",
+       "tr": "açmak (cihaz, ışık)",
+       "blocks": [
+        [
+         "Turn",
+         "fiil",
+         "k"
+        ],
+        [
+         "the light",
+         "cihaz",
+         "c"
+        ],
+        [
+         "on",
+         "",
+         "k"
+        ]
+       ],
+       "note": "on = çalışır durumda. Işığı, televizyonu, bilgisayarı açmak.",
+       "ex": [
+        {
+         "en": "Can you turn on the TV?",
+         "tr": "Televizyonu açar mısın?"
+        },
+        {
+         "en": "It's dark. Turn the light on.",
+         "tr": "Karanlık. Işığı aç."
+        }
+       ],
+       "tip": "Kapı ya da pencere için turn on değil open: \"Open the window.\"",
+       "traps": [
+        {
+         "s": "It's hot. Turn on the window.",
+         "fix": "It's hot. Open the window.",
+         "tr": "Sıcak. Pencereyi aç.",
+         "why": "Pencere, kapı gibi şeyler open ile açılır."
+        },
+        {
+         "s": "Turn on the heater, please.",
+         "ok": true,
+         "tr": "Lütfen ısıtıcıyı aç.",
+         "why": "Cihaz için turn on: doğru."
+        }
+       ],
+       "fill": {
+        "q": "I turned ___ the computer and checked my email.",
+        "a": "on",
+        "opts": [
+         "on",
+         "off",
+         "up"
+        ]
+       }
+      },
+      {
+       "en": "turn off",
+       "tr": "kapatmak (cihaz, ışık)",
+       "blocks": [
+        [
+         "Turn",
+         "fiil",
+         "k"
+        ],
+        [
+         "it",
+         "zamir",
+         "c"
+        ],
+        [
+         "off",
+         "",
+         "k"
+        ]
+       ],
+       "note": "off = çalışmıyor. Cihazı, ışığı, suyu kapatmak.",
+       "ex": [
+        {
+         "en": "Turn off your phone in the cinema.",
+         "tr": "Sinemada telefonunu kapat."
+        },
+        {
+         "en": "Did you turn the oven off?",
+         "tr": "Fırını kapattın mı?"
+        }
+       ],
+       "tip": "Kapıyı kapatmak close'dur; cihazı kapatmak turn off.",
+       "traps": [
+        {
+         "s": "The TV is loud. Turn off it.",
+         "fix": "The TV is loud. Turn it off.",
+         "tr": "Televizyon çok gürültülü. Kapat onu.",
+         "why": "it araya girer: turn it off."
+        },
+        {
+         "s": "Please close the door.",
+         "ok": true,
+         "tr": "Lütfen kapıyı kapat.",
+         "why": "Kapı için close: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Don't forget to turn ___ the lights.",
+        "a": "off",
+        "opts": [
+         "off",
+         "on",
+         "up"
+        ]
+       }
+      },
+      {
+       "en": "put on",
+       "tr": "giymek, takmak",
+       "blocks": [
+        [
+         "Put",
+         "fiil",
+         "k"
+        ],
+        [
+         "your coat",
+         "giysi",
+         "c"
+        ],
+        [
+         "on",
+         "",
+         "k"
+        ]
+       ],
+       "note": "Bir giysiyi üstüne geçirmek (eylem). Giymiş olma hâli wear'dır.",
+       "ex": [
+        {
+         "en": "Put on your shoes, we're leaving.",
+         "tr": "Ayakkabılarını giy, çıkıyoruz."
+        },
+        {
+         "en": "She put her glasses on.",
+         "tr": "Gözlüğünü taktı."
+        }
+       ],
+       "tip": "put on = giyme anı; wear = üzerinde olması: \"She is wearing a red dress.\"",
+       "traps": [
+        {
+         "s": "She is putting on a red dress at the party.",
+         "fix": "She is wearing a red dress at the party.",
+         "tr": "Partide kırmızı bir elbise giyiyor.",
+         "why": "Üzerinde olma hâli wear ile söylenir."
+        },
+        {
+         "s": "It's cold. Put on a jacket.",
+         "ok": true,
+         "tr": "Hava soğuk. Bir ceket giy.",
+         "why": "Giyme eylemi: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Put ___ your hat, it's snowing.",
+        "a": "on",
+        "opts": [
+         "on",
+         "off",
+         "out"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "title": "take off · try on · get on / off",
+     "unit": 12,
+     "patterns": [
+      {
+       "en": "take off",
+       "tr": "çıkarmak (giysi); kalkmak (uçak)",
+       "blocks": [
+        [
+         "Take",
+         "fiil",
+         "k"
+        ],
+        [
+         "your shoes",
+         "giysi",
+         "c"
+        ],
+        [
+         "off",
+         "",
+         "k"
+        ]
+       ],
+       "note": "put on'un tersi: giysiyi çıkarmak. Uçak için havalanmak.",
+       "ex": [
+        {
+         "en": "Please take off your shoes.",
+         "tr": "Lütfen ayakkabılarını çıkar."
+        },
+        {
+         "en": "The plane took off at noon.",
+         "tr": "Uçak öğlen kalktı."
+        }
+       ],
+       "tip": "Uçak kalkar = take off; iner = land.",
+       "traps": [
+        {
+         "s": "Take out your shoes before you come in.",
+         "fix": "Take off your shoes before you come in.",
+         "tr": "İçeri girmeden önce ayakkabılarını çıkar.",
+         "why": "Giysi çıkarmak take off; take out bir şeyi içinden çıkarmaktır."
+        },
+        {
+         "s": "Our plane takes off at nine.",
+         "ok": true,
+         "tr": "Uçağımız dokuzda kalkıyor.",
+         "why": "Uçak için take off: doğru."
+        }
+       ],
+       "fill": {
+        "q": "He took ___ his jacket because it was hot.",
+        "a": "off",
+        "opts": [
+         "off",
+         "on",
+         "out"
+        ]
+       }
+      },
+      {
+       "en": "try on",
+       "tr": "denemek (giysi)",
+       "blocks": [
+        [
+         "Can I",
+         "",
+         "c"
+        ],
+        [
+         "try",
+         "fiil",
+         "k"
+        ],
+        [
+         "this",
+         "giysi",
+         "c"
+        ],
+        [
+         "on",
+         "",
+         "k"
+        ],
+        [
+         "?",
+         "",
+         "x"
+        ]
+       ],
+       "note": "Mağazada bir giysiyi üzerine olup olmadığını görmek için giymek.",
+       "ex": [
+        {
+         "en": "Can I try these jeans on?",
+         "tr": "Bu kotu deneyebilir miyim?"
+        },
+        {
+         "en": "I tried on three dresses.",
+         "tr": "Üç elbise denedim."
+        }
+       ],
+       "tip": "try tek başına \"denemek, çabalamak\"tır; giysi için try on gerekir.",
+       "traps": [
+        {
+         "s": "Can I try this jacket?",
+         "fix": "Can I try this jacket on?",
+         "tr": "Bu ceketi deneyebilir miyim?",
+         "why": "Giysi denemek try on'dur."
+        },
+        {
+         "s": "Where can I try them on?",
+         "ok": true,
+         "tr": "Onları nerede deneyebilirim?",
+         "why": "them araya girer: doğru."
+        }
+       ],
+       "fill": {
+        "q": "You should try it ___ before you buy it.",
+        "a": "on",
+        "opts": [
+         "on",
+         "off",
+         "up"
+        ]
+       }
+      },
+      {
+       "en": "get on / get off",
+       "tr": "binmek / inmek (otobüs, tren)",
+       "blocks": [
+        [
+         "Get",
+         "fiil",
+         "k"
+        ],
+        [
+         "off",
+         "",
+         "k"
+        ],
+        [
+         "the bus",
+         "araç",
+         "c"
+        ],
+        [
+         "here",
+         "",
+         "c"
+        ]
+       ],
+       "note": "Otobüs, tren, uçak, bisiklet için on/off; araba ve taksi için in/out of.",
+       "ex": [
+        {
+         "en": "Get off at the next stop.",
+         "tr": "Bir sonraki durakta in."
+        },
+        {
+         "en": "We got on the train in Ankara.",
+         "tr": "Trene Ankara'da bindik."
+        }
+       ],
+       "tip": "Arabaya binmek get in the car, inmek get out of the car.",
+       "traps": [
+        {
+         "s": "He got on the taxi.",
+         "fix": "He got in the taxi.",
+         "tr": "Taksiye bindi.",
+         "why": "Taksi ve araba için get in kullanılır."
+        },
+        {
+         "s": "Let's get off the bus here.",
+         "ok": true,
+         "tr": "Otobüsten burada inelim.",
+         "why": "Otobüs için get off: doğru."
+        }
+       ],
+       "fill": {
+        "q": "I get ___ the metro at Taksim every morning.",
+        "a": "off",
+        "opts": [
+         "off",
+         "out",
+         "up"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "OUT: go out · find out · run out of",
+     "unit": 13,
+     "patterns": [
+      {
+       "en": "go out",
+       "tr": "dışarı çıkmak, gezmeye çıkmak",
+       "blocks": [
+        [
+         "Let's",
+         "",
+         "c"
+        ],
+        [
+         "go out",
+         "fiil + out",
+         "k"
+        ],
+        [
+         "tonight",
+         "zaman",
+         "c"
+        ]
+       ],
+       "note": "Evden çıkıp eğlenmeye, yemeğe gitmek.",
+       "ex": [
+        {
+         "en": "Do you want to go out for dinner?",
+         "tr": "Akşam yemeğine çıkmak ister misin?"
+        },
+        {
+         "en": "We don't go out much.",
+         "tr": "Pek dışarı çıkmayız."
+        }
+       ],
+       "tip": "\"Dışarı çıktım\" = I went out (I went outside da olur ama eğlence anlamı yoktur).",
+       "traps": [
+        {
+         "s": "Let's go out to eat tonight.",
+         "ok": true,
+         "tr": "Bu akşam yemeğe çıkalım.",
+         "why": "go out + to + fiil: doğru."
+        },
+        {
+         "s": "Yesterday we outed with friends.",
+         "fix": "Yesterday we went out with friends.",
+         "tr": "Dün arkadaşlarla dışarı çıktık.",
+         "why": "out fiil olmaz; geçmiş zaman go'dan gelir: went out."
+        }
+       ],
+       "fill": {
+        "q": "We usually go ___ on Friday nights.",
+        "a": "out",
+        "opts": [
+         "out",
+         "off",
+         "up"
+        ]
+       }
+      },
+      {
+       "en": "find out",
+       "tr": "öğrenmek, ortaya çıkarmak",
+       "blocks": [
+        [
+         "I",
+         "özne",
+         "c"
+        ],
+        [
+         "found out",
+         "fiil + out",
+         "k"
+        ],
+        [
+         "the truth",
+         "bilgi",
+         "c"
+        ]
+       ],
+       "note": "Önceden bilmediğin bir bilgiyi öğrenmek, keşfetmek.",
+       "ex": [
+        {
+         "en": "Can you find out the time of the train?",
+         "tr": "Trenin saatini öğrenebilir misin?"
+        },
+        {
+         "en": "She found out about the party.",
+         "tr": "Partiyi öğrendi."
+        }
+       ],
+       "tip": "Ders çalışarak öğrenmek learn; bir bilgiyi öğrenmek find out.",
+       "traps": [
+        {
+         "s": "I found out that the shop was closed.",
+         "ok": true,
+         "tr": "Dükkanın kapalı olduğunu öğrendim.",
+         "why": "Yeni bir bilgiyi öğrenmek: find out doğru."
+        },
+        {
+         "s": "I want to find out English.",
+         "fix": "I want to learn English.",
+         "tr": "İngilizce öğrenmek istiyorum.",
+         "why": "Ders ya da beceri öğrenmek learn'dür; find out bir bilgiyi öğrenmektir."
+        }
+       ],
+       "fill": {
+        "q": "How did you find ___ my address?",
+        "a": "out",
+        "opts": [
+         "out",
+         "up",
+         "off"
+        ]
+       }
+      },
+      {
+       "en": "run out of",
+       "tr": "-i bitmek, tükenmek",
+       "blocks": [
+        [
+         "We've",
+         "özne",
+         "c"
+        ],
+        [
+         "run out of",
+         "fiil + out of",
+         "k"
+        ],
+        [
+         "milk",
+         "biten şey",
+         "c"
+        ]
+       ],
+       "note": "Bir şey tükendiğinde kullanılır. Özne kişi olur, biten şey of'tan sonra gelir.",
+       "ex": [
+        {
+         "en": "We ran out of bread.",
+         "tr": "Ekmeğimiz bitti."
+        },
+        {
+         "en": "My phone is running out of battery.",
+         "tr": "Telefonumun şarjı bitiyor."
+        }
+       ],
+       "tip": "Türkçede \"ekmek bitti\" deriz; İngilizcede \"biz ekmeği bitirdik\" gibi kurulur: We ran out of bread.",
+       "traps": [
+        {
+         "s": "We ran out the coffee.",
+         "fix": "We ran out of coffee.",
+         "tr": "Kahvemiz bitti.",
+         "why": "Biten şeyden önce of gerekir."
+        },
+        {
+         "s": "I'm running out of time.",
+         "ok": true,
+         "tr": "Vaktim azalıyor.",
+         "why": "run out of + şey: doğru."
+        }
+       ],
+       "fill": {
+        "q": "The car stopped. We ran out ___ petrol.",
+        "a": "of",
+        "opts": [
+         "of",
+         "for",
+         "from"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "title": "BACK: come back · call back · give back",
+     "unit": 17,
+     "patterns": [
+      {
+       "en": "come back",
+       "tr": "geri gelmek, dönmek",
+       "blocks": [
+        [
+         "I'll",
+         "özne",
+         "c"
+        ],
+        [
+         "come back",
+         "fiil + back",
+         "k"
+        ],
+        [
+         "at five",
+         "zaman",
+         "c"
+        ]
+       ],
+       "note": "back = geri. Bir yere tekrar dönmek.",
+       "ex": [
+        {
+         "en": "When will you come back?",
+         "tr": "Ne zaman döneceksin?"
+        },
+        {
+         "en": "He came back from Germany last week.",
+         "tr": "Geçen hafta Almanya'dan döndü."
+        }
+       ],
+       "tip": "Eve dönmek: come back home ya da get back home. \"return back\" yanlış; return zaten geri demektir.",
+       "traps": [
+        {
+         "s": "I will return back tomorrow.",
+         "fix": "I will come back tomorrow.",
+         "tr": "Yarın döneceğim.",
+         "why": "return zaten \"geri dönmek\"tir; back eklenmez."
+        },
+        {
+         "s": "Come back soon!",
+         "ok": true,
+         "tr": "Yine bekleriz! (Çabuk dön!)",
+         "why": "come back: doğru."
+        }
+       ],
+       "fill": {
+        "q": "She went out and came ___ an hour later.",
+        "a": "back",
+        "opts": [
+         "back",
+         "out",
+         "up"
+        ]
+       }
+      },
+      {
+       "en": "call back",
+       "tr": "geri aramak",
+       "blocks": [
+        [
+         "Can you",
+         "",
+         "c"
+        ],
+        [
+         "call",
+         "fiil",
+         "k"
+        ],
+        [
+         "me",
+         "kişi",
+         "c"
+        ],
+        [
+         "back",
+         "",
+         "k"
+        ],
+        [
+         "?",
+         "",
+         "x"
+        ]
+       ],
+       "note": "Seni arayan birini sonradan tekrar aramak.",
+       "ex": [
+        {
+         "en": "I'm busy. Can I call you back?",
+         "tr": "Meşgulüm. Seni sonra arayabilir miyim?"
+        },
+        {
+         "en": "He didn't call me back.",
+         "tr": "Beni geri aramadı."
+        }
+       ],
+       "tip": "Kişi araya girer: call me back (call back me değil).",
+       "traps": [
+        {
+         "s": "Please call back me later.",
+         "fix": "Please call me back later.",
+         "tr": "Lütfen beni sonra geri ara.",
+         "why": "me fiil ile back'in arasına girer."
+        },
+        {
+         "s": "I'll call her back in ten minutes.",
+         "ok": true,
+         "tr": "Onu on dakika sonra geri ararım.",
+         "why": "Zamir araya girmiş: doğru."
+        }
+       ],
+       "fill": {
+        "q": "She's in a meeting. She'll call you ___.",
+        "a": "back",
+        "opts": [
+         "back",
+         "up",
+         "off"
+        ]
+       }
+      },
+      {
+       "en": "give back",
+       "tr": "geri vermek",
+       "blocks": [
+        [
+         "Give",
+         "fiil",
+         "k"
+        ],
+        [
+         "it",
+         "zamir",
+         "c"
+        ],
+        [
+         "back",
+         "",
+         "k"
+        ],
+        [
+         "to me",
+         "kime",
+         "c"
+        ]
+       ],
+       "note": "Aldığın bir şeyi sahibine iade etmek.",
+       "ex": [
+        {
+         "en": "I'll give your book back tomorrow.",
+         "tr": "Kitabını yarın geri veririm."
+        },
+        {
+         "en": "Give me back my pen!",
+         "tr": "Kalemimi geri ver!"
+        }
+       ],
+       "tip": "it/them araya girer: give it back (give back it değil).",
+       "traps": [
+        {
+         "s": "That's my phone. Give back it!",
+         "fix": "That's my phone. Give it back!",
+         "tr": "O benim telefonum. Geri ver!",
+         "why": "it araya girer: give it back."
+        },
+        {
+         "s": "Did you give the money back?",
+         "ok": true,
+         "tr": "Parayı geri verdin mi?",
+         "why": "İsim nesne araya girebilir: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Can you give me my keys ___?",
+        "a": "back",
+        "opts": [
+         "back",
+         "out",
+         "on"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "title": "sit down · slow down · give up",
+     "unit": 20,
+     "patterns": [
+      {
+       "en": "sit down",
+       "tr": "oturmak (ayaktan)",
+       "blocks": [
+        [
+         "Please",
+         "",
+         "c"
+        ],
+        [
+         "sit down",
+         "fiil + down",
+         "k"
+        ]
+       ],
+       "note": "down = aşağı. Ayaktan oturur duruma geçmek.",
+       "ex": [
+        {
+         "en": "Please sit down and wait.",
+         "tr": "Lütfen oturup bekleyin."
+        },
+        {
+         "en": "Can I sit down here?",
+         "tr": "Buraya oturabilir miyim?"
+        }
+       ],
+       "tip": "Ayağa kalkmak stand up. Bir yerde yaşamak \"oturmak\" ise live: \"I live in Izmir.\"",
+       "traps": [
+        {
+         "s": "I sit in Izmir with my family.",
+         "fix": "I live in Izmir with my family.",
+         "tr": "Ailemle İzmir'de oturuyorum.",
+         "why": "Bir yerde ikamet etmek live ile söylenir."
+        },
+        {
+         "s": "Sit down, please. The doctor is coming.",
+         "ok": true,
+         "tr": "Oturun lütfen. Doktor geliyor.",
+         "why": "Ayaktan oturmak: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Come in and sit ___.",
+        "a": "down",
+        "opts": [
+         "down",
+         "up",
+         "off"
+        ]
+       }
+      },
+      {
+       "en": "slow down",
+       "tr": "yavaşlamak",
+       "blocks": [
+        [
+         "Slow down",
+         "fiil + down",
+         "k"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "please",
+         "",
+         "c"
+        ]
+       ],
+       "note": "Hızı azaltmak; konuşurken de kullanılır.",
+       "ex": [
+        {
+         "en": "Slow down! You're driving too fast.",
+         "tr": "Yavaşla! Çok hızlı sürüyorsun."
+        },
+        {
+         "en": "Can you slow down a little? I don't understand.",
+         "tr": "Biraz yavaşlar mısın? Anlamıyorum."
+        }
+       ],
+       "tip": "Konuşmada \"Daha yavaş konuşur musunuz?\" = Could you speak more slowly? ya da Can you slow down?",
+       "traps": [
+        {
+         "s": "Can you speak more slow?",
+         "fix": "Can you speak more slowly?",
+         "tr": "Daha yavaş konuşabilir misin?",
+         "why": "Fiili niteleyen kelime -ly alır: slowly."
+        },
+        {
+         "s": "The bus slowed down near the school.",
+         "ok": true,
+         "tr": "Otobüs okulun yakınında yavaşladı.",
+         "why": "slow down geçmiş zaman: doğru."
+        }
+       ],
+       "fill": {
+        "q": "You're walking too fast. Slow ___!",
+        "a": "down",
+        "opts": [
+         "down",
+         "up",
+         "out"
+        ]
+       }
+      },
+      {
+       "en": "give up",
+       "tr": "vazgeçmek, bırakmak",
+       "blocks": [
+        [
+         "Don't",
+         "",
+         "c"
+        ],
+        [
+         "give up",
+         "fiil + up",
+         "k"
+        ],
+        [
+         "smoking",
+         "fiil-ing",
+         "c"
+        ]
+       ],
+       "note": "Bir şeyi bırakmak ya da denemeyi bırakmak. Arkasından fiil gelirse -ing alır.",
+       "ex": [
+        {
+         "en": "Never give up!",
+         "tr": "Asla vazgeçme!"
+        },
+        {
+         "en": "My father gave up smoking last year.",
+         "tr": "Babam geçen yıl sigarayı bıraktı."
+        }
+       ],
+       "tip": "give up + -ing: give up eating sugar (give up to eat değil).",
+       "traps": [
+        {
+         "s": "I want to give up to drink coffee.",
+         "fix": "I want to give up drinking coffee.",
+         "tr": "Kahve içmeyi bırakmak istiyorum.",
+         "why": "give up'tan sonra fiil -ing alır."
+        },
+        {
+         "s": "It was hard, but she didn't give up.",
+         "ok": true,
+         "tr": "Zordu ama vazgeçmedi.",
+         "why": "Nesnesiz give up: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Learning English is hard, but don't give ___.",
+        "a": "up",
+        "opts": [
+         "up",
+         "down",
+         "back"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "title": "look up · fill in · hurry up",
+     "unit": 26,
+     "patterns": [
+      {
+       "en": "look up",
+       "tr": "(sözlükte, internette) bakmak",
+       "blocks": [
+        [
+         "Look",
+         "fiil",
+         "k"
+        ],
+        [
+         "the word",
+         "aranan bilgi",
+         "c"
+        ],
+        [
+         "up",
+         "",
+         "k"
+        ],
+        [
+         "in a dictionary",
+         "nerede",
+         "c"
+        ]
+       ],
+       "note": "Bir bilgiyi kaynakta aramak.",
+       "ex": [
+        {
+         "en": "I looked up the word on my phone.",
+         "tr": "Kelimeye telefonumdan baktım."
+        },
+        {
+         "en": "If you don't know it, look it up.",
+         "tr": "Bilmiyorsan, bak."
+        }
+       ],
+       "tip": "it araya girer: look it up.",
+       "traps": [
+        {
+         "s": "I don't know this word. I'll look up it.",
+         "fix": "I don't know this word. I'll look it up.",
+         "tr": "Bu kelimeyi bilmiyorum. Bakacağım.",
+         "why": "it araya girer: look it up."
+        },
+        {
+         "s": "Let's look up the opening times.",
+         "ok": true,
+         "tr": "Açılış saatlerine bakalım.",
+         "why": "İsim nesne up'tan sonra: doğru."
+        }
+       ],
+       "fill": {
+        "q": "I don't know his number. I'll look it ___.",
+        "a": "up",
+        "opts": [
+         "up",
+         "on",
+         "for"
+        ]
+       }
+      },
+      {
+       "en": "fill in",
+       "tr": "(form) doldurmak",
+       "blocks": [
+        [
+         "Please",
+         "",
+         "c"
+        ],
+        [
+         "fill in",
+         "fiil + in",
+         "k"
+        ],
+        [
+         "this form",
+         "belge",
+         "c"
+        ]
+       ],
+       "note": "Bir formdaki boşlukları yazarak doldurmak.",
+       "ex": [
+        {
+         "en": "Fill in your name and address.",
+         "tr": "Adını ve adresini yaz."
+        },
+        {
+         "en": "I filled in the form at the hotel.",
+         "tr": "Otelde formu doldurdum."
+        }
+       ],
+       "tip": "Bardağı, depoyu doldurmak fill (up); formu doldurmak fill in.",
+       "traps": [
+        {
+         "s": "Can you fill this form?",
+         "fix": "Can you fill in this form?",
+         "tr": "Bu formu doldurabilir misin?",
+         "why": "Form doldurmak fill in'dir."
+        },
+        {
+         "s": "Please fill in the blanks.",
+         "ok": true,
+         "tr": "Lütfen boşlukları doldurun.",
+         "why": "Boşluk doldurmak fill in: doğru."
+        }
+       ],
+       "fill": {
+        "q": "You have to fill ___ this card at passport control.",
+        "a": "in",
+        "opts": [
+         "in",
+         "up",
+         "out"
+        ]
+       }
+      },
+      {
+       "en": "hurry up",
+       "tr": "acele etmek",
+       "blocks": [
+        [
+         "Hurry up",
+         "fiil + up",
+         "k"
+        ],
+        [
+         ",",
+         "",
+         "x"
+        ],
+        [
+         "we're late",
+         "sebep",
+         "c"
+        ]
+       ],
+       "note": "Birine acele etmesini söylemek.",
+       "ex": [
+        {
+         "en": "Hurry up! The film is starting.",
+         "tr": "Acele et! Film başlıyor."
+        },
+        {
+         "en": "Tell them to hurry up.",
+         "tr": "Onlara acele etmelerini söyle."
+        }
+       ],
+       "tip": "\"Acelem var\" = I'm in a hurry (I'm hurry değil).",
+       "traps": [
+        {
+         "s": "Sorry, I'm hurry.",
+         "fix": "Sorry, I'm in a hurry.",
+         "tr": "Kusura bakma, acelem var.",
+         "why": "Acelesi olmak be in a hurry ile söylenir."
+        },
+        {
+         "s": "Hurry up, the shop closes at six.",
+         "ok": true,
+         "tr": "Acele et, dükkan altıda kapanıyor.",
+         "why": "Emir cümlesi hurry up: doğru."
+        }
+       ],
+       "fill": {
+        "q": "Hurry ___ or we'll miss the train.",
+        "a": "up",
+        "opts": [
+         "up",
+         "down",
+         "out"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
