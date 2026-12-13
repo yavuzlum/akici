@@ -7,11 +7,12 @@ import * as L from "./lesson.js";
 import * as AI from "./ai.js";
 import corpus from "./data/corpus.js";
 
-const APP_VERSION = "1.4.2";
+const APP_VERSION = "1.5.0";
 let units = [];
 let yapilar = { parts: [] };
+let temeller = { parts: [] };
 let tab = "today";
-let unitsView = "units"; // Dersler tab: "units" | "yapi"
+let unitsView = "units"; // Dersler tab: "units" | "yapi" | "temel"
 
 const TABS = [
   ["today", "home", "Bugün"],
@@ -31,7 +32,9 @@ async function boot() {
   $("#sprite").innerHTML = await (await fetch("icons/sprite.svg")).text();
   units = await (await fetch("js/data/units.json")).json();
   yapilar = await (await fetch("js/data/patterns.json")).json();
-  L.setData({ units, corpus });
+  temeller = await (await fetch("js/data/temeller.json")).json();
+  const freq = await (await fetch("js/data/freq.json")).json();
+  L.setData({ units, corpus, yapilar, temeller, freq });
   setRetention(store.state().settings.retention);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.applyTheme(store.state().settings.theme));
   registerSW();
@@ -90,10 +93,11 @@ function weekDots() {
     return `<div>${l}<span class="dot ${on ? "on" : isToday ? "today" : ""}">${on ? icon("check") : ""}</span></div>`;
   }).join("");
 }
-// "Kalıcı öğrenildi" strip: words + phrases + Yapılar patterns.
+// "Kalıcı öğrenildi" strip: words + phrases + Yapılar patterns + Temeller cards.
 function masteryCard() {
   const total = units.reduce((a, u) => a + u.words.length + u.phrases.length, 0)
-    + yapilar.parts.reduce((a, p) => a + p.lessons.reduce((b, l) => b + l.patterns.length, 0), 0);
+    + yapilar.parts.reduce((a, p) => a + p.lessons.reduce((b, l) => b + l.patterns.length, 0), 0)
+    + temeller.parts.reduce((a, p) => a + p.lessons.reduce((b, l) => b + l.cards.length, 0), 0);
   const m = store.mastered();
   const goal = [10, 25, 50].find((g) => g > m.count) || (Math.floor(m.count / 50) + 1) * 50;
   return `<div class="card">
@@ -178,13 +182,29 @@ function todayScreen() {
   const min = store.minutesToday();
   const goal = st.profile.goal;
   const d = store.day();
-  const reviewedToday = d.reviews > 0 && due === 0;
-  const lessonToday = d.lessons > 0;
   const spokeToday = st.speak.some((s) => today(new Date(s.t)) === today());
   const p = phraseOfDay();
   const rs = resumeOf(u, li);
+  const weak = L.weakCount();
+  const nt = nextTemel();
+  const freqReady = L.frequentReady();
   const name = st.profile.name ? `, ${esc(st.profile.name)}` : "";
-  const item = (done, cur, text) => `<div class="plan-item ${done ? "done" : ""}">${icon(done ? "circle-check" : cur ? "circle-dot" : "circle")}<span>${text}</span></div>`;
+  // Order: what is due, what you got wrong, something new, a basic, then the most useful things again out loud.
+  const plan = [
+    { done: due === 0, text: due ? `Tekrar · ${due} kart` : "Tekrar · bekleyen kart yok", btn: "Tekrarla başla", go: () => startReview() },
+    { done: !!d.weak || weak === 0, text: !weak ? "Zayıf noktalar · bekleyen hata yok" : d.weak ? `Zayıf noktalar · bugün yapıldı, ${weak} hata sonra` : `Zayıf noktalar · ${weak} hata bekliyor`, btn: "Zayıf noktalara geç", go: startWeak },
+    store.unitProgress(u.id) === 4
+      ? { done: true, text: "Tüm ünite dersleri bitti" }
+      : { done: !!d.unit, text: `${rs ? `Yarım ders · %${resumePct(rs)}` : "Yeni ders"} · ${esc(u.title)}: ${LESSONS[li][0]}`, btn: "Derse devam et", go: () => startLesson(u, li) },
+    nt
+      ? { done: !!d.temel, text: `Temel ders · ${esc(nt.lesson.title)}`, btn: "Temel derse geç", go: () => startTemel(nt.part, nt.lesson) }
+      : { done: true, text: "Temeller · hepsi bitti" },
+    freqReady
+      ? { done: !!d.freq, text: "Günün tekrarı · en sık kullanılan kalıplar, sesli", btn: "Günün tekrarına geç", go: startFrequent }
+      : { done: spokeToday, text: "Konuşma · rol yapma veya gölgeleme", btn: "Konuşmaya geç", go: () => show("speak") },
+  ];
+  const cur = plan.find((x) => !x.done);
+  const item = (x) => `<div class="plan-item ${x.done ? "done" : ""}">${icon(x.done ? "circle-check" : x === cur ? "circle-dot" : "circle")}<span>${x.text}</span></div>`;
   screen(`
     <div class="row between">
       <div><div class="sub">${new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</div>
@@ -195,14 +215,8 @@ function todayScreen() {
     <div class="card hero" style="display:flex;flex-direction:column;gap:6px">
       <div class="row between"><span style="opacity:.85;font-size:14px;font-weight:600">Bugünkü plan · ${goal} dk</span><span style="opacity:.85;font-size:14px">${min}/${goal} dk</span></div>
       <div class="bar"><i style="width:${Math.min(100, (min / goal) * 100)}%"></i></div>
-      <div style="margin-top:6px">
-        ${item(reviewedToday || due === 0, due > 0, due ? `Tekrar · ${due} kart` : "Tekrar · bekleyen kart yok")}
-        ${store.unitProgress(u.id) === 4
-          ? item(lessonToday, !lessonToday && !due, "Tüm dersler bitti · bir üniteyi tekrar et")
-          : item(lessonToday, !lessonToday && !due, `${rs ? `Yarım ders · %${resumePct(rs)}` : "Yeni ders"} · ${esc(u.title)}: ${LESSONS[li][0]}`)}
-        ${item(spokeToday, lessonToday && !spokeToday, "Konuşma · rol yapma veya gölgeleme")}
-      </div>
-      <button class="btn white" data-act="go" style="margin-top:6px">${due && !reviewedToday ? "Tekrarla başla" : lessonToday && !spokeToday ? "Konuşmaya geç" : "Derse devam et"}</button>
+      <div style="margin-top:6px">${plan.map(item).join("")}</div>
+      <button class="btn white" data-act="go" style="margin-top:6px">${cur ? cur.btn : freqReady ? "Bugün tamam · bir tur daha tekrar" : "Bugün tamam · Dersler"}</button>
     </div>
     <div class="grid2">
       <button class="card tap" data-act="review" style="text-align:left">
@@ -218,9 +232,9 @@ function todayScreen() {
     </button>
   `, {
     go() {
-      if (due && !reviewedToday) startReview();
-      else if (lessonToday && !spokeToday) show("speak");
-      else startLesson(u, li);
+      if (cur) cur.go();
+      else if (freqReady) startFrequent();
+      else show("units");
     },
     review: () => show("review"),
     speakTab: () => show("speak"),
@@ -228,14 +242,59 @@ function todayScreen() {
   });
 }
 
+// Next Temeller lesson for the daily plan: sounds, A1 basics and transforms take turns; locked ones wait.
+function nextTemel() {
+  const streams = temeller.parts.map((part) => part.lessons.map((lesson) => ({ part, lesson })));
+  const longest = Math.max(...streams.map((s) => s.length));
+  for (let k = 0; k < longest; k++) {
+    for (const s of streams) {
+      const x = s[k];
+      if (x && !store.temelDone(x.lesson.id) && store.unitUnlocked(units, x.lesson.unit)) return x;
+    }
+  }
+  return null;
+}
+
+function startWeak() {
+  const steps = L.buildWeak();
+  if (!steps.length) return toast("Bekleyen hata yok");
+  L.runSession({
+    steps,
+    label: "Zayıf noktalar",
+    onExit: refresh,
+    onFinish() {
+      store.markDay("weak");
+      const left = L.weakCount();
+      return { title: "Zayıf noktalar tamam", subtitle: left ? "Bildiklerin listeden düştü, kalanlar yarın yine gelecek" : "Hata listen temizlendi", newItems: left, newLabel: "kalan hata", onClose: refresh };
+    },
+  });
+}
+
+function startFrequent() {
+  const { steps, items } = L.buildFrequent();
+  if (!steps.length) return toast("Önce birkaç ders bitir");
+  L.runSession({
+    steps,
+    label: "Günün tekrarı",
+    onExit: refresh,
+    onFinish() {
+      store.markSeen(items);
+      store.markDay("freq");
+      return { title: "Günün tekrarı tamam", subtitle: "En çok kullanılanlar sesli tekrar edildi", newItems: items.length, newLabel: "kalıp ve kelime", onClose: refresh };
+    },
+  });
+}
+
 function unitsSeg() {
   return `<div class="seg"><button class="${unitsView === "units" ? "on" : ""}" data-act="view" data-v="units">Üniteler</button>
-    <button class="${unitsView === "yapi" ? "on" : ""}" data-act="view" data-v="yapi">Yapılar</button></div>`;
+    <button class="${unitsView === "yapi" ? "on" : ""}" data-act="view" data-v="yapi">Yapılar</button>
+    <button class="${unitsView === "temel" ? "on" : ""}" data-act="view" data-v="temel">Temeller</button></div>`;
 }
 const setView = (el) => { play("tap"); unitsView = el.dataset.v; refresh(); };
 
 function unitsScreen() {
   if (unitsView === "yapi") return yapiScreen();
+  if (unitsView === "temel") return temelScreen();
   const done = units.reduce((a, u) => a + store.unitProgress(u.id), 0);
   const pct = Math.round((done / (units.length * 4)) * 100);
   const cur = currentUnit();
@@ -311,6 +370,79 @@ function startYapi(part, lesson) {
   });
 }
 
+// ---------- Temeller (sounds, A1 basics, sentence transforms) + reminder quizzes ----------
+// misses that still point at a question in the data
+function missCount() {
+  return L.temelQuizPool(temeller.parts).filter((p) => p.miss).length;
+}
+
+function temelScreen() {
+  const all = temeller.parts.flatMap((p) => p.lessons);
+  const done = all.filter((l) => store.temelDone(l.id)).length;
+  const miss = missCount();
+  screen(`
+    <div class="title">Dersler</div>
+    ${unitsSeg()}
+    <div class="card"><div class="row between small" style="font-weight:700"><span style="color:var(--pri)">Sesler, A1 temelleri, dönüştürme</span><span class="muted">${done}/${all.length} ders</span></div>
+      <div class="bar" style="margin-top:8px"><i style="width:${(done / all.length) * 100}%"></i></div>
+      <div class="sub" style="margin-top:8px">Her ders kural, bol alıştırma ve sonda bir tekrar turu. Yanlış yaptıkların hatırlanır ve quizlerde yeniden sorulur.</div></div>
+    ${done ? `<button class="card tap row" data-act="quiz" style="text-align:left">
+      <div class="ic ${miss ? "h-rose" : "h-green"}">${icon(miss ? "bolt" : "target")}</div>
+      <div class="grow"><div style="font-weight:700">${miss ? "Hatırlatma quizi" : "Kısa quiz"}</div>
+        <div class="sub">${miss ? `Kaçırdığın ${miss} soru önce gelir · 8 soru` : "Bitirdiğin derslerden karışık 8 soru"}</div></div>
+      ${icon("chevron-right")}</button>` : ""}
+    ${temeller.parts.map((part) => `
+      <div class="sec-title row" style="gap:8px"><span class="ic h-${part.hue}" style="width:30px;height:30px;font-size:16px">${icon(part.icon)}</span>${esc(part.title)}
+        <span class="sub" style="font-weight:500">· ${esc(part.sub)}</span></div>
+      <div class="card" style="padding:4px 14px">
+        ${part.lessons.map((l, k) => {
+          const d = store.temelDone(l.id);
+          const open = store.unitUnlocked(units, l.unit);
+          return `<button class="lesson-row ${open ? "" : "locked"}" data-act="tlesson" data-id="${l.id}" style="width:100%;text-align:left">
+            <span class="num ${d ? "done" : ""}">${d ? icon("check") : k + 1}</span>
+            <span class="grow"><b style="font-weight:700">${esc(l.title)}</b><br><span class="sub">${open ? (d ? "Tamamlandı · tekrar et" : esc(l.sub)) : `Ünite ${l.unit} açılınca`}</span></span>
+            ${open ? icon("chevron-right") : icon("lock")}</button>`;
+        }).join("")}
+      </div>`).join("")}
+  `, {
+    view: setView,
+    quiz: () => startTemelQuiz(),
+    tlesson(el) {
+      const part = temeller.parts.find((p) => p.lessons.some((l) => l.id === el.dataset.id));
+      const lesson = part.lessons.find((l) => l.id === el.dataset.id);
+      if (!store.unitUnlocked(units, lesson.unit)) return toast(`Ünite ${lesson.unit} açılınca açılır`);
+      startTemel(part, lesson);
+    },
+  });
+}
+
+function startTemel(part, lesson) {
+  L.runSession({
+    steps: L.buildTemelLesson(part, lesson),
+    label: part.title,
+    onExit: refresh,
+    onFinish(res) {
+      const added = L.completeTemelLesson(lesson, res);
+      return { title: "Temel ders tamam", subtitle: lesson.title, newItems: added, newLabel: "yeni kart", onClose: refresh };
+    },
+  });
+}
+
+function startTemelQuiz() {
+  const steps = L.buildTemelQuiz(temeller.parts);
+  if (!steps.length) return toast("Önce bir Temeller dersi bitir");
+  L.runSession({
+    steps,
+    label: "Quiz",
+    onExit: refresh,
+    onFinish() {
+      store.save();
+      const left = missCount();
+      return { title: "Quiz tamam", subtitle: left ? `${left} soru hâlâ hatırlatma listende` : "Hatırlatma listen boş", newItems: left, newLabel: "kalan hata", onClose: refresh };
+    },
+  });
+}
+
 function unitDetail(u) {
   $("#tabs").classList.add("hidden");
   const next = nextLessonIndex(u);
@@ -346,6 +478,7 @@ function reviewScreen() {
   const due = store.dueCards().length;
   const total = Object.keys(store.state().cards).length;
   const learned = store.learnedCount();
+  const weak = L.weakCount();
   screen(`
     <div class="title">Tekrar</div>
     <div class="card hero" style="text-align:center;padding:26px 16px;display:flex;flex-direction:column;gap:8px;align-items:center">
@@ -357,12 +490,20 @@ function reviewScreen() {
       <div class="card"><div class="stat-n">${learned}</div><div class="sub">öğrenilen kart</div></div>
       <div class="card"><div class="stat-n">${total}</div><div class="sub">destede toplam</div></div>
     </div>
+    ${weak ? `<button class="card tap row" data-act="weak" style="text-align:left">
+      <div class="ic h-rose">${icon("bolt")}</div>
+      <div class="grow"><b>Zayıf noktalar</b><div class="sub">${weak} hata bekliyor · en çok yanlış yaptıkların önce</div></div>${icon("chevron-right")}</button>` : ""}
+    ${L.frequentReady() ? `<button class="card tap row" data-act="freq" style="text-align:left">
+      <div class="ic h-green">${icon("repeat")}</div>
+      <div class="grow"><b>Günün tekrarı</b><div class="sub">Bitirdiğin konulardan en sık kullanılan kelime ve kalıplar, sesli</div></div>${icon("chevron-right")}</button>` : ""}
     <div class="card small muted">${icon("info-circle")} Kartlar FSRS ile planlanır: unutmana yakın zamanda yeniden gelir. Dürüstçe puanlarsan en az tekrarla en çok hatırlarsın. Zorlandığın cümleler de otomatik olarak desteye eklenir (${store.hardSentences().length} cümle).</div>
     ${!due && learned ? `<button class="btn ghost" data-act="extra">${icon("sparkles")} Ekstra pratik (10 kart)</button>` : ""}
     ${!total ? `<div class="card" style="text-align:center"><b>Kartların ilk dersle gelecek</b><div class="sub">Kelimeler ve Kalıplar dersleri bitince kelimeler buraya eklenir.</div></div>` : ""}
   `, {
     go: () => startReview(),
     extra: () => startReview(true),
+    weak: startWeak,
+    freq: startFrequent,
   });
 }
 
@@ -405,7 +546,7 @@ function startReview(extra = false) {
         <div class="bar"><i style="width:${(i / list.length) * 100}%"></i></div><span class="muted small">${i + 1}/${list.length}</span></div>
       <div class="session-body">
         <div class="fc-wrap"><div class="fc" id="fc">
-          ${c.kind === "pattern" ? `<span class="pill h-violet">${icon("route")} Yapı · ${esc(c.label)}</span>` : u ? `<span class="pill h-${u.hue}">${icon(u.icon)} ${esc(u.title)}</span>` : ""}
+          ${c.kind === "pattern" ? `<span class="pill h-violet">${icon("route")} Yapı · ${esc(c.label)}</span>` : c.kind === "temel" ? `<span class="pill h-sky">${icon("book")} Temel · ${esc(c.label)}</span>` : u ? `<span class="pill h-${u.hue}">${icon(u.icon)} ${esc(u.title)}</span>` : ""}
           ${front}
           <div id="back" class="hidden" style="display:flex;flex-direction:column;gap:8px;align-items:center;width:100%">
             <div class="divider"></div>

@@ -418,3 +418,8 @@ h1, h2, h3, p { margin: 0; }
 .yb-k { background: var(--warm); color: #fff; }
 .yb-c { background: var(--pri-soft); color: var(--pri-ink); }
 .yp { font-size: 22px; font-weight: 700; align-self: center; margin-top: -18px; }
+/* Temeller: sentence transform + record-and-compare */
+.xf-from { display: flex; align-items: center; gap: 10px; text-align: left; font-size: 19px; width: 100%; }
+.xf-from b { font-weight: 600; }
+.xf-how { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--pri-soft); color: var(--pri-ink); font-weight: 700; font-size: 15px; }
+.cmp { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }

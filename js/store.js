@@ -14,6 +14,10 @@ const fresh = () => ({
   resume: null,     // unfinished lesson: { uid, i, queue, idx, total, graded, firstTry, wrongKeys, t }
   lessons: {},      // "u1": [true, false, false, false]
   yapi: {},         // Yapılar lessons done: "c1" -> true
+  temel: {},        // Temeller lessons done: "s1" -> true
+  temelMiss: {},    // Temeller questions missed: "s1:3" -> count (1..3), cleared by quizzes
+  recovered: {},    // en -> times answered right later in "Zayıf noktalar" (weak = mistakes - recovered)
+  seen: {},         // en -> day last met in "Günün tekrarı"
   cards: {},        // id -> { ...fsrsCard, en, tr, unit, kind, mastered? (ms) }
   days: {},         // "2026-12-07" -> { sec, lessons, reviews, correct, total }
   speak: [],        // last 200: { t, en, score }
@@ -134,6 +138,7 @@ export function lessonDone(uid, i) {
 export function setLessonDone(uid, i) {
   (S.lessons[uid] ||= [false, false, false, false])[i] = true;
   day().lessons++;
+  day().unit = true;
   save();
 }
 export function unitProgress(uid) {
@@ -151,6 +156,54 @@ export function yapiDone(id) {
 export function setYapiDone(id) {
   S.yapi[id] = true;
   day().lessons++;
+  save();
+}
+
+export function temelDone(id) {
+  return !!S.temel[id];
+}
+export function setTemelDone(id) {
+  S.temel[id] = true;
+  day().lessons++;
+  day().temel = true;
+  save();
+}
+// A wrong answer is remembered (up to 3 times); only a right answer in a quiz takes one off.
+export function temelMark(key, ok, quiz) {
+  const m = S.temelMiss;
+  if (!ok) m[key] = Math.min(3, (m[key] || 0) + 1);
+  else if (quiz && m[key] && !--m[key]) delete m[key];
+}
+export const temelMisses = () => S.temelMiss;
+
+// ---------- weak points & daily review ----------
+// Items still weak: mistakes not yet made up for (at most 3, so three right answers clear any item),
+// with the time of the last mistake.
+export function weakItems() {
+  const last = {};
+  for (const m of S.mistakeLog || []) last[m.en] = m.t;
+  return Object.entries(S.mistakes)
+    .map(([en, n]) => ({ en, w: Math.min(3, n - (S.recovered[en] || 0)), t: last[en] || 0 }))
+    .filter((x) => x.w > 0);
+}
+export function recover(en) {
+  const n = S.mistakes[en] || 0;
+  const w = Math.min(3, n - (S.recovered[en] || 0));
+  if (w > 0) S.recovered[en] = n - (w - 1);
+}
+// last speaking score per sentence
+export function lastSpeak() {
+  const out = {};
+  for (const s of S.speak) out[s.en] = s.score;
+  return out;
+}
+export function markSeen(list) {
+  const k = today();
+  list.forEach((en) => (S.seen[en] = k));
+}
+export const seenOn = (en) => S.seen[en];
+export function markDay(flag) {
+  day()[flag] = true;
   save();
 }
 

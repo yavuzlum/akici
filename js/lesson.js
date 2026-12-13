@@ -4,7 +4,7 @@ import * as store from "./store.js";
 import { speak, stopSpeaking, listen, canRecognize, canRecord, record, scoreSpeech, norm, play } from "./speech.js";
 import { grade, Rating } from "./srs.js";
 
-let DATA = null; // { units, corpus }
+let DATA = null; // { units, corpus, yapilar, temeller, freq }
 export function setData(d) {
   DATA = d;
 }
@@ -221,6 +221,193 @@ export function completePatternLesson(lesson, res) {
   return added;
 }
 
+// ---------- Temeller (sounds, A1 basics, sentence transforms) ----------
+// One item of a Temeller lesson → its steps. tq ("lesson:item") ties a question to the miss memory.
+function temelSteps(part, lesson, k, { quiz = false, side = Math.random() < 0.5 ? 0 : 1 } = {}) {
+  const it = lesson.items[k];
+  const n = lesson.unit;
+  const base = { unit: n, tq: `${lesson.id}:${k}`, quiz };
+  switch (it.t) {
+    case "rule":
+      return [{ type: "grammar", unit: n, kicker: part.title, g: it }];
+    case "pair": {
+      // side 0 plays a, side 1 plays b; the lesson's review round plays the other one
+      const hit = side ? it.b : it.a;
+      return [{ ...base, type: "mcq", listening: true, title: "Hangisini duydun?", audio: hit[0], options: shuffle([it.a[0], it.b[0]]), answer: hit[0], key: hit[0], speakAnswer: true,
+        after: `${it.a[0]} = ${it.a[1]} · ${it.b[0]} = ${it.b[1]}` }];
+    }
+    case "pick": {
+      const fill = (it.q || "").includes("___");
+      return [{ ...base, type: "mcq", listening: !!it.audio, title: it.title || (fill ? "Boşluğu doldur" : "Doğru cevabı seç"), audio: it.audio, show: it.q, fill,
+        options: shuffle([...it.o]), answer: it.a, key: it.q || it.audio || it.a }];
+    }
+    case "judge":
+      return [{ ...judgeStep(n, it), tq: base.tq, quiz }];
+    case "spell":
+      return [{ ...base, type: "dictate", en: it.en, tr: it.tr, audio: it.audio, exact: true, word: true, listening: true, key: it.en,
+        title: "Harfleri dinle, kelimeyi yaz", after: `${it.en} = ${it.tr}` }];
+    case "step": {
+      const toks = tokens(it.en);
+      // no names start these sentences, so only I keeps its capital (a capital tile would give the start away)
+      if (!/^I($|')/.test(toks[0])) toks[0] = toks[0].toLowerCase();
+      return [{ ...base, type: "build", mode: "xform", from: it.from, how: it.how, en: it.en, tr: it.tr, alt: altsOf(it), bank: shuffle([...toks, ...it.x]), key: it.en }];
+    }
+    case "say":
+      return [{ type: "speak", unit: n, en: it.en, tr: it.tr }];
+    case "sayTr":
+      return [{ type: "speak", unit: n, en: it.en, tr: it.tr, hide: true, title: "Türkçesini İngilizce söyle" }];
+  }
+  return [];
+}
+// A time word at the end may also go to the front: "Yesterday I ate breakfast."
+function altsOf(it) {
+  const out = [...(it.alt || [])];
+  const m = it.en.match(/^(.+?) (yesterday|today|tomorrow|now|every morning)\.$/i);
+  if (m) out.push(`${m[2]} ${m[1]}.`);
+  return out;
+}
+const QUIZ_TYPES = new Set(["pair", "pick", "judge", "spell", "step"]);
+
+// Lesson: the rule, every item in order, then a review round (each pair again with the other
+// word, plus up to 4 earlier questions) so every new thing is met at least twice.
+export function buildTemelLesson(part, lesson) {
+  const ks = lesson.items.map((_, k) => k);
+  const side = ks.map(() => (Math.random() < 0.5 ? 0 : 1));
+  const steps = ks.flatMap((k) => temelSteps(part, lesson, k, { side: side[k] }));
+  const pairs = ks.filter((k) => lesson.items[k].t === "pair");
+  const others = pick(ks.filter((k) => QUIZ_TYPES.has(lesson.items[k].t) && lesson.items[k].t !== "pair"), 4);
+  const again = shuffle([...pairs.map((k) => temelSteps(part, lesson, k, { side: 1 - side[k] })), ...others.map((k) => temelSteps(part, lesson, k))]).flat();
+  again.forEach((s) => (s.title = `Tekrar · ${s.type === "judge" ? "Doğru mu, tuzak mı?" : s.mode === "xform" ? "Cümleyi dönüştür" : s.title}`));
+  return [...steps, ...again];
+}
+
+// Quiz: questions from finished lessons, missed ones first. Right answers here clear the memory.
+export function temelQuizPool(parts) {
+  const misses = store.temelMisses();
+  const pool = [];
+  for (const part of parts) {
+    for (const lesson of part.lessons) {
+      if (!store.temelDone(lesson.id)) continue;
+      lesson.items.forEach((it, k) => QUIZ_TYPES.has(it.t) && pool.push({ part, lesson, k, miss: misses[`${lesson.id}:${k}`] || 0 }));
+    }
+  }
+  return pool;
+}
+export function buildTemelQuiz(parts, size = 8) {
+  const pool = temelQuizPool(parts);
+  const missed = shuffle(pool.filter((p) => p.miss)).sort((a, b) => b.miss - a.miss);
+  const chosen = [...missed.slice(0, size), ...pick(pool.filter((p) => !p.miss), Math.max(0, size - missed.length))];
+  return shuffle(chosen).flatMap(({ part, lesson, k }) => temelSteps(part, lesson, k, { quiz: true }));
+}
+
+export function completeTemelLesson(lesson, res) {
+  store.setTemelDone(lesson.id);
+  let added = 0;
+  lesson.cards.forEach((c, k) => {
+    const id = `t:${lesson.id}:${k}`;
+    if (store.state().cards[id]) return;
+    store.addCard(id, { en: c.en, tr: c.tr, unit: lesson.unit, kind: "temel", label: lesson.title });
+    store.setCard(id, grade(store.state().cards[id], res.wrongKeys.has(c.en) || res.accuracy < 70 ? Rating.Again : Rating.Good));
+    added++;
+  });
+  store.save();
+  return added;
+}
+
+// ---------- Zayıf noktalar: questions rebuilt from the learner's own mistakes ----------
+// key (what store.answer logged as en) → how to ask it again. strong = missed 2+ times: ask twice.
+let WEAK_INDEX = null;
+function weakIndex() {
+  if (WEAK_INDEX) return WEAK_INDEX;
+  const ix = new Map();
+  const put = (key, make) => key && !ix.has(key) && ix.set(key, make);
+  for (const u of DATA.units) {
+    u.words.forEach((w) => put(w.en, (strong) => [mcqTrEn(u, w), ...(strong ? [dictateStep(u.n, w, true)] : [])]));
+    [...u.phrases, ...u.grammar.examples, ...u.dialogue.lines].forEach((p) =>
+      put(p.en, (strong) => [buildStep(u, p, "tr"), ...(strong ? [speakStep(u, p)] : [])]));
+    u.grammar.drills.forEach((d) => put(d.q, () => [{ type: "mcq", unit: u.n, title: "Boşluğu doldur", show: d.q, fill: true, options: shuffle([...d.opts]), answer: d.a, key: d.q }]));
+    (u.grammar.traps || []).forEach((t) => put(t.s, () => [judgeStep(u.n, t)]));
+  }
+  for (const part of DATA.yapilar.parts) for (const l of part.lessons) for (const p of l.patterns) {
+    put(p.fill.q, () => [{ type: "mcq", unit: l.unit, title: "Boşluğu doldur", show: p.fill.q, fill: true, options: shuffle([...p.fill.opts]), answer: p.fill.a, key: p.fill.q }]);
+    p.traps.forEach((t) => put(t.s, () => [judgeStep(l.unit, t)]));
+  }
+  Object.entries(DATA.corpus.bank).forEach(([, bank]) => bank.forEach((s) => put(s.en, () => {
+    const others = pick(bank.filter((x) => x !== s), 2).map((x) => x.en);
+    return [{ type: "mcq", unit: 1, listening: true, title: "Hangisini duydun?", audio: s.en, options: shuffle([s.en, ...others]), answer: s.en, key: s.en, after: s.tr }];
+  })));
+  // Temeller questions have their own memory (temelMiss): keep them out of this index
+  for (const part of DATA.temeller.parts) for (const l of part.lessons) for (const it of l.items) {
+    [it.t === "pick" && (it.q || it.audio || it.a), it.t === "judge" && it.s, (it.t === "spell" || it.t === "step") && it.en,
+      ...(it.t === "pair" ? [it.a[0], it.b[0]] : [])].forEach((k) => k && ix.delete(k));
+  }
+  return (WEAK_INDEX = ix);
+}
+// Ranked list: mistakes made up for less, missed recently, weighed up; low speaking scores; Temeller misses.
+function weakCandidates() {
+  const ix = weakIndex();
+  const week = Date.now() - 7 * 864e5;
+  const out = store.weakItems().filter((x) => ix.has(x.en))
+    .map((x) => ({ score: Math.min(5, x.w) * (x.t > week ? 1.5 : 1), steps: () => ix.get(x.en)(x.w >= 2) }));
+  const sentences = new Map(DATA.units.flatMap((u) => [...u.phrases, ...u.grammar.examples, ...u.dialogue.lines].map((p) => [p.en, { u, p }])));
+  for (const [en, score] of Object.entries(store.lastSpeak())) {
+    const hit = sentences.get(en);
+    if (hit && score < 60) out.push({ score: 1.5, steps: () => [{ ...speakStep(hit.u, hit.p), title: "Bu cümlede zorlanmıştın: tekrar söyle" }] });
+  }
+  for (const p of temelQuizPool(DATA.temeller.parts)) if (p.miss) out.push({ score: p.miss * 1.5, steps: () => temelSteps(p.part, p.lesson, p.k, { quiz: true }) });
+  return out.sort((a, b) => b.score - a.score);
+}
+export const weakCount = () => weakCandidates().length;
+export function buildWeak(size = 10) {
+  return weakCandidates().slice(0, size).flatMap((c) => c.steps()).map((s) => ({ ...s, weak: true }));
+}
+
+// ---------- Günün tekrarı: most-used words and sentences from finished lessons ----------
+// usefulness 0..1: how common the words are in real English (rank in a 50k frequency list)
+function usefulness(en) {
+  const ws = en.toLowerCase().match(/[a-z']+/g) || [];
+  const sc = ws.map((w) => { const r = DATA.freq[w.split("'")[0]]; return r ? 1 - Math.log(r) / Math.log(50000) : 0; });
+  return sc.length ? sc.reduce((a, b) => a + b, 0) / sc.length : 0;
+}
+function finishedPool() {
+  const words = [], sents = [];
+  const mastered = new Set(Object.values(store.state().cards).filter((c) => c.mastered).map((c) => c.en));
+  const add = (arr, it, u) => arr.push({ it, u, score: usefulness(it.en) * (mastered.has(it.en) ? 0.6 : 1) });
+  for (const u of DATA.units) {
+    if (store.lessonDone(u.id, 0)) u.words.forEach((w) => add(words, w, u));
+    if (store.lessonDone(u.id, 1)) u.phrases.forEach((p) => add(sents, p, u));
+    if (store.lessonDone(u.id, 2)) u.grammar.examples.forEach((p) => add(sents, p, u));
+  }
+  for (const part of DATA.yapilar.parts) for (const l of part.lessons) {
+    if (store.yapiDone(l.id)) l.patterns.forEach((p) => add(sents, p.ex[0], { n: l.unit }));
+  }
+  for (const part of DATA.temeller.parts) for (const l of part.lessons) {
+    if (store.temelDone(l.id)) l.cards.forEach((c) => add(sents, c, { n: l.unit }));
+  }
+  return { words, sents };
+}
+export const frequentReady = () => { const p = finishedPool(); return p.words.length + p.sents.length >= 4; };
+// 4 words (listen → meaning) + 6 sentences (say it; from Turkish if met here before). Items met in the
+// last 3 days wait, so the list walks down from the most useful ones day by day.
+export function buildFrequent() {
+  const { words, sents } = finishedPool();
+  const fresh = (x) => { const d = store.seenOn(x.it.en); return !d || (Date.now() - new Date(d)) / 864e5 >= 3; };
+  const top = (arr, n) => {
+    const uniq = [...new Map(arr.map((x) => [x.it.en, x])).values()].sort((a, b) => b.score - a.score);
+    const f = uniq.filter(fresh);
+    return (f.length >= n ? f : [...f, ...uniq.filter((x) => !fresh(x))]).slice(0, n);
+  };
+  const w = top(words, sents.length ? 4 : 10);
+  const s = top(sents, 10 - w.length);
+  const steps = [
+    ...w.map((x) => mcqListenTr(x.u, x.it)),
+    ...s.map((x) => (store.seenOn(x.it.en)
+      ? { type: "speak", unit: x.u.n, en: x.it.en, tr: x.it.tr, hide: true, title: "Türkçesini İngilizce söyle" }
+      : { type: "speak", unit: x.u.n, en: x.it.en, tr: x.it.tr, title: "Dinle ve söyle" })),
+  ];
+  return { steps, items: [...w, ...s].map((x) => x.it.en) };
+}
+
 export function buildShadow(units) {
   const pool = units.flatMap((u) => [...u.phrases, ...u.grammar.examples].map((p) => ({ ...p, u })));
   return pick(pool, 8).map((p) => speakStep(p.u, p));
@@ -329,7 +516,8 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
   // exercise name for the report's mistake details
   function kindOf(step) {
     if (step.type === "dictate") return step.word ? "Kelime dikte" : "Cümle dikte";
-    if (step.type === "build") return step.mode === "listen" ? "Duyduğunu kur" : "Türkçeden kur";
+    if (step.type === "build") return step.mode === "listen" ? "Duyduğunu kur" : step.mode === "xform" ? "Dönüştür" : "Türkçeden kur";
+    if (step.type === "dictate" && step.exact) return "Harf dikte";
     if (step.type === "judge") return "Doğru mu tuzak mı";
     if (step.placement) return "Seviye testi";
     return step.title || step.type;
@@ -344,6 +532,8 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
     }
     if (step.placement) results.placement[step.placement] = (results.placement[step.placement] ?? true) && ok;
     store.answer(ok, { en: step.key, listening: step.listening, kind: kindOf(step), given });
+    if (step.tq) store.temelMark(step.tq, ok, step.quiz && first);
+    if (step.weak && ok && first && !step.tq) store.recover(step.key);
     if (!ok) results.wrongKeys.add(step.key);
     if (!step.quiet) play(ok ? "correct" : "wrong");
     if (!ok && !step.noRetry && !step._r) {
@@ -432,7 +622,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
 
   function judge(s) {
     frame(
-      `<div class="q-title">Doğru mu, tuzak mı?</div>
+      `<div class="q-title">${esc(s.title || "Doğru mu, tuzak mı?")}</div>
        <div class="card judge-s" id="js">${esc(s.s)}</div>
        <div class="muted small" style="text-align:center">Bu cümlede hata var mı?</div>`,
       `<div class="row" id="jb" style="gap:10px"><button class="btn ok" data-v="1" style="flex:1">${icon("check")} Doğru</button>
@@ -475,12 +665,12 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
   function dictate(s) {
     frame(
       `<div class="q-title">${esc(s.title || (s.word ? "Duyduğun kelimeyi yaz" : "Duyduğun cümleyi yaz"))}</div>
-       ${audioBtns(s.en)}
+       ${audioBtns(s.audio || s.en)}
        <textarea class="input dict" id="ti" rows="${s.word ? 1 : 2}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="İngilizce yaz…"></textarea>
        <div id="dres" style="display:flex;flex-direction:column;gap:6px"></div>`,
       `<button class="btn off" id="chk">Kontrol et</button>`
     );
-    speak(s.en);
+    speak(s.audio || s.en);
     const ti = root.querySelector("#ti");
     const chk = root.querySelector("#chk");
     ti.oninput = () => { store.tick(); chk.classList.toggle("off", !ti.value.trim()); };
@@ -488,6 +678,8 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
     chk.onclick = () => {
       if (!ti.value.trim()) return;
       const r = checkTyped(s.en, ti.value);
+      // spelling: every letter counts, no typo allowance
+      if (s.exact) { r.ok = norm(ti.value).join(" ") === norm(s.en).join(" "); r.typos = []; r.cls = r.cls.map(() => (r.ok ? "w-ok" : "w-miss")); }
       ti.disabled = true;
       ti.blur();
       root.querySelector("#dres").innerHTML = `<div class="spoken">${wordsHtml(s.en, (k) => r.cls[k])}</div>
@@ -562,9 +754,13 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
     const chosen = [];
     const promptHtml = s.mode === "listen"
       ? `${audioBtns(s.en)}`
+      : s.mode === "xform"
+      ? `<button class="card xf-from" data-act="say" data-text="${esc(s.from)}">${icon("volume")}<b>${esc(s.from)}</b></button>
+         <div class="xf-how">${icon("arrow-right")} ${esc(s.how)}</div>
+         <div class="muted small">Anlamı: ${esc(s.tr)}</div>`
       : `<div class="row"><div class="ic h-indigo">${icon("language")}</div><div class="card grow" style="font-size:18px;font-weight:600">${esc(s.tr)}</div></div>`;
     frame(
-      `<div class="q-title">${s.mode === "listen" ? "Duyduğun cümleyi kur" : "Cümleyi İngilizce kur"}</div>
+      `<div class="q-title">${esc(s.title || (s.mode === "listen" ? "Duyduğun cümleyi kur" : s.mode === "xform" ? "Cümleyi dönüştür" : "Cümleyi İngilizce kur"))}</div>
        ${promptHtml}
        <div class="answer-line" id="ans"></div>
        <div class="bank" id="bank">${s.bank.map((t, k) => `<button class="tile" data-k="${k}">${esc(t)}</button>`).join("")}</div>`,
@@ -590,7 +786,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
       if (!chosen.length) return;
       const said = chosen.map((k) => s.bank[k]).join(" ");
       chk.classList.add("hidden");
-      graded(s, same(said, s.en), s.en, said);
+      graded(s, [s.en, ...(s.alt || [])].some((a) => same(said, a)), s.en, said);
     };
   }
 
@@ -687,6 +883,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
             results.speak.push({ en: target, score: r.score });
             play(r.score >= 75 ? "correct" : "tap");
             onScored(r.score);
+            if (canRecord) compareBox();
           }
         } else if (canRecord) {
           const rec = await record(Math.min(8000, 1800 + target.length * 90));
@@ -712,12 +909,46 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
         animate(false);
       }
     };
+    // record your own voice after a scored try and hear it next to the model sentence
+    let recUrl = null;
+    function compareBox() {
+      const box = document.createElement("div");
+      box.className = "cmp";
+      box.innerHTML = `<button class="btn sm ghost" data-r="rec">${icon("player-record")} Sesimi kaydet, karşılaştır</button>`;
+      wrap.querySelector("#res").appendChild(box);
+      const start = async () => {
+        store.tick();
+        stopSpeaking();
+        box.innerHTML = `<button class="btn sm bad" data-r="stop">${icon("player-stop")} Kaydediliyor · bitince dokun</button>`;
+        try {
+          const rec = await record(Math.min(8000, 1800 + target.length * 90));
+          box.querySelector("[data-r=stop]").onclick = () => rec.stop();
+          const url = await rec.done;
+          if (recUrl) URL.revokeObjectURL(recUrl);
+          recUrl = url;
+          const audio = new Audio(url);
+          box.innerHTML = `<div class="row" style="gap:8px;flex-wrap:wrap">
+            <button class="btn sm ghost" style="width:auto" data-act="say" data-text="${esc(target)}">${icon("volume")} Doğrusu</button>
+            <button class="btn sm ghost" style="width:auto" data-r="mine">${icon("player-play")} Senin sesin</button>
+            <button class="btn sm ghost" style="width:auto" data-r="both">${icon("repeat")} Arka arkaya</button>
+            <button class="btn sm ghost" style="width:auto" data-r="again">${icon("player-record")} Yeniden</button></div>`;
+          const mine = () => { audio.pause(); audio.currentTime = 0; return audio.play(); };
+          box.querySelector("[data-r=mine]").onclick = () => { stopSpeaking(); mine(); };
+          box.querySelector("[data-r=both]").onclick = async () => { audio.pause(); await speak(target); mine(); };
+          box.querySelector("[data-r=again]").onclick = start;
+        } catch {
+          toast("Kayıt başlamadı: mikrofon izni gerekli");
+          box.remove();
+        }
+      };
+      box.querySelector("[data-r=rec]").onclick = start;
+    }
     function speakAgain() {
       // re-bind after fallback retry
       const fresh = speakWidget(target, onScored, extraHtml);
       wrap.replaceWith(fresh);
     }
-    cleanup = () => clearInterval(anim);
+    cleanup = () => { clearInterval(anim); if (recUrl) URL.revokeObjectURL(recUrl); };
     return wrap;
   }
 
@@ -754,7 +985,7 @@ export function runSession({ steps, onFinish, label = "", celebrate = true, onEx
   function grammar(s) {
     const g = s.g;
     frame(
-      `<div class="muted small" style="font-weight:600">Dilbilgisi</div>
+      `<div class="muted small" style="font-weight:600">${esc(s.kicker || "Dilbilgisi")}</div>
        <div class="q-title">${esc(g.title)}</div>
        <div class="card" style="display:flex;flex-direction:column;gap:10px">
          ${g.points.map((p) => `<div class="row" style="align-items:flex-start">${icon("check")}<div>${esc(p)}</div></div>`).join("")}
